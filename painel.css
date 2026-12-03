@@ -1,4 +1,4 @@
-:root{--papel:#F6F8FC;--tinta:#0B1324;--cinza:#556074;--linha:#E2E7F0;--brasa:#2F6BFF;--cartao:#FFFFFF;--verde:#2E8B5E;--amarelo:#C98A1B}
+:root{--papel:#F6F8FC;--tinta:#0B1E3F;--cinza:#556074;--linha:#E2E7F0;--brasa:#2F6BFF;--cartao:#FFFFFF;--verde:#2E8B5E;--amarelo:#C98A1B}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--papel);color:var(--tinta);font:400 15px/1.5 "Inter",system-ui,sans-serif}

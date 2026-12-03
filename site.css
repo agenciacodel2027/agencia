@@ -1,6 +1,6 @@
 :root{
 [hidden]{display:none!important}
-  --papel:#F6F8FC; --tinta:#0B1324; --cinza:#556074; --linha:#E2E7F0;
+  --papel:#F6F8FC; --tinta:#0B1E3F; --cinza:#556074; --linha:#E2E7F0;
   --brasa:#2F6BFF; --brasa-esc:#1F4FD6; --cartao:#FFFFFF; --suave:#EDF2FB;
   --raio:18px; --max:1180px;
 }
@@ -122,7 +122,7 @@ summary::after{content:"+";color:var(--brasa)}
 details[open] summary::after{content:"–"}
 details p{color:var(--cinza);margin-top:10px}
 
-.contato{background:linear-gradient(135deg,#0B1324 0%,#1B2E6B 60%,#2F6BFF 140%);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contato{background:linear-gradient(135deg,#0B1E3F 0%,#1B2E6B 60%,#2F6BFF 140%);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .contato h2{font-size:clamp(36px,4.6vw,58px);font-weight:800}
 .contato > div > p{opacity:.9;margin-top:14px;font-size:18px}
 .contato .dados{font-size:15px;line-height:1.9;margin-top:32px;opacity:.95}
@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 .sobe{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .sobe.vis{opacity:1;transform:none}
-.tela-produto.sobe.vis{transform:rotate(1.2deg)}
+
 @media (prefers-reduced-motion:reduce){.sobe{opacity:1;transform:none;transition:none}.tp-card{animation:none}}
 
 @media (max-width:960px){
@@ -179,3 +179,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .marca img{width:34px;height:34px;border-radius:50%;display:block}
 .marca span{font-family:"Poppins","Sora",sans-serif;font-weight:800;letter-spacing:-.03em}
 .marca i{display:none}
+
+/* prova social */
+.prova{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.prova-num{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.prova-num div{border-left:3px solid var(--brasa);padding:4px 0 4px 18px}
+.prova-num b{display:block;font:800 40px "Sora";letter-spacing:-.03em}
+.prova-num span{color:var(--cinza);font-size:14px}
+.marcas-grade{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linha);border-radius:20px;overflow:hidden}
+.marca-tile{display:flex;align-items:center;gap:14px;padding:22px 20px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);background:#fff;transition:background .25s ease}
+.marca-tile:nth-child(4n){border-right:0}
+.marca-tile:nth-last-child(-n+4){border-bottom:0}
+.marca-tile:hover{background:var(--papel)}
+.marca-tile .mono{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 16px "Sora";color:#fff;background:var(--c);filter:grayscale(1) brightness(.55);transition:filter .35s ease}
+.marca-tile:hover .mono{filter:none}
+.marca-tile strong{display:block;font:700 15px/1.25 "Sora";letter-spacing:-.01em}
+.marca-tile small{color:var(--cinza);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ico{width:30px;height:30px;color:var(--brasa);margin-bottom:4px}
+.sol.grande:first-child .ico,.sol.escura .ico{color:#fff}
+@media (max-width:960px){
+  .marcas-grade{grid-template-columns:1fr 1fr}
+  .marca-tile:nth-child(4n){border-right:1px solid var(--linha)}
+  .marca-tile:nth-child(2n){border-right:0}
+  .marca-tile:nth-last-child(-n+4){border-bottom:1px solid var(--linha)}
+  .marca-tile:nth-last-child(-n+2){border-bottom:0}
+  .prova-num{grid-template-columns:1fr}
+}
+
+/* conceito da logo: círculo azul-marinho + onda azul */
+.marca.grande img{width:48px;height:48px;box-shadow:0 6px 18px -8px rgba(11,30,63,.6)}
+.marca.grande span{font-size:27px}
+.topo{height:76px}
+.hero-visual{position:relative}
+.hero-visual .tela-produto{transform:rotate(1.2deg)}
+.selo-logo{position:absolute;z-index:2;width:120px;height:120px;border-radius:50%;left:-34px;top:-46px;box-shadow:0 22px 40px -18px rgba(11,30,63,.7);border:5px solid var(--papel);animation:gira 14s ease-in-out infinite}
+@keyframes gira{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-4px)}}
+.banda{position:relative;background:#0B1E3F;color:#fff;margin-top:8px}
+.banda .faixa-num{border-top:0;padding-top:44px;padding-bottom:84px}
+.banda .faixa-num span{color:#A9B4C8}
+.banda .onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+.com-onda{position:relative;padding-top:150px}
+.onda-topo{position:absolute;top:-1px;left:0;width:100%;height:80px;display:block}
+.contato{position:relative;overflow:hidden}
+.contato::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:180px;background:linear-gradient(90deg,#1D4ED8,#2F8BFF);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.35;pointer-events:none}
+.contato > *{position:relative;z-index:1}
+.hero h1 em{display:block}
+@media (prefers-reduced-motion:reduce){.selo-logo{animation:none}}
+@media (max-width:960px){.selo-logo{width:84px;height:84px;left:-6px;top:-30px}.marca.grande span{font-size:22px}.marca.grande img{width:40px;height:40px}}

@@ -9,17 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7">
-<script src="config.js?v=7"></script>
-<script src="trabalhos-publicados.js?v=7"></script>
+<link rel="stylesheet" href="site.css?v=9">
+<script src="config.js?v=9"></script>
+<script src="trabalhos-publicados.js?v=9"></script>
 </head>
 <body>
 
 <header>
   <div class="wrap topo">
-    <a class="marca" href="#"><img src="logo.svg" alt="" width="34" height="34"><span>agência</span></a>
+    <a class="marca grande" href="#"><img src="logo.svg" alt="agência" width="48" height="48"><span>agência</span></a>
     <nav>
       <a href="#solucoes">Soluções</a>
+      <a href="#clientes">Clientes</a>
       <a href="#historia">Nossa história</a>
       <a href="#trabalhos">Trabalhos</a>
       <a href="#planos">Como contratar</a>
@@ -34,15 +35,17 @@
   <div class="wrap hero">
     <div class="hero-texto">
       <span class="selo sobe">Marketing que vende · Tecnologia e IA · Coromandel, MG</span>
-      <h1 class="sobe">Seu negócio vendendo e atendendo <em>no automático.</em></h1>
-      <p class="sobe">Começamos filmando a cidade. Hoje fazemos o site que vende, o sistema que organiza e o robô que atende. Tudo com inteligência artificial e com gente daqui do lado para te atender.</p>
+      <h1 class="sobe">Marketing que vende. <em>Tecnologia que trabalha por você.</em></h1>
+      <p class="sobe">Desde 2019 cuidando da comunicação de quem move Coromandel. Agora com site que vende, atendimento com IA, sistema que organiza e robô que trabalha 24 horas.</p>
       <div class="acoes sobe">
         <a class="btn" href="#contato">Quero um orçamento</a>
         <a class="btn claro" href="#trabalhos">Ver trabalhos</a>
       </div>
     </div>
     <!-- prévia do produto: a plataforma de gestão -->
-    <div class="tela-produto sobe" aria-hidden="true">
+    <div class="hero-visual sobe" aria-hidden="true">
+      <img class="selo-logo" src="logo.svg" alt="">
+      <div class="tela-produto">
       <div class="tp-barra"><i></i><i></i><i></i><span>plataforma · atendimentos</span></div>
       <div class="tp-corpo">
         <div class="tp-col"><b>Novo</b><div class="tp-card c1"><strong>Padaria Central</strong><small>Site + cardápio</small></div><div class="tp-card"><strong>Clínica Vida</strong><small>Atendimento por IA</small></div></div>
@@ -50,19 +53,18 @@
         <div class="tp-col"><b>Fechado</b><div class="tp-card c3"><strong>Imobiliária</strong><small>Portal + painel</small></div><div class="tp-card c3"><strong>Loja Bela</strong><small>Robô de postagem</small></div></div>
       </div>
       <div class="tp-ia"><span>IA</span> Mensagem pronta: “Oi! Segue a proposta do seu site com painel…”</div>
+      </div>
     </div>
   </div>
 
+  <div class="banda">
   <div class="wrap faixa-num">
     <div><b data-conta="2019">2019</b><span>no mercado, desde a produtora de vídeo</span></div>
-    <div><b>Prefeitura</b><span>de Coromandel já foi nossa cliente</span></div>
+    <div><b>12 marcas</b><span>já confiaram na agência</span></div>
     <div><b>24 h</b><span>robôs e atendimento trabalhando por você</span></div>
     <div><b>Painel</b><span>em todo site: você mesmo atualiza</span></div>
   </div>
-
-  <div class="wrap clientes sobe">
-    <span>Quem já trabalhou com a gente</span>
-    <ul><li>Prefeitura de Coromandel</li><li>ACIC / CDL</li><li>ExpoCoró</li><li>Faculdade Cidade de Coromandel</li><li>INEC</li><li>Super 95 FM</li><li>Rádio Gerais FM</li><li>Casa Rural</li><li>Felizardo Modas e Móveis</li><li>CrossFit Coromandel</li><li>Protec</li><li>Nova Kasa Imobiliária</li></ul>
+  <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64 C260 20 560 34 820 66 C1040 92 1260 88 1440 70 V120 H0 Z" fill="url(#ondaGrad)"/><path d="M0 64 C260 20 560 34 820 66 C1040 92 1260 88 1440 70" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><defs><linearGradient id="ondaGrad" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#2F8BFF"/></linearGradient></defs></svg>
   </div>
 
   <!-- SOLUÇÕES -->
@@ -74,42 +76,49 @@
       </div>
       <div class="grade">
         <article class="sol grande sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3z"/><path d="M8 21h8M12 17v4"/><path d="M7 9h6M7 12h10"/></svg>
           <span class="n">01 · mais pedido</span>
           <h3>Site que vende, com painel</h3>
           <p>Site rápido e bonito no celular, com painel simples para você trocar fotos, preços e textos. Imobiliárias, lojas, clínicas, corretoras, restaurantes e portais de notícia.</p>
           <ul><li>Cadastro de produtos, imóveis ou matérias pelo celular</li><li>WhatsApp, mapa e formulário em todas as páginas</li><li>Pronto para aparecer no Google</li></ul>
         </article>
         <article class="sol sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
           <span class="n">02</span>
           <h3>Atendimento com IA</h3>
           <p>Um assistente no site e nas redes que responde na hora, tira dúvidas e passa o cliente pronto para você no WhatsApp.</p>
           <ul><li>Responde a qualquer hora</li><li>Separa quem quer comprar</li></ul>
         </article>
         <article class="sol sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg>
           <span class="n">03</span>
           <h3>Sistema de gestão</h3>
           <p>A planilha bagunçada vira sistema: clientes, contratos, estoque, agenda e funil de vendas.</p>
           <ul><li>Painel de clientes e contratos</li><li>Lembrete de quem retornar</li></ul>
         </article>
         <article class="sol sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M3 13h3M18 13h3"/></svg>
           <span class="n">04</span>
           <h3>Robôs de automação</h3>
           <p>Tarefas repetitivas rodando sozinhas: postar nas redes, juntar notícias, avisar prazos, organizar documentos.</p>
           <ul><li>Postagem automática com arte e legenda</li><li>Rotinas de escritório</li></ul>
         </article>
         <article class="sol sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
           <span class="n">05</span>
           <h3>Redes e Google com IA</h3>
           <p>Artes e legendas feitas com IA, postadas no horário certo, e a sua empresa bem cadastrada no Google.</p>
           <ul><li>Postagens prontas toda semana</li><li>Perfil no Google Meu Negócio</li></ul>
         </article>
         <article class="sol sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
           <span class="n">06</span>
           <h3>Aplicativo no celular</h3>
           <p>Seu site vira aplicativo com ícone na tela do cliente, publicado na Google Play.</p>
           <ul><li>Android pela Google Play</li><li>iPhone pelo navegador</li></ul>
         </article>
         <article class="sol grande escura sobe">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>
           <span class="n">07</span>
           <h3>Rádio web, portais e painéis de dados</h3>
           <p>Rádio online 24 horas com locução por IA, portal de notícias com robô de publicação e painéis com mapas e números atualizados sozinhos.</p>
@@ -119,8 +128,37 @@
     </div>
   </section>
 
+  <section id="clientes" class="prova">
+    <div class="wrap">
+      <div class="cab sobe">
+        <h2>Marcas que confiaram na agência</h2>
+        <p>Do poder público ao varejo, do rádio ao agro: quem move Coromandel já trabalhou com a gente.</p>
+      </div>
+      <div class="prova-num sobe">
+        <div><b>12</b><span>marcas atendidas</span></div>
+        <div><b>10</b><span>setores diferentes</span></div>
+        <div><b>2019</b><span>no mercado desde</span></div>
+      </div>
+      <div class="marcas-grade sobe">
+        <div class="marca-tile"><span class="mono" style="--c:#1F4E79">PC</span><div><strong>Prefeitura de Coromandel</strong><small>Poder público</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#0F4C81">AC</span><div><strong>ACIC / CDL</strong><small>Associação comercial</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#5B1E86">EX</span><div><strong>ExpoCoró</strong><small>Evento</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#1E3F9A">FC</span><div><strong>Faculdade Cidade de Coromandel</strong><small>Educação</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#2A5DB0">IN</span><div><strong>INEC</strong><small>Educação</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#C2185B">95</span><div><strong>Super 95 FM</strong><small>Rádio</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#0E7A5A">GE</span><div><strong>Rádio Gerais FM 97,9</strong><small>Rádio</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#8A5A12">CR</span><div><strong>Casa Rural</strong><small>Agronegócio</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#A1225A">FE</span><div><strong>Felizardo Modas e Móveis</strong><small>Varejo</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#C2410C">CF</span><div><strong>CrossFit Coromandel</strong><small>Fitness</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#1F5A6E">PR</span><div><strong>Protec</strong><small>Indústria e serviços</small></div></div>
+        <div class="marca-tile"><span class="mono" style="--c:#2F5D50">NK</span><div><strong>Nova Kasa Imobiliária</strong><small>Imobiliário</small></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- HISTÓRIA -->
-  <section id="historia" class="escuro">
+  <section id="historia" class="escuro com-onda">
+    <svg class="onda-topo" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V40 C1260 58 1040 62 820 36 C560 4 260 -6 0 34 Z" fill="#F6F8FC"/><path d="M0 34 C260 -6 560 4 820 36 C1040 62 1260 58 1440 40" fill="none" stroke="#2F8BFF" stroke-width="2"/></svg>
     <div class="wrap historia">
       <div class="sobe">
         <span class="selo">Nossa história</span>
@@ -233,6 +271,6 @@
   <div class="ia-opcoes" id="ia-opcoes"></div>
 </div>
 
-<script src="site.js?v=7"></script>
+<script src="site.js?v=9"></script>
 </body>
 </html>
