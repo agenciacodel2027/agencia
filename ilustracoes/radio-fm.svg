@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062A22"/><stop offset="1" stop-color="#0E5B45"/></linearGradient>
+    <linearGradient id="az" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grade)"/>
+  <circle cx="500" cy="80" r="130" fill="#FFD24D" opacity=".10"/>
+  <!-- torre de transmissão -->
+  <g transform="translate(470 40)" stroke="#E8EEFB" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M40 30 L10 250 M40 30 L70 250 M22 160 H58 M28 110 H52 M16 210 H64 M22 160 L64 210 M58 160 L16 210 M28 110 L58 160 M52 110 L22 160"/>
+    <circle cx="40" cy="24" r="8" fill="#FFD24D" stroke="none"/>
+    <path d="M14 0 a36 36 0 0 0 0 48 M66 0 a36 36 0 0 1 0 48" stroke="#FFD24D" opacity=".8"/>
+    <path d="M-6 -14 a60 60 0 0 0 0 76 M86 -14 a60 60 0 0 1 0 76" stroke="#FFD24D" opacity=".45"/>
+  </g>
+  <!-- rádio -->
+  <g transform="translate(50 92)">
+    <rect x="70" y="-36" width="6" height="44" rx="3" fill="#C9D5F2" transform="rotate(-24 73 8)"/>
+    <rect width="380" height="200" rx="24" fill="#F6F8FC"/>
+    <rect x="20" y="20" width="200" height="74" rx="12" fill="#0B1324"/>
+    <text x="38" y="72" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="38" fill="#FFD24D">FM</text>
+    <g fill="#3FD0A8"><rect x="110" y="44" width="6" height="30" rx="3"/><rect x="122" y="36" width="6" height="38" rx="3"/><rect x="134" y="50" width="6" height="24" rx="3"/><rect x="146" y="40" width="6" height="34" rx="3"/><rect x="158" y="54" width="6" height="20" rx="3"/><rect x="170" y="46" width="6" height="28" rx="3"/><rect x="182" y="38" width="6" height="36" rx="3"/><rect x="194" y="52" width="6" height="22" rx="3"/></g>
+    <!-- dial -->
+    <rect x="20" y="110" width="200" height="30" rx="8" fill="#E2E7F0"/>
+    <g stroke="#556074" stroke-width="2"><path d="M34 118 V132 M54 122 V132 M74 118 V132 M94 122 V132 M114 118 V132 M134 122 V132 M154 118 V132 M174 122 V132 M194 118 V132 M206 122 V132"/></g>
+    <rect x="138" y="112" width="4" height="26" rx="2" fill="#FF4D5E"/>
+    <!-- alto-falante -->
+    <circle cx="300" cy="100" r="62" fill="#0B1324"/>
+    <circle cx="300" cy="100" r="44" fill="#1A2540"/>
+    <circle cx="300" cy="100" r="18" fill="url(#az)"/>
+    <g fill="#556074"><circle cx="40" cy="170" r="12"/><circle cx="76" cy="170" r="12"/></g>
+    <rect x="110" y="162" width="110" height="16" rx="8" fill="#E2E7F0"/>
+    <rect x="110" y="162" width="64" height="16" rx="8" fill="#3FD0A8"/>
+  </g>
+  <!-- notas -->
+  <g fill="#FFD24D" opacity=".9">
+    <path d="M430 300 v-36 l26 -6 v34" stroke="#FFD24D" stroke-width="4" fill="none"/><circle cx="424" cy="300" r="8"/><circle cx="450" cy="292" r="8"/>
+  </g>
+  <!-- gorro de Noel -->
+  <g transform="translate(300 44) rotate(14)">
+    <path d="M-70 52 C-60 0 -10 -30 40 -20 C70 -14 90 10 96 40 C70 20 40 16 20 30 L70 52 Z" fill="#E23B3B"/>
+    <rect x="-80" y="44" width="160" height="26" rx="13" fill="#F6F8FC"/>
+    <circle cx="100" cy="44" r="16" fill="#F6F8FC"/>
+  </g>
+</svg>

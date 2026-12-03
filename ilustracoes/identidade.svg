@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B0D24"/><stop offset="1" stop-color="#7A1F48"/></linearGradient>
+    <linearGradient id="az" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient>
+    <linearGradient id="rosa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8FB1"/><stop offset="1" stop-color="#E23B74"/></linearGradient>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grade)"/>
+  <circle cx="320" cy="180" r="150" fill="#FF8FB1" opacity=".10"/>
+  <!-- manual da marca -->
+  <g transform="translate(196 40)">
+    <rect width="248" height="280" rx="16" fill="#F6F8FC"/>
+    <rect x="20" y="20" width="208" height="120" rx="12" fill="#0B1324"/>
+    <g transform="translate(124 80)">
+      <circle r="34" fill="url(#rosa)"/>
+      <path d="M-12 -14 H14 M-12 -14 V18 M-12 0 H8" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+    <rect x="20" y="154" width="120" height="10" rx="5" fill="#0B1324"/>
+    <rect x="20" y="172" width="180" height="7" rx="3" fill="#C9D5F2"/>
+    <rect x="20" y="186" width="150" height="7" rx="3" fill="#C9D5F2"/>
+    <g transform="translate(20 210)">
+      <rect width="44" height="44" rx="10" fill="#0B1324"/><rect x="54" width="44" height="44" rx="10" fill="url(#rosa)"/><rect x="108" width="44" height="44" rx="10" fill="#FFD6E2"/><rect x="162" width="44" height="44" rx="10" fill="#E2E7F0"/>
+    </g>
+  </g>
+  <!-- sacola de compras -->
+  <g transform="translate(46 120)">
+    <path d="M40 30 a30 30 0 0 1 60 0" fill="none" stroke="#F6F8FC" stroke-width="7"/>
+    <path d="M10 30 H130 L140 190 H0 Z" fill="url(#rosa)"/>
+    <circle cx="70" cy="104" r="26" fill="#fff" opacity=".95"/>
+    <path d="M62 92 H80 M62 92 V118 M62 104 H76" stroke="#E23B74" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- sofá -->
+  <g transform="translate(468 170)">
+    <rect x="10" y="0" width="120" height="60" rx="16" fill="#F6F8FC"/>
+    <rect x="0" y="40" width="140" height="50" rx="14" fill="#FFD6E2"/>
+    <rect x="-8" y="30" width="28" height="64" rx="12" fill="#F6F8FC"/>
+    <rect x="120" y="30" width="28" height="64" rx="12" fill="#F6F8FC"/>
+    <rect x="34" y="46" width="72" height="20" rx="8" fill="url(#rosa)"/>
+    <rect x="6" y="92" width="10" height="20" rx="3" fill="#C9D5F2"/><rect x="124" y="92" width="10" height="20" rx="3" fill="#C9D5F2"/>
+  </g>
+  <!-- etiqueta -->
+  <g transform="translate(486 70) rotate(12)">
+    <path d="M0 0 H86 L110 24 L86 48 H0 Z" fill="#F6F8FC"/>
+    <circle cx="88" cy="24" r="6" fill="#7A1F48"/>
+    <rect x="14" y="14" width="54" height="8" rx="4" fill="#0B1324"/><rect x="14" y="28" width="38" height="7" rx="3" fill="url(#rosa)"/>
+  </g>
+</svg>

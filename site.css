@@ -170,3 +170,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .hero{padding-top:56px}
   section{padding:72px 0}
 }
+
+.clientes{display:flex;align-items:center;gap:28px;padding-top:28px;padding-bottom:8px;flex-wrap:wrap}
+.clientes span{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza)}
+.clientes ul{list-style:none;display:flex;gap:12px 34px;flex-wrap:wrap}
+.clientes li{font:700 19px "Sora",sans-serif;color:var(--tinta);opacity:.72;letter-spacing:-.02em}
