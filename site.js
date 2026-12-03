@@ -9,6 +9,7 @@
   const zapLink = txt => AG.whatsapp ? "https://wa.me/" + AG.whatsapp + "?text=" + encodeURIComponent(txt) : "";
   $("#dados-contato").innerHTML =
     "<strong>" + esc(AG.nome) + "</strong><br>" + esc(AG.endereco) + "<br>CNPJ " + esc(AG.cnpj) +
+    (AG.whatsapp ? '<br><a href="https://wa.me/' + esc(AG.whatsapp) + '" target="_blank" rel="noopener">WhatsApp (' + AG.whatsapp.slice(2, 4) + ") " + AG.whatsapp.slice(4, 9) + "-" + AG.whatsapp.slice(9) + "</a>" : "") +
     (AG.email ? '<br><a href="mailto:' + esc(AG.email) + '">' + esc(AG.email) + "</a>" : "") +
     (AG.instagram ? '<br><a href="https://instagram.com/' + esc(AG.instagram.replace("@", "")) + '" target="_blank" rel="noopener">' + esc(AG.instagram) + "</a>" : "");
   $("#rodape").textContent = "© " + new Date().getFullYear() + " " + (AG.razao || "") + " · CNPJ " + (AG.cnpj || "");
