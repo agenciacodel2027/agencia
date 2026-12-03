@@ -12,16 +12,17 @@
     (AG.whatsapp ? '<br><a href="https://wa.me/' + esc(AG.whatsapp) + '" target="_blank" rel="noopener">WhatsApp (' + AG.whatsapp.slice(2, 4) + ") " + AG.whatsapp.slice(4, 9) + "-" + AG.whatsapp.slice(9) + "</a>" : "") +
     (AG.email ? '<br><a href="mailto:' + esc(AG.email) + '">' + esc(AG.email) + "</a>" : "") +
     (AG.instagram ? '<br><a href="https://instagram.com/' + esc(AG.instagram.replace("@", "")) + '" target="_blank" rel="noopener">' + esc(AG.instagram) + "</a>" : "");
-  $("#rodape").textContent = "© " + new Date().getFullYear() + " " + (AG.razao || "") + " · CNPJ " + (AG.cnpj || "");
+  $("#rodape").textContent = "Agência Publicitária · CNPJ " + (AG.cnpj || "");
 
   // Trabalhos realizados (vêm da plataforma)
-  const lista = ((window.AG_TRABALHOS || {}).trabalhos || []).filter(t => t.site !== false);
+  const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg" };
+  const lista = ((window.AG_TRABALHOS || {}).trabalhos || []).filter(t => t.site !== false).map(t => Object.assign({}, t, { foto: t.foto || ILU[t.id] || "" }));
   $("#lista-trabalhos").innerHTML = lista.map(t => {
     const tag = t.link ? "a" : "div";
     const href = t.link ? ' href="' + esc(t.link) + '" target="_blank" rel="noopener"' : "";
     return "<" + tag + ' class="proj sobe"' + href + '>' +
-      '<div class="capa" style="background:' + esc(t.cor || "#15140F") + '">' + (t.foto ? '<img src="' + esc(t.foto) + '" alt="" loading="lazy">' : "") + "<strong>" + esc(t.titulo) + "</strong></div>" +
-      '<div class="info"><span class="tipo">' + esc(t.tipo) + (t.ano ? " · " + esc(t.ano) : "") + "</span><p>" + esc(t.texto) + "</p>" +
+      '<div class="capa" style="background:' + esc(t.cor || "#15140F") + '">' + (t.foto ? '<img src="' + esc(t.foto) + '" alt="' + esc(t.titulo) + '" loading="lazy">' : "<strong>" + esc(t.titulo) + "</strong>") + "</div>" +
+      '<div class="info"><h3>' + esc(t.titulo) + '</h3><span class="tipo">' + esc(t.tipo) + (t.ano ? " · " + esc(t.ano) : "") + "</span><p>" + esc(t.texto) + "</p>" +
       (t.link ? '<span class="ver">Abrir →</span>' : "") + "</div></" + tag + ">";
   }).join("");
 

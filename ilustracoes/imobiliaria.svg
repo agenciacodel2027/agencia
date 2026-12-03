@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D2B2A"/><stop offset="1" stop-color="#14524A"/></linearGradient>
+    <linearGradient id="az" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grade)"/>
+  <circle cx="140" cy="300" r="140" fill="#3FD0A8" opacity=".12"/>
+  <!-- tela do painel -->
+  <g transform="translate(60 50)">
+    <rect width="330" height="230" rx="16" fill="#F6F8FC"/>
+    <rect width="330" height="30" rx="16" fill="#E2E7F0"/><rect y="16" width="330" height="14" fill="#E2E7F0"/>
+    <circle cx="18" cy="15" r="5" fill="#FF6B6B"/><circle cx="34" cy="15" r="5" fill="#FFC14D"/><circle cx="50" cy="15" r="5" fill="#3FD0A8"/>
+    <rect x="16" y="44" width="70" height="170" rx="8" fill="#0B1324"/>
+    <g fill="#ffffff" opacity=".25"><rect x="28" y="60" width="46" height="8" rx="4"/><rect x="28" y="80" width="38" height="8" rx="4"/><rect x="28" y="100" width="42" height="8" rx="4"/></g>
+    <rect x="28" y="60" width="46" height="8" rx="4" fill="#3FD0A8"/>
+    <g>
+      <rect x="100" y="44" width="100" height="78" rx="10" fill="#fff" stroke="#E2E7F0"/>
+      <rect x="108" y="52" width="84" height="40" rx="6" fill="#CDEFE4"/>
+      <path d="M130 86 L150 66 L170 86 Z" fill="#14524A"/><rect x="138" y="76" width="24" height="12" fill="#14524A"/>
+      <rect x="108" y="98" width="60" height="7" rx="3" fill="#0B1324"/><rect x="108" y="109" width="36" height="6" rx="3" fill="#3FD0A8"/>
+      <rect x="214" y="44" width="100" height="78" rx="10" fill="#fff" stroke="#E2E7F0"/>
+      <rect x="222" y="52" width="84" height="40" rx="6" fill="#DCE6FF"/>
+      <path d="M244 86 L264 66 L284 86 Z" fill="#2F6BFF"/><rect x="252" y="76" width="24" height="12" fill="#2F6BFF"/>
+      <rect x="222" y="98" width="56" height="7" rx="3" fill="#0B1324"/><rect x="222" y="109" width="40" height="6" rx="3" fill="#2F6BFF"/>
+      <rect x="100" y="134" width="214" height="80" rx="10" fill="#fff" stroke="#E2E7F0"/>
+      <rect x="114" y="148" width="90" height="8" rx="4" fill="#0B1324"/>
+      <rect x="114" y="164" width="140" height="6" rx="3" fill="#C9D5F2"/><rect x="114" y="176" width="120" height="6" rx="3" fill="#C9D5F2"/>
+      <rect x="236" y="186" width="66" height="20" rx="10" fill="url(#az)"/>
+    </g>
+  </g>
+  <!-- casa e pino -->
+  <g transform="translate(420 90)">
+    <path d="M0 110 L80 40 L160 110 Z" fill="#F6F8FC"/>
+    <rect x="18" y="108" width="124" height="100" fill="#E8EEFB"/>
+    <rect x="36" y="128" width="34" height="34" rx="3" fill="#14524A"/><path d="M53 128 V162 M36 145 H70" stroke="#E8EEFB" stroke-width="3"/>
+    <rect x="92" y="140" width="32" height="68" rx="3" fill="#3FD0A8"/>
+    <rect x="-14" y="206" width="188" height="10" rx="5" fill="#0B1324" opacity=".35"/>
+    <g transform="translate(118 -36)">
+      <path d="M26 0 C11 0 0 11 0 26 C0 46 26 70 26 70 C26 70 52 46 52 26 C52 11 41 0 26 0Z" fill="url(#az)"/>
+      <circle cx="26" cy="25" r="10" fill="#fff"/>
+    </g>
+  </g>
+</svg>

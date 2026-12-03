@@ -9,6 +9,7 @@
   const dataBR = d => d ? d.split("-").reverse().join("/") : "";
   $$("[data-ag=nome]").forEach(el => el.textContent = AG.nome || "Agência");
 
+  const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg" };
   const CH = { dados: "ag_dados", senha: "ag_senha", gh: "ag_github" };
   const ETAPAS = [["novo", "Novo"], ["conversa", "Em conversa"], ["proposta", "Proposta"], ["fechado", "Fechado"], ["perdido", "Perdido"]];
   const SERVICOS = ["Site com painel", "Atendimento com IA", "Sistema de gestão", "Robô de automação", "Redes sociais e Google", "Aplicativo", "Rádio, portal ou painel de dados", "Outro"];
@@ -97,7 +98,7 @@
     $$("[data-cli]").forEach(tr => tr.onclick = () => editarCliente(D.clientes.find(c => c.id === tr.dataset.cli)));
 
     // Trabalhos
-    $("#cards-trab").innerHTML = D.trabalhos.map(t => '<div class="ct" data-tr="' + t.id + '"><div class="capa" style="background-color:' + esc(t.cor || "#0B1324") + (t.foto ? ";background-image:url(" + esc(t.foto) + ")" : "") + '">' + esc(t.titulo) + '</div><div class="i"><small>' + esc(t.tipo) + " · " + esc(t.ano) + '</small><br><span class="pill' + (t.site === false ? " off" : "") + '">' + (t.site === false ? "fora do site" : "no site") + "</span></div></div>").join("");
+    $("#cards-trab").innerHTML = D.trabalhos.map(t => '<div class="ct" data-tr="' + t.id + '"><div class="capa" style="background-color:' + esc(t.cor || "#0B1324") + ((t.foto || ILU[t.id]) ? ";background-image:url(" + esc(t.foto || ILU[t.id]) + ")" : "") + '">' + esc(t.titulo) + '</div><div class="i"><small>' + esc(t.tipo) + " · " + esc(t.ano) + '</small><br><span class="pill' + (t.site === false ? " off" : "") + '">' + (t.site === false ? "fora do site" : "no site") + "</span></div></div>").join("");
     $$("[data-tr]").forEach(el => el.onclick = () => editarTrabalho(D.trabalhos.find(t => t.id === el.dataset.tr)));
   }
   function itemLinha(a) {
