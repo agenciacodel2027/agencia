@@ -232,3 +232,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .marca-tile .mono.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .marca-tile:hover .mono.logo{filter:none;box-shadow:0 10px 24px -14px rgba(11,30,63,.55)}
 .marca-tile .mono:not(.logo){width:64px;height:64px;border-radius:16px;font-size:18px}
+
+/* gatilhos e pertencimento */
+.hero{position:relative;isolation:isolate}
+.igreja-fundo{position:absolute;z-index:-1;left:-40px;bottom:-10px;width:min(620px,60%);opacity:.06;pointer-events:none}
+.garantias{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--cinza)}
+.garantias li{display:flex;align-items:center;gap:8px}
+.garantias li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:#1D4ED8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.imagine{padding-top:110px}
+.ad-lista{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ad{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.ad p{padding:18px 22px 18px 54px;position:relative;font-size:16px}
+.ad p::before{position:absolute;left:20px;top:17px;font:700 11px "Sora";letter-spacing:.06em;text-transform:uppercase}
+.ad .antes{color:var(--cinza);text-decoration:line-through;text-decoration-color:rgba(85,96,116,.35)}
+.ad .antes::before{content:"✕";color:#B4413C;font-size:15px}
+.ad .depois{background:linear-gradient(90deg,rgba(47,107,255,.08),rgba(124,77,255,.06));border-top:1px solid var(--linha);font-weight:600}
+.ad .depois::before{content:"✓";color:#1D4ED8;font-size:16px}
+.ad-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:34px}
+.ad-cta span{color:var(--cinza);font-size:15px}
+.daqui{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,var(--suave))}
+.igreja-grande{position:absolute;right:-60px;bottom:0;width:min(760px,62%);opacity:.13;pointer-events:none}
+.daqui-in{position:relative}
+.daqui-in > div{max-width:600px}
+.daqui h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;margin-bottom:20px}
+.daqui p{color:var(--cinza);font-size:18px;margin-bottom:24px}
+.daqui ul{list-style:none;display:grid;gap:12px;margin-bottom:30px}
+.daqui li{padding-left:28px;position:relative}
+.daqui li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#1D4ED8,#7C4DFF)}
+.credito{position:absolute;right:16px;bottom:10px;font-size:11px;color:#8A94A8}
+.credito a{color:inherit}
+@media (max-width:960px){
+  .ad-lista{grid-template-columns:1fr}
+  .igreja-fundo{width:90%;left:5%;opacity:.05}
+  .igreja-grande{width:100%;right:-20%;opacity:.09}
+}
