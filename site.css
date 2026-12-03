@@ -226,3 +226,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .hero h1 em{display:block}
 @media (prefers-reduced-motion:reduce){.selo-logo{animation:none}}
 @media (max-width:960px){.selo-logo{width:84px;height:84px;left:-6px;top:-30px}.marca.grande span{font-size:22px}.marca.grande img{width:40px;height:40px}}
+
+/* logos dos clientes: cinza, colorida ao passar o mouse */
+.marca-tile .mono.logo{width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--linha);overflow:hidden;filter:grayscale(1) contrast(1.05) opacity(.75)}
+.marca-tile .mono.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.marca-tile:hover .mono.logo{filter:none;box-shadow:0 10px 24px -14px rgba(11,30,63,.55)}
+.marca-tile .mono:not(.logo){width:64px;height:64px;border-radius:16px;font-size:18px}
