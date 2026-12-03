@@ -103,3 +103,7 @@ tbody tr:hover{background:#F4F7FC}
   .duas,.campos{grid-template-columns:1fr}
   .th-acoes{width:100%}.th-acoes input{flex:1;width:auto}
 }
+
+.marca img{width:34px;height:34px;border-radius:50%;display:block}
+.marca span{font-family:"Poppins","Sora",sans-serif;font-weight:800;letter-spacing:-.03em}
+.marca i{display:none}

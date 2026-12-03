@@ -175,3 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .clientes span{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza)}
 .clientes ul{list-style:none;display:flex;gap:12px 34px;flex-wrap:wrap}
 .clientes li{font:700 19px "Sora",sans-serif;color:var(--tinta);opacity:.72;letter-spacing:-.02em}
+
+.marca img{width:34px;height:34px;border-radius:50%;display:block}
+.marca span{font-family:"Poppins","Sora",sans-serif;font-weight:800;letter-spacing:-.03em}
+.marca i{display:none}

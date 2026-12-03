@@ -9,5 +9,5 @@ window.AG = {
   // WhatsApp com DDI e DDD, só números. Ex.: "5534999999999". Vazio = PENDENTE.
   whatsapp: "5534997211050",
   email: "",
-  instagram: ""
+  instagram: "@agenciacoro"
 };
