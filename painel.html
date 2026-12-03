@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plataforma · Agência</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+<script src="config.js"></script>
+<script src="trabalhos-publicados.js"></script>
+</head>
+<body>
+
+<!-- Trava -->
+<div id="trava">
+  <div class="trava-caixa">
+    <div class="marca"><i></i><span data-ag="nome">Agência</span></div>
+    <h1 id="trava-titulo">Plataforma da equipe</h1>
+    <p id="trava-texto">Digite a senha deste aparelho.</p>
+    <form id="trava-form">
+      <input type="password" id="trava-senha" placeholder="Senha" autocomplete="current-password" required>
+      <input type="password" id="trava-senha2" placeholder="Repita a senha" hidden>
+      <button class="btn">Entrar</button>
+    </form>
+    <small id="trava-aviso"></small>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <aside>
+    <div class="marca"><i></i><span data-ag="nome">Agência</span></div>
+    <nav id="menu">
+      <button data-aba="resumo" class="ativo">Resumo</button>
+      <button data-aba="funil">Atendimentos</button>
+      <button data-aba="clientes">Clientes</button>
+      <button data-aba="trabalhos">Trabalhos</button>
+      <button data-aba="ajustes">Ajustes</button>
+    </nav>
+    <div class="sync" id="sync">Só neste aparelho</div>
+    <a class="ver-site" href="index.html" target="_blank">Ver o site →</a>
+  </aside>
+
+  <main>
+    <!-- RESUMO -->
+    <section data-tela="resumo">
+      <header class="th"><h1>Bom dia</h1><button class="btn" data-novo="atendimento">+ Novo atendimento</button></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="duas">
+        <div class="bloco"><h2>Retornar hoje</h2><div id="retornar"></div></div>
+        <div class="bloco"><h2>Últimos atendimentos</h2><div id="ultimos"></div></div>
+      </div>
+    </section>
+
+    <!-- FUNIL -->
+    <section data-tela="funil" hidden>
+      <header class="th"><h1>Atendimentos</h1><div class="th-acoes"><input type="search" id="busca-funil" placeholder="Buscar"><button class="btn" data-novo="atendimento">+ Novo atendimento</button></div></header>
+      <div class="funil" id="funil"></div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section data-tela="clientes" hidden>
+      <header class="th"><h1>Clientes</h1><div class="th-acoes"><input type="search" id="busca-cli" placeholder="Buscar cliente"><button class="btn" data-novo="cliente">+ Novo cliente</button></div></header>
+      <div class="tabela-wrap"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Cidade</th><th>Atendimentos</th><th>Fechado</th></tr></thead><tbody id="tab-cli"></tbody></table></div>
+    </section>
+
+    <!-- TRABALHOS -->
+    <section data-tela="trabalhos" hidden>
+      <header class="th"><h1>Trabalhos realizados</h1><div class="th-acoes"><button class="btn claro" id="publicar-trab">Publicar no site</button><button class="btn" data-novo="trabalho">+ Novo trabalho</button></div></header>
+      <p class="sub">Os marcados "no site" aparecem na página de trabalhos. Depois de mudar, toque em "Publicar no site".</p>
+      <div class="cards-trab" id="cards-trab"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section data-tela="ajustes" hidden>
+      <header class="th"><h1>Ajustes</h1></header>
+      <div class="bloco">
+        <h2>Guardar na nuvem (GitHub)</h2>
+        <p class="sub">Os clientes ficam num repositório <b>privado</b> (ninguém de fora vê). Os trabalhos vão para o site público. A chave fica só neste aparelho.</p>
+        <div class="campos">
+          <label>Usuário do GitHub<input id="gh-dono" placeholder="agenciacodel2027"></label>
+          <label>Repositório do site<input id="gh-site" placeholder="agencia"></label>
+          <label>Repositório dos dados (privado)<input id="gh-dados" placeholder="agencia-dados"></label>
+          <label>Chave do GitHub<input id="gh-chave" type="password" placeholder="github_pat_..."></label>
+        </div>
+        <div class="acoes"><button class="btn" id="gh-ligar">Ligar</button><button class="btn claro" id="gh-baixar">Buscar da nuvem agora</button><button class="btn claro" id="gh-desligar">Desligar deste aparelho</button></div>
+        <p class="sub" id="gh-status"></p>
+      </div>
+      <div class="bloco">
+        <h2>Cópia de segurança</h2>
+        <p class="sub">Baixe um arquivo com tudo, ou carregue um arquivo baixado antes.</p>
+        <div class="acoes"><button class="btn claro" id="bk-baixar">Baixar cópia</button><label class="btn claro">Carregar cópia<input type="file" id="bk-carregar" accept=".json" hidden></label><button class="btn claro" id="trocar-senha">Trocar a senha</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Gaveta de edição -->
+<div id="gaveta" hidden><div class="fundo"></div><div class="gaveta-corpo" id="gaveta-corpo"></div></div>
+<div id="toast"></div>
+
+<script src="painel.js"></script>
+</body>
+</html>
