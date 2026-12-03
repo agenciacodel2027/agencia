@@ -97,7 +97,7 @@
     $$("[data-cli]").forEach(tr => tr.onclick = () => editarCliente(D.clientes.find(c => c.id === tr.dataset.cli)));
 
     // Trabalhos
-    $("#cards-trab").innerHTML = D.trabalhos.map(t => '<div class="ct" data-tr="' + t.id + '"><div class="capa" style="background-color:' + esc(t.cor || "#15140F") + (t.foto ? ";background-image:url(" + esc(t.foto) + ")" : "") + '">' + esc(t.titulo) + '</div><div class="i"><small>' + esc(t.tipo) + " · " + esc(t.ano) + '</small><br><span class="pill' + (t.site === false ? " off" : "") + '">' + (t.site === false ? "fora do site" : "no site") + "</span></div></div>").join("");
+    $("#cards-trab").innerHTML = D.trabalhos.map(t => '<div class="ct" data-tr="' + t.id + '"><div class="capa" style="background-color:' + esc(t.cor || "#0B1324") + (t.foto ? ";background-image:url(" + esc(t.foto) + ")" : "") + '">' + esc(t.titulo) + '</div><div class="i"><small>' + esc(t.tipo) + " · " + esc(t.ano) + '</small><br><span class="pill' + (t.site === false ? " off" : "") + '">' + (t.site === false ? "fora do site" : "no site") + "</span></div></div>").join("");
     $$("[data-tr]").forEach(el => el.onclick = () => editarTrabalho(D.trabalhos.find(t => t.id === el.dataset.tr)));
   }
   function itemLinha(a) {
@@ -202,13 +202,13 @@
 
   function editarTrabalho(t) {
     const novo = !t;
-    t = t || { id: id(), titulo: "", tipo: "", ano: String(new Date().getFullYear()), texto: "", link: "", foto: "", cor: "#15140F", site: true };
+    t = t || { id: id(), titulo: "", tipo: "", ano: String(new Date().getFullYear()), texto: "", link: "", foto: "", cor: "#0B1324", site: true };
     abrir("<h2>" + (novo ? "Novo trabalho" : "Trabalho") + "</h2>" +
       '<label>Cliente ou projeto<input id="t-tit" value="' + esc(t.titulo) + '"></label>' +
       '<div class="duas"><label>Tipo<input id="t-tipo" value="' + esc(t.tipo) + '" placeholder="Site + painel"></label><label>Ano<input id="t-ano" value="' + esc(t.ano) + '"></label></div>' +
       '<label>Descrição curta<textarea id="t-txt" rows="3">' + esc(t.texto) + "</textarea></label>" +
       '<label>Link (se estiver no ar)<input id="t-link" value="' + esc(t.link) + '" placeholder="https://"></label>' +
-      '<div class="duas"><label>Cor da capa<input id="t-cor" type="color" value="' + esc(t.cor || "#15140F") + '"></label><label>Foto da capa<input id="t-foto" type="file" accept="image/*"></label></div>' +
+      '<div class="duas"><label>Cor da capa<input id="t-cor" type="color" value="' + esc(t.cor || "#0B1324") + '"></label><label>Foto da capa<input id="t-foto" type="file" accept="image/*"></label></div>' +
       '<label style="display:flex;gap:8px;align-items:center"><input id="t-site" type="checkbox" style="width:auto"' + (t.site === false ? "" : " checked") + "> Mostrar no site</label>" +
       '<div class="acoes"><button class="btn" id="t-salvar">Salvar</button>' + (novo ? "" : '<button class="btn perigo" id="t-apagar">Apagar</button>') + "</div>",
       g => {
