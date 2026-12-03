@@ -15,7 +15,7 @@
   $("#rodape").textContent = "Agência Publicitária · CNPJ " + (AG.cnpj || "");
 
   // Trabalhos realizados (vêm da plataforma)
-  const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg", t6: "ilustracoes/natal.svg", t7: "ilustracoes/radio-fm.svg", t8: "ilustracoes/marca.svg", t9: "ilustracoes/identidade.svg", t10: "ilustracoes/marketing.svg" };
+  const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg", t6: "ilustracoes/natal.svg", t7: "ilustracoes/radio-fm.svg", t8: "ilustracoes/marca.svg", t9: "ilustracoes/identidade.svg", t10: "ilustracoes/marketing.svg", t11: "ilustracoes/vestibular.svg", t12: "ilustracoes/agro.svg", t13: "ilustracoes/filmagem.svg" };
   const lista = ((window.AG_TRABALHOS || {}).trabalhos || []).filter(t => t.site !== false).map(t => Object.assign({}, t, { foto: t.foto || ILU[t.id] || "" }));
   $("#lista-trabalhos").innerHTML = lista.map(t => {
     const tag = t.link ? "a" : "div";

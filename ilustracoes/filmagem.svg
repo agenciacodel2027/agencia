@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2440"/><stop offset=".62" stop-color="#1F5A6E"/><stop offset=".62" stop-color="#2F7A3E"/><stop offset="1" stop-color="#1E5A2C"/></linearGradient>
+    <linearGradient id="az" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="540" cy="70" r="34" fill="#FFD24D" opacity=".85"/>
+  <!-- plantação -->
+  <g stroke="#4FA35A" stroke-width="5" stroke-linecap="round" opacity=".8">
+    <path d="M0 260 Q320 230 640 260"/><path d="M0 290 Q320 258 640 290"/><path d="M0 322 Q320 288 640 322"/><path d="M0 354 Q320 318 640 354"/>
+  </g>
+  <!-- drone -->
+  <g transform="translate(250 70)">
+    <rect x="-70" y="-4" width="140" height="8" rx="4" fill="#E8EEFB"/>
+    <g fill="#E8EEFB"><ellipse cx="-70" cy="-10" rx="34" ry="5" opacity=".7"/><ellipse cx="70" cy="-10" rx="34" ry="5" opacity=".7"/></g>
+    <rect x="-34" y="-14" width="68" height="34" rx="12" fill="#F6F8FC"/>
+    <circle cx="0" cy="30" r="12" fill="#0B1324"/><circle cx="0" cy="30" r="6" fill="url(#az)"/>
+    <circle cx="22" cy="-2" r="3" fill="#FF4D5E"/>
+  </g>
+  <!-- cone de gravação do drone -->
+  <path d="M250 104 L170 250 H330 Z" fill="#fff" opacity=".08"/>
+  <!-- câmera no tripé -->
+  <g transform="translate(420 150)">
+    <rect x="0" y="0" width="110" height="64" rx="12" fill="#F6F8FC"/>
+    <path d="M110 18 L150 0 V64 L110 46 Z" fill="#C9D5F2"/>
+    <circle cx="44" cy="32" r="22" fill="#0B1324"/><circle cx="44" cy="32" r="13" fill="url(#az)"/>
+    <circle cx="94" cy="14" r="5" fill="#FF4D5E"/>
+    <path d="M30 64 L10 160 M80 64 L100 160 M55 64 V160" stroke="#E8EEFB" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- claquete -->
+  <g transform="translate(70 186) rotate(-8)">
+    <rect width="120" height="80" rx="8" fill="#0B1324"/>
+    <path d="M0 0 h120 v22 h-120z" fill="#F6F8FC"/>
+    <g fill="#0B1324"><path d="M14 0 l14 22 h14 l-14 -22z M50 0 l14 22 h14 l-14 -22z M86 0 l14 22 h14 l-14 -22z"/></g>
+    <rect x="14" y="38" width="60" height="7" rx="3" fill="#fff" opacity=".6"/><rect x="14" y="54" width="86" height="7" rx="3" fill="#fff" opacity=".35"/>
+  </g>
+</svg>

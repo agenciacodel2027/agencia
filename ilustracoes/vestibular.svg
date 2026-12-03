@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1E4A"/><stop offset="1" stop-color="#1E3F9A"/></linearGradient>
+    <linearGradient id="az" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD24D"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grade)"/>
+  <!-- cartazes das campanhas, um atrás do outro -->
+  <g transform="translate(330 70) rotate(8)"><rect width="190" height="250" rx="14" fill="#C9D5F2"/></g>
+  <g transform="translate(316 60) rotate(3)"><rect width="190" height="250" rx="14" fill="#E8EEFB"/></g>
+  <g transform="translate(300 50)">
+    <rect width="190" height="250" rx="14" fill="#F6F8FC"/>
+    <rect x="14" y="14" width="162" height="120" rx="10" fill="url(#az)"/>
+    <text x="28" y="56" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="19" fill="#fff">VESTIBULAR</text>
+    <rect x="28" y="72" width="70" height="28" rx="14" fill="url(#ouro)"/>
+    <text x="40" y="92" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="15" fill="#0B1324">2021</text>
+    <circle cx="150" cy="104" r="16" fill="#fff" opacity=".25"/>
+    <rect x="14" y="148" width="120" height="10" rx="5" fill="#0B1324"/>
+    <rect x="14" y="166" width="150" height="7" rx="3" fill="#C9D5F2"/><rect x="14" y="180" width="130" height="7" rx="3" fill="#C9D5F2"/>
+    <rect x="14" y="206" width="100" height="28" rx="14" fill="#0B1324"/>
+    <rect x="28" y="217" width="72" height="6" rx="3" fill="#fff" opacity=".7"/>
+  </g>
+  <!-- etiquetas dos anos -->
+  <g font-family="Sora, Arial, sans-serif" font-weight="800" font-size="14">
+    <g transform="translate(520 60)"><rect width="74" height="30" rx="15" fill="#F6F8FC"/><text x="17" y="20" fill="#0B1324">2019</text></g>
+    <g transform="translate(530 104)"><rect width="74" height="30" rx="15" fill="#F6F8FC"/><text x="17" y="20" fill="#0B1324">2020</text></g>
+    <g transform="translate(520 148)"><rect width="74" height="30" rx="15" fill="url(#ouro)"/><text x="17" y="20" fill="#0B1324">2021</text></g>
+  </g>
+  <!-- capelo -->
+  <g transform="translate(150 150)">
+    <path d="M-110 0 L0 -50 L110 0 L0 50 Z" fill="#F6F8FC"/>
+    <path d="M-66 22 V70 C-66 96 66 96 66 70 V22 L0 52 Z" fill="#E8EEFB"/>
+    <path d="M-110 0 L0 50 L110 0" fill="none" stroke="#C9D5F2" stroke-width="2"/>
+    <path d="M86 12 V86" stroke="url(#ouro)" stroke-width="5"/>
+    <path d="M78 86 h16 l6 30 h-28 z" fill="url(#ouro)"/>
+    <circle cx="0" cy="0" r="8" fill="#0B1324"/>
+  </g>
+  <!-- livros -->
+  <g transform="translate(70 270)">
+    <rect width="150" height="20" rx="4" fill="url(#ouro)"/><rect x="10" y="-20" width="134" height="20" rx="4" fill="#F6F8FC"/><rect x="4" y="-40" width="140" height="20" rx="4" fill="url(#az)"/>
+  </g>
+</svg>

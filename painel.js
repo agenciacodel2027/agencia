@@ -9,7 +9,7 @@
   const dataBR = d => d ? d.split("-").reverse().join("/") : "";
   $$("[data-ag=nome]").forEach(el => el.textContent = AG.nome || "Agência");
 
-  const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg", t6: "ilustracoes/natal.svg", t7: "ilustracoes/radio-fm.svg", t8: "ilustracoes/marca.svg", t9: "ilustracoes/identidade.svg", t10: "ilustracoes/marketing.svg" };
+  const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg", t6: "ilustracoes/natal.svg", t7: "ilustracoes/radio-fm.svg", t8: "ilustracoes/marca.svg", t9: "ilustracoes/identidade.svg", t10: "ilustracoes/marketing.svg", t11: "ilustracoes/vestibular.svg", t12: "ilustracoes/agro.svg", t13: "ilustracoes/filmagem.svg" };
   const CH = { dados: "ag_dados", senha: "ag_senha", gh: "ag_github" };
   const ETAPAS = [["novo", "Novo"], ["conversa", "Em conversa"], ["proposta", "Proposta"], ["fechado", "Fechado"], ["perdido", "Perdido"]];
   const SERVICOS = ["Site com painel", "Atendimento com IA", "Sistema de gestão", "Robô de automação", "Redes sociais e Google", "Aplicativo", "Rádio, portal ou painel de dados", "Outro"];
