@@ -7,7 +7,7 @@ window.AG = {
   endereco: "Jardim Vitória II · Coromandel, MG · CEP 38550-000",
   desde: 2019,
   // WhatsApp com DDI e DDD, só números. Ex.: "5534999999999". Vazio = PENDENTE.
-  whatsapp: "",
+  whatsapp: "5534997211050",
   email: "",
   instagram: ""
 };
