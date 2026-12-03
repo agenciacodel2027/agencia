@@ -4,6 +4,7 @@ window.AG_TRABALHOS = {
   trabalhos: [
     { id: "t1", titulo: "Prefeitura Municipal de Coromandel", tipo: "Produção de vídeo", ano: "até 2024", texto: "Nosso carro-chefe: vídeos institucionais e cobertura das ações do município para a Prefeitura.", link: "", foto: "", cor: "#1F4E79" },
     { id: "t10", titulo: "ACIC / CDL Coromandel", tipo: "Marketing completo", ano: "", texto: "Cuidávamos de todo o marketing da associação do comércio: campanhas, peças e divulgação para os lojistas da cidade.", link: "", foto: "", cor: "#0F4C81" },
+    { id: "t14", titulo: "ExpoCoró", tipo: "Marketing do evento", ano: "", texto: "Fizemos o marketing da ExpoCoró durante alguns anos: divulgação, campanhas e cobertura da festa.", link: "", foto: "", cor: "#3A1458" },
     { id: "t11", titulo: "Faculdade Cidade de Coromandel", tipo: "Marketing e vestibular", ano: "2019 a 2021", texto: "Cuidamos do marketing da faculdade por muito tempo, com as campanhas de vestibular de 2019, 2020 e 2021.", link: "", foto: "", cor: "#1E3F9A" },
     { id: "t6", titulo: "Super 95 FM", tipo: "Rebranding + slogan + campanhas", ano: "", texto: "Fizemos o rebranding da marca e criamos o slogan “A Rádio da Família”. Também a campanha de Natal com a primeira árvore de Natal gigante de Coromandel.", link: "", foto: "", cor: "#1B2E6B" },
     { id: "t7", titulo: "Rádio Gerais FM 97,9", tipo: "Campanhas e publicidade", ano: "", texto: "Vários trabalhos para a rádio, como a campanha “Natal Demais é na Gerais”, com o personagem Ribeirão vestido de Ribeiro Noel.", link: "", foto: "", cor: "#0E5B45" },

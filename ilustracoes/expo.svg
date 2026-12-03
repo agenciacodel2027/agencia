@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120A2E"/><stop offset="1" stop-color="#3A1458"/></linearGradient>
+    <linearGradient id="az" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD24D" stop-opacity=".55"/><stop offset="1" stop-color="#FFD24D" stop-opacity="0"/></linearGradient>
+    <linearGradient id="couro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C98A4B"/><stop offset="1" stop-color="#8A5526"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <!-- fogos -->
+  <g stroke-linecap="round" stroke-width="3">
+    <g transform="translate(110 70)" stroke="#FFD24D"><path d="M0 -26 V-10 M0 10 V26 M-26 0 H-10 M10 0 H26 M-18 -18 L-8 -8 M8 8 L18 18 M18 -18 L8 -8 M-8 8 L-18 18"/></g>
+    <g transform="translate(540 60)" stroke="#FF6FB5"><path d="M0 -30 V-12 M0 12 V30 M-30 0 H-12 M12 0 H30 M-21 -21 L-9 -9 M9 9 L21 21 M21 -21 L9 -9 M-9 9 L-21 21"/></g>
+    <g transform="translate(470 120)" stroke="#6FC3FF"><path d="M0 -18 V-7 M0 7 V18 M-18 0 H-7 M7 0 H18"/></g>
+  </g>
+  <!-- feixes de luz -->
+  <path d="M200 40 L120 300 H260 Z" fill="url(#luz)"/>
+  <path d="M440 40 L380 300 H520 Z" fill="url(#luz)"/>
+  <!-- palco -->
+  <g transform="translate(150 120)">
+    <rect x="0" y="0" width="340" height="16" rx="4" fill="#2A3757"/>
+    <rect x="10" y="16" width="8" height="130" fill="#2A3757"/><rect x="322" y="16" width="8" height="130" fill="#2A3757"/>
+    <rect x="40" y="30" width="260" height="90" rx="8" fill="#0B1324" stroke="#fff" stroke-opacity=".15"/>
+    <text x="170" y="86" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-weight="800" font-size="34" fill="#FFD24D">EXPO</text>
+    <g fill="#FFD24D"><circle cx="50" cy="8" r="4"/><circle cx="110" cy="8" r="4"/><circle cx="170" cy="8" r="4"/><circle cx="230" cy="8" r="4"/><circle cx="290" cy="8" r="4"/></g>
+    <rect x="-20" y="140" width="380" height="20" rx="4" fill="#1A2540"/>
+  </g>
+  <!-- chapéu -->
+  <g transform="translate(320 262)">
+    <ellipse cx="0" cy="20" rx="120" ry="20" fill="url(#couro)"/>
+    <path d="M-60 18 C-64 -30 -30 -46 0 -34 C30 -46 64 -30 60 18 Z" fill="url(#couro)"/>
+    <path d="M-58 4 C-20 14 20 14 58 4 L60 18 C20 28 -20 28 -60 18 Z" fill="#3A1F0D"/>
+  </g>
+  <!-- público -->
+  <g fill="#0B1324">
+    <circle cx="40" cy="318" r="12"/><rect x="26" y="328" width="28" height="40" rx="10"/>
+    <circle cx="84" cy="312" r="13"/><rect x="69" y="323" width="30" height="40" rx="10"/>
+    <circle cx="560" cy="316" r="12"/><rect x="546" y="326" width="28" height="40" rx="10"/>
+    <circle cx="604" cy="310" r="13"/><rect x="589" y="321" width="30" height="40" rx="10"/>
+  </g>
+  <!-- ingresso -->
+  <g transform="translate(40 150) rotate(-10)">
+    <rect width="110" height="56" rx="10" fill="#F6F8FC"/>
+    <circle cx="0" cy="28" r="9" fill="#120A2E"/><circle cx="110" cy="28" r="9" fill="#120A2E"/>
+    <rect x="20" y="14" width="60" height="9" rx="4" fill="url(#az)"/><rect x="20" y="31" width="44" height="7" rx="3" fill="#C9D5F2"/>
+  </g>
+</svg>
