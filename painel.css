@@ -107,3 +107,27 @@ tbody tr:hover{background:#F4F7FC}
 .marca img{width:34px;height:34px;border-radius:50%;display:block}
 .marca span{font-family:"Poppins","Sora",sans-serif;font-weight:800;letter-spacing:-.03em}
 .marca i{display:none}
+
+/* Agenda e projetos */
+.ag-nova{display:grid;grid-template-columns:1fr 210px 130px auto;gap:8px;margin-bottom:12px}
+.ag-filtros{display:flex;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
+.ag-filtros button{border:1px solid #d6dbe6;background:#fff;border-radius:999px;padding:5px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.ag-filtros button.ativo{background:#0B1E3F;color:#fff;border-color:#0B1E3F}
+.ag-item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #eef1f6}
+.ag-item input{width:auto;margin:0}
+.ag-item .tx{flex:1}
+.ag-item small{color:#6b7385}
+.ag-item.atrasado small{color:#c62828;font-weight:600}
+.ag-item.feito .tx{text-decoration:line-through;opacity:.55}
+.ag-item .x{border:0;background:none;color:#9aa1b1;cursor:pointer;font-size:18px}
+.ag-dv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f6;font-size:14px}
+.ag-dv small{color:#6b7385;display:block}
+.ag-tot{margin-top:10px;font-weight:700}
+.pj-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pj{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pj h3{font:700 17px Sora,sans-serif;margin:0}
+.pj .st{font-size:12px;font-weight:600}
+.pj .st.ok{color:#1b8a4b}.pj .st.fora{color:#c62828}.pj .st.nd{color:#6b7385}
+.pj .lk{display:flex;gap:8px;margin-top:6px}
+.pj .lk a{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid #d6dbe6;text-decoration:none;color:#0B1E3F}
+@media(max-width:760px){.ag-nova{grid-template-columns:1fr}}

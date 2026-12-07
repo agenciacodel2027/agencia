@@ -303,6 +303,66 @@
     $("#trocar-senha").onclick = () => prepararTrava(true);
   })();
 
+  // ---------- Agenda e projetos (secretaria.json, o mesmo arquivo do robô do Telegram) ----------
+  let SEC = null, SECsha = null, filtroAg = "todos";
+  const reaisN = v => v == null || v === "" ? "valor a confirmar" : (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const momentoAg = q => q ? new Date(q.length > 10 ? q + ":00-03:00" : q + "T08:00:00-03:00") : null;
+  function quandoAg(q) {
+    if (!q) return "sem data";
+    const d = momentoAg(q), h = new Date(); h.setHours(0, 0, 0, 0);
+    const dias = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - h) / 864e5);
+    const nome = dias === 0 ? "hoje" : dias === 1 ? "amanhã" : dias === -1 ? "ontem" : d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" });
+    return nome + (q.length > 10 ? " às " + q.slice(11, 16) : "");
+  }
+  async function carregarSec() {
+    const c = ghConf(); if (!c) return;
+    try {
+      const r = await ghApi(c, c.dados, "/contents/secretaria.json");
+      if (!r) { $("#ag-lista").innerHTML = '<p class="vazio">A agenda ainda não foi criada.</p>'; return; }
+      SEC = JSON.parse(deB64(r.content)); SECsha = r.sha; desenharSec();
+    } catch (e) { $("#ag-lista").innerHTML = '<p class="vazio">Não abri a agenda: ' + esc(e.message) + "</p>"; }
+  }
+  async function guardarSec(mudar) {
+    const c = ghConf(); if (!c) return toast("Ligue a nuvem em Ajustes primeiro.");
+    for (let tent = 0; tent < 2; tent++) {
+      const r = await ghApi(c, c.dados, "/contents/secretaria.json"); SEC = JSON.parse(deB64(r.content)); SECsha = r.sha;
+      mudar(SEC); SEC.em = Date.now();
+      try { await ghApi(c, c.dados, "/contents/secretaria.json", { method: "PUT", body: JSON.stringify({ message: "Agenda pela plataforma", content: b64(JSON.stringify(SEC, null, 1)), sha: SECsha }) }); break; }
+      catch (e) { if (tent) { toast("Não guardou: " + e.message); return; } }
+    }
+    await carregarSec();
+  }
+  function desenharSec() {
+    if (!SEC) return;
+    const agora = new Date();
+    let ts = (SEC.tarefas || []).slice();
+    ts = filtroAg === "feitos" ? ts.filter(t => t.feito) : ts.filter(t => !t.feito && (filtroAg === "todos" || (t.tipo || "trabalho") === filtroAg));
+    ts.sort((a, b) => (!a.quando) - (!b.quando) || (momentoAg(a.quando) || 0) - (momentoAg(b.quando) || 0) || a.n - b.n);
+    $("#ag-lista").innerHTML = ts.length ? ts.map(t => {
+      const atr = t.quando && !t.feito && momentoAg(t.quando) < agora;
+      return '<div class="ag-item' + (t.feito ? " feito" : "") + (atr ? " atrasado" : "") + '"><input type="checkbox" data-agf="' + t.n + '"' + (t.feito ? " checked" : "") + '><div class="tx"><b>' + t.n + "</b> · " + (t.tipo === "pessoal" ? "👤 " : "") + esc(t.texto) + "<br><small>" + quandoAg(t.quando) + "</small></div>" + '<button class="x" title="Tirar da agenda" data-agx="' + t.n + '">×</button></div>';
+    }).join("") : '<p class="vazio">Nada aqui.</p>';
+    $$("[data-agf]").forEach(el => el.onchange = () => guardarSec(s => { const t = s.tarefas.find(x => x.n == el.dataset.agf); if (t) t.feito = el.checked ? new Date().toISOString() : ""; }));
+    $$("[data-agx]").forEach(el => el.onclick = () => { if (confirm("Tirar da agenda?")) guardarSec(s => { s.tarefas = s.tarefas.filter(x => x.n != el.dataset.agx); }); });
+    const dv = (SEC.dividas || []).filter(d => !d.quitada);
+    $("#ag-dividas").innerHTML = dv.map(d => '<div class="ag-dv"><div>' + esc(d.credor) + (d.obs ? "<small>" + esc(d.obs) + "</small>" : "") + "</div><b>" + reaisN(d.valor) + "</b></div>").join("") + '<div class="ag-tot">Total conhecido: ' + reaisN(dv.reduce((s, d) => s + (+d.valor || 0), 0)) + "</div>";
+    const fx = SEC.fixas || [];
+    $("#ag-fixas").innerHTML = fx.map(f => '<div class="ag-dv"><div>' + esc(f.nome) + (f.obs ? "<small>" + esc(f.obs) + "</small>" : "") + "</div><b>" + reaisN(f.valor) + "</b></div>").join("") + '<div class="ag-tot">Total por mês: ' + reaisN(fx.reduce((s, f) => s + (+f.valor || 0), 0)) + "</div>";
+    $("#pj-lista").innerHTML = (SEC.projetos || []).map((p, i) => '<div class="pj"><h3>' + esc(p.nome) + '</h3><small>' + esc(p.situacao || "") + '</small><span class="st ' + (p.no_ar === true ? "ok" : p.no_ar === false ? "fora" : "nd") + '" id="pj-st-' + i + '">' + (p.no_ar === true ? "● no ar" : p.no_ar === false ? "● fora do ar" : "● não conferido") + '</span><div class="lk">' + (p.site ? '<a href="' + esc(p.site) + '" target="_blank" rel="noopener">Abrir site</a>' : "") + (p.painel ? '<a href="' + esc(p.painel) + '" target="_blank" rel="noopener">Painel</a>' : "") + "</div></div>").join("");
+  }
+  $$(".ag-filtros button").forEach(b => b.onclick = () => { filtroAg = b.dataset.f; $$(".ag-filtros button").forEach(x => x.classList.toggle("ativo", x === b)); desenharSec(); });
+  $("#ag-recarregar").onclick = carregarSec;
+  $("#ag-add").onclick = () => {
+    const texto = $("#ag-texto").value.trim(); if (!texto) return toast("Escreva o compromisso.");
+    const q = $("#ag-quando").value || "", tipo = $("#ag-tipo").value;
+    guardarSec(s => { s.seq = (s.seq || 0) + 1; s.tarefas.push({ n: s.seq, texto, quando: q.slice(0, 16), criado: new Date().toISOString(), feito: "", avisos: {}, origem: "plataforma", tipo }); }).then(() => { $("#ag-texto").value = ""; $("#ag-quando").value = ""; toast("Anotado. A secretária vai lembrar."); });
+  };
+  $("#pj-checar").onclick = () => (SEC && SEC.projetos || []).forEach((p, i) => {
+    const el = $("#pj-st-" + i); if (!p.site || !el) return; el.className = "st nd"; el.textContent = "● conferindo…";
+    fetch(p.site, { mode: "no-cors", cache: "no-store" }).then(() => { el.className = "st ok"; el.textContent = "● no ar"; }).catch(() => { el.className = "st fora"; el.textContent = "● fora do ar"; });
+  });
+  $$("#menu button").forEach(b => b.addEventListener("click", () => { if (["agenda", "projetos"].includes(b.dataset.aba)) carregarSec(); }));
+
   // Início
   if (sessionStorage.getItem("ag_aberto") && temSenha()) { $("#trava").hidden = true; $("#app").hidden = false; desenhar(); puxarNuvem(true); }
   else prepararTrava(false);

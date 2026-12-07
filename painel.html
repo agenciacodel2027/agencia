@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="painel.css?v=14">
-<script src="config.js?v=14"></script>
+<link rel="stylesheet" href="painel.css?v=15">
+<script src="config.js?v=15"></script>
 <script src="trabalhos-publicados.js"></script>
 </head>
 <body>
@@ -35,6 +35,8 @@
     <div class="marca"><img src="logo.svg" alt="" width="30" height="30"><span>agência</span></div>
     <nav id="menu">
       <button data-aba="resumo" class="ativo">Resumo</button>
+      <button data-aba="agenda">Agenda</button>
+      <button data-aba="projetos">Projetos</button>
       <button data-aba="funil">Atendimentos</button>
       <button data-aba="clientes">Clientes</button>
       <button data-aba="trabalhos">Trabalhos</button>
@@ -53,6 +55,28 @@
         <div class="bloco"><h2>Retornar hoje</h2><div id="retornar"></div></div>
         <div class="bloco"><h2>Últimos atendimentos</h2><div id="ultimos"></div></div>
       </div>
+    </section>
+
+    <!-- AGENDA (a mesma do robô secretária do Telegram) -->
+    <section data-tela="agenda" hidden>
+      <header class="th"><h1>Agenda</h1><div class="th-acoes"><button class="btn claro" id="ag-recarregar">Atualizar</button></div></header>
+      <p class="sub">É a mesma agenda do robô secretária do Telegram: o que você anota lá aparece aqui, e o que anota aqui ela lembra lá.</p>
+      <div class="bloco">
+        <div class="ag-nova"><input id="ag-texto" placeholder="Ex.: reunião com a Dayana amanhã às 13:30"><input id="ag-quando" type="datetime-local"><select id="ag-tipo"><option value="trabalho">Trabalho</option><option value="pessoal">Pessoal</option></select><button class="btn" id="ag-add">Anotar</button></div>
+        <div class="ag-filtros"><button class="ativo" data-f="todos">Tudo</button><button data-f="trabalho">Trabalho</button><button data-f="pessoal">Pessoal</button><button data-f="feitos">Feitos</button></div>
+        <div id="ag-lista"><p class="vazio">Ligue a nuvem em Ajustes para ver a agenda.</p></div>
+      </div>
+      <div class="duas">
+        <div class="bloco"><h2>Dívidas</h2><div id="ag-dividas"></div></div>
+        <div class="bloco"><h2>Despesas fixas do mês</h2><div id="ag-fixas"></div></div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section data-tela="projetos" hidden>
+      <header class="th"><h1>Portais e sistemas</h1><div class="th-acoes"><button class="btn claro" id="pj-checar">Ver quem está no ar</button></div></header>
+      <p class="sub">Todos os sites, portais e sistemas que a agência mantém, com o atalho para o painel de cada um.</p>
+      <div class="pj-grade" id="pj-lista"><p class="vazio">Ligue a nuvem em Ajustes para ver os projetos.</p></div>
     </section>
 
     <!-- FUNIL -->
@@ -102,6 +126,6 @@
 <div id="gaveta" hidden><div class="fundo"></div><div class="gaveta-corpo" id="gaveta-corpo"></div></div>
 <div id="toast"></div>
 
-<script src="painel.js?v=14"></script>
+<script src="painel.js?v=15"></script>
 </body>
 </html>
