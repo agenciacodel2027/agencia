@@ -20,10 +20,10 @@
   $("#lista-trabalhos").innerHTML = lista.map(t => {
     const tag = t.link ? "a" : "div";
     const href = t.link ? ' href="' + esc(t.link) + '" target="_blank" rel="noopener"' : "";
-    return "<" + tag + ' class="proj sobe"' + href + '>' +
+    return "<" + tag + ' class="proj sobe' + (t.criador ? " destaque" : "") + '"' + href + '>' +
       '<div class="capa" style="background:' + esc(t.cor || "#15140F") + '">' + (t.foto ? '<img src="' + esc(t.foto) + '" alt="' + esc(t.titulo) + '" loading="lazy">' : "<strong>" + esc(t.titulo) + "</strong>") + "</div>" +
-      '<div class="info"><h3>' + esc(t.titulo) + '</h3><span class="tipo">' + esc(t.tipo) + (t.ano ? " · " + esc(t.ano) : "") + "</span><p>" + esc(t.texto) + "</p>" +
-      (t.link ? '<span class="ver">Abrir →</span>' : "") + "</div></" + tag + ">";
+      '<div class="info">' + (t.criador ? '<span class="selo-criador">Criação nossa</span>' : "") + '<h3>' + esc(t.titulo) + '</h3><span class="tipo">' + esc(t.tipo) + (t.ano ? " · " + esc(t.ano) : "") + "</span><p>" + esc(t.texto) + "</p>" +
+      (t.link ? '<span class="ver">Ver site ↗</span>' : "") + "</div></" + tag + ">";
   }).join("");
 
   // Escolha de plano preenche o formulário

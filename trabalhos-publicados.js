@@ -2,6 +2,7 @@
 window.AG_TRABALHOS = {
   em: 0,
   trabalhos: [
+    { id: "t15", titulo: "App VAZEI", tipo: "Aplicativo de corridas e entregas", ano: "2026", texto: "Somos os criadores do VAZEI, o aplicativo de corridas e entregas de Coromandel: app do passageiro, app do motorista, Pix automático e painel de gestão.", link: "https://www.appvazei.com.br", foto: "", cor: "#111111", criador: true },
     { id: "t1", titulo: "Prefeitura Municipal de Coromandel", tipo: "Produção de vídeo", ano: "até 2024", texto: "Nosso carro-chefe: vídeos institucionais e cobertura das ações do município para a Prefeitura.", link: "", foto: "", cor: "#1F4E79" },
     { id: "t10", titulo: "ACIC / CDL Coromandel", tipo: "Marketing completo", ano: "", texto: "Cuidávamos de todo o marketing da associação do comércio: campanhas, peças e divulgação para os lojistas da cidade.", link: "", foto: "", cor: "#0F4C81" },
     { id: "t14", titulo: "ExpoCoró", tipo: "Marketing do evento", ano: "", texto: "Fizemos o marketing da ExpoCoró durante alguns anos: divulgação, campanhas e cobertura da festa.", link: "", foto: "", cor: "#3A1458" },
