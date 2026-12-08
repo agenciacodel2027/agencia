@@ -41,10 +41,12 @@
   function cartao(p, gerado) {
     const tot = F.totalPedido(p), et = etapa(p);
     return '<div class="ctr-item' + (gerado ? " et-" + et : "") + '" data-p="' + esc(p.id) + '">' +
-      '<div class="ctr-info"><b>' + esc(nome(p)) + "</b><small>Pedido " + esc(p.numero) + " · " + brl(tot) + (gerado ? " · gerado em " + dataBR(p.contratoEm || p.data) : " · " + dataBR(p.data)) + "</small>" +
+      '<div class="ctr-info"><b>' + esc(nome(p)) + "</b><small>Pedido " + esc(p.numero) + " · " + brl(tot) + (gerado ? " · gerado em " + dataBR(p.contratoEm || p.data) : " · " + dataBR(p.data)) + (p.contratoEnviado ? " · mandado por " + esc(p.contratoEnviado.via) + " em " + dataBR(p.contratoEnviado.em) : "") + "</small>" +
       (gerado ? '<span class="ctr-etapa">' + esc(ROT[et]) + "</span>" : '<span class="ctr-etapa falta">Sem contrato</span>') + "</div>" +
       '<div class="ctr-acoes">' + (gerado
-        ? '<button class="btn mini gov" data-a="gov">Assinar no gov.br</button><button class="btn claro mini" data-a="abrir">Abrir</button><button class="btn claro mini" data-a="rel">Pagamentos</button>' +
+        ? (et === "gerado" ? '<button class="btn mini gov" data-a="gov">Assinar no gov.br</button>' : "") +
+          (et !== "cliente" ? '<button class="btn mini' + (et === "eu" ? " gov" : " claro") + '" data-a="enviar">Mandar ao cliente' + (p.contratoEnviado ? " de novo" : "") + "</button>" : "") +
+          (et !== "gerado" ? '<button class="btn claro mini" data-a="gov">Assinar de novo</button>' : "") + '<button class="btn claro mini" data-a="abrir">Abrir</button><button class="btn claro mini" data-a="rel">Pagamentos</button>' +
           '<select data-a="etapa" title="Etapa do contrato">' + ETAPAS.map(([k, n]) => '<option value="' + k + '"' + (k === et ? " selected" : "") + ">" + n + "</option>").join("") + "</select>"
         : '<button class="btn mini" data-a="gerar">Gerar contrato</button><button class="btn claro mini" data-a="pedido">Ver pedido</button>') + "</div></div>";
   }
@@ -71,7 +73,36 @@
     if (a === "abrir") return F.editorContrato(p);
     if (a === "gov") return F.editorContrato(p, true);
     if (a === "rel") return F.imprimirRelacao(p);
+    if (a === "enviar") return enviar(p);
   });
+
+  // Mandar o contrato ao cliente: WhatsApp, e-mail ou impresso para assinar à mão (quem não tem nenhum dos dois)
+  const ROBO = "http://127.0.0.1:8830";
+  function enviar(p) {
+    const c = P.cli(p.clienteId) || {}, e = P.D.empresa || {};
+    const primeiro = (c.nome || "").split(" ")[0] || "tudo bem";
+    const fone = String(c.telefone || c.whats || "").replace(/\D/g, "");
+    const zap = fone ? (fone.length <= 11 ? "55" + fone : fone) : "";
+    const assinadoPorMim = etapa(p) !== "gerado";
+    const texto = "Olá, " + primeiro + "! Aqui é da " + (e.fantasia || "Agência") + ". Segue o contrato " + p.numero + (assinadoPorMim ? ", já assinado por nós pelo gov.br" : "") + ".\n\n" +
+      "Para assinar também (é grátis e leva uns 2 minutos):\n1. Entre em assinador.iti.br com a sua conta gov.br;\n2. Envie o PDF do contrato e clique na linha CONTRATANTE para pôr a sua assinatura;\n3. Confirme o código que chega no seu celular;\n4. Baixe o arquivo assinado e me mande de volta por aqui.\n\n" +
+      "Se preferir, pode imprimir, assinar à mão e me mandar a foto ou o escaneado. Qualquer dúvida, é só chamar!";
+    const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
+    P.abrir('<h2>Mandar o contrato ao cliente</h2><p class="sub">' + esc(c.empresa || c.nome || "") + (assinadoPorMim ? " · já assinado por você" : " · ainda sem a sua assinatura") + "</p>" +
+      '<div class="env-op' + (zap ? "" : " sem") + '"><b>💬 WhatsApp</b><span>' + (zap ? esc(c.telefone || c.whats) : "Cliente sem WhatsApp cadastrado") + '</span>' + (zap ? '<a class="btn" id="env-zap" target="_blank" rel="noopener" href="https://wa.me/' + zap + "?text=" + encodeURIComponent(texto) + '">Abrir o WhatsApp com a mensagem</a>' : "") + "</div>" +
+      '<div class="env-op' + (c.email ? "" : " sem") + '"><b>✉️ E-mail</b><span>' + (c.email ? esc(c.email) : "Cliente sem e-mail cadastrado") + "</span>" + (c.email ? '<a class="btn" id="env-mail" href="mailto:' + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(texto) + '">Abrir o e-mail com a mensagem</a>' : "") + "</div>" +
+      '<div class="env-op"><b>🖊️ Assinatura à mão</b><span>Para quem não tem WhatsApp nem e-mail: imprime 2 vias, os dois assinam e cada um fica com uma.</span><button class="btn claro" id="env-imp">Imprimir as 2 vias</button></div>' +
+      '<p class="sub">O PDF ' + (assinadoPorMim ? "assinado" : "") + ' fica na pasta do cliente (03 CONTRATO): anexe na conversa. <button class="btn claro mini" id="env-pasta">Abrir a pasta</button></p>' +
+      '<details><summary>Ver a mensagem</summary><textarea rows="9" id="env-txt" readonly>' + esc(texto) + "</textarea></details>",
+      g => {
+        const marcar = via => { p.contratoEnviado = { via, em: hoje() }; P.salvar(); desenhar(); };
+        if ($("#env-zap", g)) $("#env-zap", g).onclick = () => marcar("WhatsApp");
+        if ($("#env-mail", g)) $("#env-mail", g).onclick = () => marcar("e-mail");
+        $("#env-imp", g).onclick = () => { marcar("impresso"); P.fechar(); F.editorContrato(p); setTimeout(() => { const b = $("#ct-pdf"); if (b) b.click(); }, 400); };
+        $("#env-pasta", g).onclick = () => fetch(ROBO + "/mostrar?cliente=" + encodeURIComponent(c.empresa || c.nome || "") + "&arquivo=" + encodeURIComponent(p.contratoArquivo || ""))
+          .then(r => r.json()).then(j => toast(j.ok ? "Abri a pasta do cliente no computador." : "Não achei a pasta.")).catch(() => toast("A pasta só abre no computador da agência, com o robô ligado."));
+      });
+  }
   sec.addEventListener("change", ev => {
     const s = ev.target.closest("select[data-a=etapa]"); if (!s) return;
     const p = achar(s); if (!p) return;
@@ -79,6 +110,7 @@
     P.salvar(); desenhar(); toast("Contrato: " + ROT[s.value] + ".");
   });
 
+  window.AGCtr = { desenhar: () => { if (!sec.hidden) desenhar(); else selo(); } };
   // Atualiza quando o contrato é gerado ou fechado em outra parte do painel
   const antes = F.desenhar;
   F.desenhar = function () { const r = antes.apply(this, arguments); if (!sec.hidden) desenhar(); else selo(); return r; };

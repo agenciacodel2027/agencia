@@ -479,17 +479,55 @@
       let g = $("#ct-gov-passos", tela); if (g) g.remove();
       g = document.createElement("div"); g.id = "ct-gov-passos";
       g.innerHTML = '<div class="gp-caixa" role="dialog" aria-label="Assinar no gov.br"><button class="x" id="gp-x" title="Fechar">×</button><h3>Assinar no gov.br</h3>' +
-        '<ol><li><b>Salve o PDF.</b> Na janela que abrir, escolha <b>"Salvar como PDF"</b>. O nome já vem pronto: <i>' + esc(nomePdf) + '.pdf</i><br><button class="btn" id="gp-pdf">1. Salvar o PDF</button></li>' +
+        '<div id="gp-robo" class="gp-robo">Procurando o robô de assinatura neste computador…</div>' +
+        '<details id="gp-mao" open><summary>Fazer à mão</summary><ol><li><b>Salve o PDF.</b> Na janela que abrir, escolha <b>"Salvar como PDF"</b>. O nome já vem pronto: <i>' + esc(nomePdf) + '.pdf</i><br><button class="btn" id="gp-pdf">1. Salvar o PDF</button></li>' +
         '<li><b>Abra o assinador</b> e entre com a sua conta gov.br (prata ou ouro).<br><a class="btn" id="gp-abrir" href="https://assinador.iti.br/" target="_blank" rel="noopener">2. Abrir o assinador gov.br ↗</a></li>' +
         '<li>Envie o PDF que você salvou, <b>clique na linha da CONTRATADA</b> para pôr a assinatura e confirme o código que chega no celular.</li>' +
-        '<li>Baixe o PDF assinado e mande para o cliente. Ele assina pelo gov.br dele, na linha da CONTRATANTE, e devolve.</li></ol>' +
+        '<li>Baixe o PDF assinado e mande para o cliente. Ele assina pelo gov.br dele, na linha da CONTRATANTE, e devolve.</li></ol></details>' +
         '<p class="sub">O login e o código são só seus: o painel não guarda nem vê a sua senha do gov.br.</p></div>';
       tela.appendChild(g);
       $("#gp-x", g).onclick = () => g.remove();
       g.onclick = ev => { if (ev.target === g) g.remove(); };
       $("#gp-pdf", g).onclick = salvarPdf;
       $("#gp-abrir", g).onclick = () => { p.contratoGov = hoje(); P.salvar(); };
+      roboAssinatura(g);
     };
+    // Robô de assinatura do PC (robo-assinatura/assinador.py, porta 8830): monta o PDF, abre o assinador,
+    // põe a assinatura e guarda o PDF assinado na pasta do cliente. O login e o código do gov.br são da pessoa.
+    const ROBO = "http://127.0.0.1:8830";
+    function roboAssinatura(g) {
+      const caixa = $("#gp-robo", g);
+      const espera = (ms, pr) => Promise.race([pr, new Promise((_, n) => setTimeout(() => n(new Error("tempo")), ms))]);
+      espera(1500, fetch(ROBO + "/ping").then(r => r.json())).then(() => {
+        $("#gp-mao", g).open = false;
+        caixa.classList.add("ligado");
+        caixa.innerHTML = '<b>🤖 Robô de assinatura ligado</b><p>Ele monta o PDF, abre o gov.br, põe a sua assinatura na linha da CONTRATADA e guarda o contrato assinado na pasta do cliente. Você só entra no gov.br e digita o código.</p><button class="btn gov" id="gp-robo-ir">Assinar com o robô</button><p class="gp-msg" id="gp-robo-msg"></p>';
+        $("#gp-robo-ir", g).onclick = ev => {
+          guardar();
+          const bt = ev.currentTarget, msg = $("#gp-robo-msg", g);
+          bt.disabled = true; msg.textContent = "Mandando o contrato para o robô…";
+          const html = "<!DOCTYPE html>" + doc.documentElement.outerHTML.replace(/ contenteditable="true"/g, "");
+          fetch(ROBO + "/assinar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nome: nomePdf, cliente: c.empresa || c.nome, html }) })
+            .then(r => r.json()).then(j => {
+              if (!j.id) throw new Error(j.erro || "o robô recusou");
+              const ver = () => fetch(ROBO + "/status?id=" + j.id).then(r => r.json()).then(s => {
+                msg.textContent = s.msg || "";
+                if (!s.fim) return setTimeout(ver, 2000);
+                bt.disabled = false;
+                if (s.ok) {
+                  p.contratoEtapa = "eu"; p.contratoAssinadoEu = hoje(); p.contratoArquivo = s.arquivo || ""; P.salvar();
+                  msg.innerHTML = "✅ Assinado por você e guardado na pasta do cliente (03 CONTRATO). Agora é mandar para o cliente assinar.";
+                  bt.textContent = "Assinar de novo";
+                  if (window.AGCtr) window.AGCtr.desenhar();
+                }
+              }).catch(() => setTimeout(ver, 3000));
+              ver();
+            }).catch(e => { bt.disabled = false; msg.textContent = "Não deu: " + e.message + ". Faça à mão pelos passos abaixo."; $("#gp-mao", g).open = true; });
+        };
+      }).catch(() => {
+        caixa.innerHTML = "O robô de assinatura não está ligado neste aparelho (ele só roda no computador da agência). Siga os passos abaixo.";
+      });
+    }
     if (abrirGov) setTimeout(() => $("#ct-gov").click(), 200);
   }
 

@@ -312,3 +312,14 @@ td{word-break:break-word}
 .ctr-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ctr-acoes .btn.gov{background:#1351B4;border-color:#1351B4;color:#fff}
 .ctr-acoes select{width:auto;margin:0;padding:7px 8px;border-radius:10px;border:1px solid var(--linha);font:600 13px "Inter"}
+/* Robô de assinatura dentro do "Assinar no gov.br" */
+.gp-robo{border:1px dashed #C9D3E6;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#4B5563;font-size:14px}
+.gp-robo.ligado{border:2px solid #1351B4;background:#F3F7FF;color:#111}
+.gp-robo p{margin:6px 0}
+.gp-robo .gp-msg{font-weight:600;color:#1351B4;min-height:1em}
+#ct-gov-passos details summary{cursor:pointer;font-weight:700;margin:4px 0 8px}
+/* Mandar o contrato ao cliente */
+.env-op{display:flex;flex-direction:column;gap:6px;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.env-op span{color:var(--cinza);font-size:13.5px}
+.env-op .btn{align-self:flex-start}
+.env-op.sem{opacity:.55}
