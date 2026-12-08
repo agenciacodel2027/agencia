@@ -285,6 +285,13 @@
   const CSS_DOC = "@page{size:A4;margin:14mm 17mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;color:#1d2033;margin:0;line-height:1.45}.topo{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1d2033;padding-bottom:5mm;margin-bottom:6mm}.marca b{font-size:17pt}.marca small{display:block;color:#5b6075;font-size:8.5pt;margin-top:1mm}.num{text-align:right}.num h1{margin:0;font-size:19pt;letter-spacing:.08em}.num div{font-size:9pt;color:#5b6075}.cols{display:flex;gap:8mm;margin-bottom:5mm}.cols>div{flex:1;background:#f5f6fa;border-radius:3mm;padding:4mm 5mm}h3{margin:0 0 1.5mm;font-size:7.5pt;text-transform:uppercase;letter-spacing:.08em;color:#5b6075}table{width:100%;border-collapse:collapse;margin:2mm 0 4mm}th{font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:#5b6075;text-align:left;border-bottom:1px solid #c9ccd8;padding:2mm}td{padding:1.8mm 2mm;border-bottom:1px solid #e6e8ef;vertical-align:top}.v{text-align:right;white-space:nowrap}.tot td{border:0;font-weight:bold;font-size:12pt}h2{font-size:10.5pt;margin:5mm 0 1mm}.caixa{border:1px dashed #9aa0b5;border-radius:3mm;padding:4mm 5mm;margin-top:3mm}.sel{display:inline-block;padding:1mm 3mm;border-radius:2mm;background:#e8f6ee;color:#137a3e;font-weight:bold}.ass{margin-top:22mm;display:flex;gap:14mm}.ass div{flex:1;border-top:1px solid #1d2033;text-align:center;padding-top:2mm;font-size:8.5pt}.pe{margin-top:6mm;font-size:8pt;color:#5b6075}";
   function cab(titulo, linhas) { const e = D().empresa; return '<div class="topo"><div class="marca" style="display:flex;gap:4mm;align-items:center">' + LOGO.replace('class="logo"', 'style="width:18mm;height:18mm;flex:none"') + '<div><b>' + esc(e.fantasia.toUpperCase()) + "</b><small>" + esc(e.razao) + "<br>CNPJ " + esc(e.cnpj) + " · " + esc(e.endereco) + "<br>" + esc(e.whats) + " · " + esc(e.site) + '</small></div></div><div class="num"><h1>' + titulo + "</h1><div>" + linhas.join("<br>") + "</div></div></div>"; }
   function blocoCliente(c, ref) { return '<div class="cols"><div><h3>Cliente</h3><b>' + esc(c.razao || c.empresa || c.nome) + "</b><br>" + (c.empresa && c.razao ? esc(c.empresa) + " · " : "") + (c.doc ? (String(c.doc).replace(/\D/g, "").length > 11 ? "CNPJ " : "CPF ") + esc(c.doc) : "") + "<br>" + esc(c.endereco || c.cidade || "") + "</div><div><h3>Referência</h3>" + ref + "</div></div>"; }
+  // Nome do arquivo de todo documento: "AGENCIA - Cliente - Tipo número". O robô arquivista do PC
+  // (FluxoViral/robo-arquivista) lê esse nome e guarda o PDF sozinho na pasta do cliente (08/12/2026).
+  const limpaNome = s => String(s || "").replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim();
+  function arq(c, tipo, numero) {
+    return "AGENCIA - " + limpaNome((c && (c.empresa || c.nome)) || "Cliente") + " - " + tipo + (numero ? " " + limpaNome(String(numero).replace(/\//g, "-")) : "");
+  }
+  const avisoArquivo = c => toast("Escolha \"Salvar como PDF\" e salve em Downloads: o robô arquivista guarda na pasta de " + ((typeof c === "string" ? c : c && (c.empresa || c.nome)) || "cliente") + ".");
   // Abre a impressão (no celular e no computador dá para "Salvar como PDF") sem abrir janela nova
   function janela(titulo, corpo) {
     let f = $("#doc-impressao");
@@ -296,6 +303,7 @@
     doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + esc(titulo) + "</title><style>" + CSS_DOC + "</style></head><body>" + corpo + "</body></html>"); doc.close();
     const tituloAntes = document.title; document.title = titulo; // vira o nome do arquivo PDF
     setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = tituloAntes, 1500); }, 250);
+    if (titulo.startsWith("AGENCIA - ")) avisoArquivo(titulo.split(" - ")[1]);
   }
   // Relação de pagamentos do contrato, para mandar ao cliente (PIX ou depósito na conta da agência)
   function imprimirRelacao(p) {
@@ -307,7 +315,7 @@
       return "<tr><td>" + (k + 1) + "</td><td>" + esc(x.desc) + (f.numero ? "<br><small>Fatura " + esc(f.numero) + "</small>" : "") + "</td><td>" + dataBR(x.venc) + "</td><td class=v>" + brl(x.valor) + "</td><td>" + st + "</td></tr>";
     }).join("");
     const aPagar = p.parcelas.reduce((t, x, k) => { const f = fs.find(y => y.parcela === k) || {}; return t + (f.paga || f.cancelada ? 0 : num(x.valor)); }, 0);
-    janela("Relação de pagamentos " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-"),
+    janela(arq(c, "Relação de pagamentos", p.numero),
       cab("RELAÇÃO DE PAGAMENTOS", ["Contrato / pedido nº " + esc(p.numero), "Emitida em " + dataBR(hoje())]) +
       blocoCliente(c, "Total do contrato: <b>" + brl(totalPedido(p)) + "</b><br>Em aberto: <b>" + brl(aPagar) + "</b>") +
       "<table><tr><th>Nº</th><th>Parcela</th><th>Vencimento</th><th class=v>Valor</th><th>Situação</th></tr>" + linhas + '<tr class="tot"><td colspan=3 class=v>TOTAL</td><td class=v>' + brl(totalPedido(p)) + "</td><td></td></tr></table>" +
@@ -318,7 +326,7 @@
   }
   function imprimirPedido(p) {
     const c = P.cli(p.clienteId), e = D().empresa;
-    janela("Pedido " + p.numero, cab("PEDIDO", ["Nº " + esc(p.numero), "Data: " + dataBR(p.data), p.entrega ? "Entrega: " + dataBR(p.entrega) : ""]) +
+    janela(arq(c, "Pedido", p.numero), cab("PEDIDO", ["Nº " + esc(p.numero), "Data: " + dataBR(p.data), p.entrega ? "Entrega: " + dataBR(p.entrega) : ""]) +
       blocoCliente(c, "Situação: <b>" + (ST_PED.find(s => s[0] === p.status) || [, ""])[1] + "</b><br>Total: <b>" + brl(totalPedido(p)) + "</b>") +
       "<table><tr><th>Serviço</th><th>Qtd.</th><th class=v>Valor unit.</th><th class=v>Total</th></tr>" + p.itens.map(i => "<tr><td><b>" + esc(i.servico) + "</b><br>" + esc(i.desc) + "</td><td>" + i.qtd + "</td><td class=v>" + brl(i.valor) + "</td><td class=v>" + brl(i.qtd * i.valor) + "</td></tr>").join("") + '<tr class="tot"><td colspan=3 class=v>TOTAL</td><td class=v>' + brl(totalPedido(p)) + "</td></tr></table>" +
       (p.parcelas.length ? "<h2>Pagamento</h2><table><tr><th>Parcela</th><th>Vencimento</th><th class=v>Valor</th></tr>" + p.parcelas.map(x => "<tr><td>" + esc(x.desc) + "</td><td>" + dataBR(x.venc) + "</td><td class=v>" + brl(x.valor) + "</td></tr>").join("") + "</table>" : "") +
@@ -328,7 +336,7 @@
   function imprimirFatura(f) {
     const c = P.cli(f.clienteId), e = D().empresa, p = D().pedidos.find(x => x.id === f.pedidoId);
     const prox = D().faturas.filter(x => x.pedidoId === f.pedidoId && x.id !== f.id && !x.paga && !x.cancelada).sort((a, b) => a.venc.localeCompare(b.venc));
-    janela("Fatura " + f.numero, cab("FATURA", ["Nº " + esc(f.numero), "Emissão: " + dataBR(f.emissao), "Vencimento: " + dataBR(f.venc)]) +
+    janela(arq(c, "Fatura", f.numero), cab("FATURA", ["Nº " + esc(f.numero), "Emissão: " + dataBR(f.emissao), "Vencimento: " + dataBR(f.venc)]) +
       blocoCliente(c, p ? "Pedido " + esc(p.numero) + " de " + dataBR(p.data) + "<br>Valor total do pedido: <b>" + brl(totalPedido(p)) + "</b>" : "") +
       "<table><tr><th>Descrição</th><th>Vencimento</th><th class=v>Valor</th></tr><tr><td><b>" + esc(f.desc) + "</b></td><td>" + dataBR(f.venc) + "</td><td class=v><b>" + brl(f.valor) + '</b></td></tr><tr class="tot"><td colspan=2 class=v>VALOR DESTA FATURA</td><td class=v>' + brl(f.valor) + "</td></tr></table>" +
       (f.paga ? '<p><span class="sel">PAGA em ' + dataBR(f.paga) + (f.forma ? " · " + esc(f.forma) : "") + "</span></p>" : "") +
@@ -338,7 +346,7 @@
   }
   function imprimirRecibo(f) {
     const c = P.cli(f.clienteId), e = D().empresa;
-    janela("Recibo " + f.numero, cab("RECIBO", ["Fatura " + esc(f.numero), "Pago em " + dataBR(f.paga)]) +
+    janela(arq(c, "Recibo", f.numero), cab("RECIBO", ["Fatura " + esc(f.numero), "Pago em " + dataBR(f.paga)]) +
       '<p style="font-size:11pt;line-height:1.8">Recebemos de <b>' + esc(c.razao || c.empresa || c.nome) + "</b>" + (c.doc ? ", inscrita sob o nº " + esc(c.doc) : "") + ", a importância de <b>" + brl(f.valor) + "</b>, referente a <b>" + esc(f.desc) + "</b>, paga em " + dataBR(f.paga) + (f.forma ? " por " + esc(f.forma) : "") + ", dando plena quitação desta parcela." + (f.nf ? " Nota fiscal nº " + esc(f.nf) + "." : "") + "</p>" +
       '<p style="text-align:right">' + esc(e.municipio) + " - MG, " + new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }) + '.</p><div class="ass"><div>' + esc(e.razao) + "<br>CNPJ " + esc(e.cnpj) + "</div></div>");
   }
@@ -401,7 +409,7 @@
     h += cl("Do objeto", P_("O presente contrato tem por objeto a prestação, pela CONTRATADA à CONTRATANTE, dos seguintes serviços:") + ob + P_("Funções ou serviços não descritos neste contrato poderão ser orçados à parte."));
     h += cl("Do prazo de entrega", P_(p.entrega ? "Os serviços serão entregues em <b>" + dataBR(p.entrega) + "</b>, com a apresentação e o treinamento necessários. A entrega se considera aceita na data da apresentação, ressalvados os ajustes apontados por escrito pela CONTRATANTE em até 5 (cinco) dias úteis." : "O prazo de entrega será combinado entre as partes por escrito, contado do pagamento da entrada e do envio, pela CONTRATANTE, das informações e materiais necessários.") + P_("Atrasos no envio de informações e materiais pela CONTRATANTE prorrogam o prazo pelo mesmo número de dias."));
     h += cl("Do valor e da forma de pagamento", P_("Pelos serviços, a CONTRATANTE pagará à CONTRATADA o valor total de <b>" + valorTxt(total) + "</b>, da seguinte forma:") +
-      "<table><tr><th>Parcela</th><th>Vencimento</th><th style=\"text-align:right\">Valor</th></tr>" + p.parcelas.map(x => "<tr><td>" + esc(x.desc) + "</td><td>" + dataBR(x.venc) + "</td><td style=\"text-align:right\">" + brl(x.valor) + "</td></tr>").join("") + "<tr><td colspan=2><b>Total</b></td><td style=\"text-align:right\"><b>" + brl(total) + "</b></td></tr></table>" +
+      '<div class="ct-pag" data-auto="pag" contenteditable="false">' + quadroPagamento(p) + "</div>" +
       P_("Os pagamentos serão feitos por PIX ou transferência para a conta da CONTRATADA" + (e.pix ? " (chave PIX " + esc(e.pix) + ")" : ", informada na fatura") + ". Para cada pagamento a CONTRATADA emite a fatura e a Nota Fiscal de Serviço eletrônica (NFS-e) pela Prefeitura de " + esc(e.municipio) + "."));
     if (o.dominio) {
       const dom = inf.dominio ? "<b>" + esc(inf.dominio) + "</b>" : "do site";
@@ -430,6 +438,20 @@
   // Logo da agência (a mesma do logo.svg), embutida para sair no PDF mesmo sem internet
   const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-label="Agência"><defs><clipPath id="lgc"><circle cx="200" cy="200" r="200"/></clipPath><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#2F8BFF"/></linearGradient></defs><g clip-path="url(#lgc)"><rect width="400" height="400" fill="#0B1E3F"/><path d="M0 232 C90 200 190 214 260 236 C320 255 370 250 400 238 V400 H0 Z" fill="url(#lgo)"/><path d="M0 232 C90 200 190 214 260 236 C320 255 370 250 400 238" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g><text x="200" y="210" text-anchor="middle" font-family="Poppins, Montserrat, Sora, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-3" fill="#fff">agência</text><text x="200" y="300" text-anchor="middle" font-family="Poppins, Montserrat, Sora, Arial, sans-serif" font-style="italic" font-weight="500" font-size="34" fill="#fff">Desde 2019</text></svg>';
   function topoContrato() { const e = D().empresa; return '<div class="ct-topo" contenteditable="false">' + LOGO + "<div><b>" + esc(e.fantasia) + "</b><small>" + esc(e.razao) + " · CNPJ " + esc(e.cnpj) + "<br>" + esc(e.endereco) + "<br>" + esc(e.whats) + " · " + esc(e.site) + "</small></div></div>"; }
+  // Quadro de pagamento do contrato: valores, PIX e conta em destaque. É refeito toda vez que o contrato abre,
+  // então mudar a chave PIX ou a conta em "Dados da agência" já atualiza os contratos salvos.
+  function quadroPagamento(p) {
+    const e = D().empresa, total = totalPedido(p);
+    const falta = '<span class="cp-falta">preencher em Pedidos › Dados da agência</span>';
+    const linhas = p.parcelas.map((x, k) => '<tr><td class="cp-n">' + (k + 1) + "</td><td>" + esc(x.desc) + '</td><td class="cp-d">' + dataBR(x.venc) + '</td><td class="cp-v">' + brl(x.valor) + "</td></tr>").join("");
+    return '<div class="cp-tit">PAGAMENTO</div>' +
+      '<div class="cp-total"><span>Valor total do contrato</span><b>' + brl(total) + "</b><small>(" + extenso(total) + ")</small></div>" +
+      '<table class="cp-tab"><tr><th>Nº</th><th>Parcela</th><th>Vence em</th><th class="cp-v">Valor</th></tr>' + linhas + "</table>" +
+      '<div class="cp-como"><div class="cp-forma"><span class="cp-rot">PIX · cai na hora</span><span class="cp-mini">Chave (CNPJ)</span><b class="cp-chave">' + (esc(e.pix) || falta) + "</b></div>" +
+      '<div class="cp-forma"><span class="cp-rot">Depósito ou TED</span><span class="cp-mini">Banco</span><b>' + (esc(e.banco) || falta) + '</b><span class="cp-mini">Agência · Conta</span><b>' + (esc(e.agencia) || "—") + " · " + (esc(e.conta) || falta) + "</b></div></div>" +
+      '<div class="cp-fav">Favorecido: <b>' + esc(e.razao) + "</b> · CNPJ <b>" + esc(e.cnpj) + "</b><br>Confira o favorecido antes de confirmar e envie o comprovante pelo WhatsApp " + esc(e.whats) + ".</div>";
+  }
+  const CSS_PAG = ".ct-pag{border:2px solid #0B1E3F;border-radius:3mm;margin:3mm 0 4mm;font-family:Arial,Helvetica,sans-serif;break-inside:avoid;overflow:hidden}.cp-tit{background:#0B1E3F;color:#fff;font-weight:700;letter-spacing:.12em;font-size:9.5pt;padding:2mm 4mm}.cp-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:1mm 4mm;padding:3mm 4mm;background:#EAF1FF}.cp-total span{font-size:10pt;color:#333}.cp-total b{font-size:17pt;color:#0B1E3F}.cp-total small{flex-basis:100%;font-size:8.5pt;color:#555}.ct-pag table.cp-tab{margin:0;border:0;font-size:10pt}.cp-tab th{background:#fff;border:0;border-bottom:1.5px solid #0B1E3F;font-size:8.5pt;text-transform:uppercase;color:#555;padding:2mm 4mm}.cp-tab td{border:0;border-bottom:1px solid #DDE3EE;padding:2mm 4mm}.cp-n{width:8mm;color:#777}.cp-d{white-space:nowrap}.cp-v{text-align:right!important;white-space:nowrap}td.cp-v{font-weight:700;font-size:11pt}.cp-como{display:flex;gap:3mm;padding:3mm 4mm}.cp-forma{flex:1;border:1.5px solid #1D4ED8;border-radius:2mm;padding:2.5mm 3mm;display:flex;flex-direction:column;gap:.6mm;background:#F7FAFF}.cp-rot{font-weight:700;color:#1D4ED8;font-size:9.5pt;text-transform:uppercase;margin-bottom:1mm}.cp-mini{font-size:8pt;color:#666}.cp-forma b{font-size:11pt;color:#111}.cp-chave{font-size:14pt!important;letter-spacing:.02em}.cp-falta{font-weight:400;font-size:8.5pt;color:#C62828;border-bottom:1px solid #C62828}.cp-fav{padding:0 4mm 3mm;font-size:9pt;color:#333;line-height:1.5}";
   const CSS_CONTRATO = "@page{size:A4;margin:18mm 20mm}body{font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;line-height:1.5;color:#111;margin:0}h1{font-size:13.5pt;text-align:center;margin:0 0 2mm}.sub{text-align:center;font-size:9.5pt;color:#444;margin-bottom:7mm}h2{font-size:10.5pt;margin:5mm 0 1.8mm;text-transform:uppercase;break-after:avoid}p{margin:0 0 2.2mm;text-align:justify}table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;font-size:10pt;break-inside:avoid}td,th{border:1px solid #999;padding:1.6mm 2.6mm;text-align:left}th{background:#f1f1f1}.campo{display:inline-block;min-width:34mm;border-bottom:1px solid #000}.ass-bloco{break-inside:avoid}.ass{display:flex;gap:12mm;margin-top:16mm}.ass div{flex:1;border-top:1px solid #000;padding-top:2mm;text-align:center;font-size:9.5pt}.ct-topo{display:flex;align-items:center;gap:5mm;border-bottom:2.5px solid #0B1E3F;padding-bottom:4mm;margin-bottom:7mm;font-family:Arial,sans-serif}.ct-topo .logo{width:22mm;height:22mm;flex:none}.ct-topo b{font-size:15pt;color:#0B1E3F;display:block}.ct-topo small{display:block;color:#555;font-size:8.5pt;line-height:1.45;margin-top:1mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#txt{outline:none}";
   function editorContrato(p, abrirGov) {
     const c = P.cli(p.clienteId);
@@ -438,14 +460,20 @@
     tela.innerHTML = '<div class="ct-barra"><b>Contrato · ' + esc(c.empresa || c.nome) + ' · pedido ' + esc(p.numero) + '</b><span class="sub">Clique no texto para mudar o que quiser.</span><button class="btn gov" id="ct-gov">Assinar no gov.br</button><button class="btn claro" id="ct-pdf">Imprimir / PDF</button><button class="btn claro" id="ct-salvar">Salvar o texto</button><button class="btn claro" id="ct-fechar">Fechar</button></div><iframe id="ct-doc" title="Contrato"></iframe>';
     document.body.appendChild(tela);
     const f = $("#ct-doc"), doc = f.contentWindow.document;
-    doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato</title><style>' + CSS_CONTRATO + "@media screen{body{max-width:180mm;margin:12mm auto;padding:16mm 18mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.12)}html{background:#eef0f4}}</style></head><body>" + topoContrato() + "<main id=\"txt\" contenteditable=\"true\" spellcheck=\"true\">" + (p.contratoHtml || montarContrato(p)) + "</main></body></html>"); doc.close();
+    doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato</title><style>' + CSS_CONTRATO + CSS_PAG + "@media screen{body{max-width:180mm;margin:12mm auto;padding:16mm 18mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.12)}html{background:#eef0f4}}</style></head><body>" + topoContrato() + "<main id=\"txt\" contenteditable=\"true\" spellcheck=\"true\">" + (p.contratoHtml || montarContrato(p)) + "</main></body></html>"); doc.close();
+    (function () {
+      const txt = doc.getElementById("txt");
+      let q = txt.querySelector('[data-auto="pag"]');
+      if (!q) { const t = [...txt.querySelectorAll("table")].find(x => /Parcela/.test(x.textContent) && /Vencimento/.test(x.textContent)); if (t) { q = doc.createElement("div"); q.className = "ct-pag"; q.dataset.auto = "pag"; q.setAttribute("contenteditable", "false"); t.replaceWith(q); } }
+      if (q) q.innerHTML = quadroPagamento(p);
+    })();
     const guardar = () => { p.contratoHtml = doc.getElementById("txt").innerHTML; const i = D().pedidos.findIndex(x => x.id === p.id); if (i >= 0) D().pedidos[i] = p; P.salvar(); };
     $("#ct-salvar").onclick = () => { guardar(); toast("Contrato salvo neste pedido."); };
-    $("#ct-pdf").onclick = () => { guardar(); const ant = document.title; document.title = "Contrato " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-"); f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); };
+    $("#ct-pdf").onclick = () => { guardar(); const ant = document.title; document.title = doc.title = arq(c, "Contrato", p.numero); f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); avisoArquivo(c); };
     $("#ct-fechar").onclick = () => { guardar(); tela.remove(); };
     // Assinar no gov.br: 1) salva o PDF com o nome certo; 2) abre o assinador oficial (o login e o código são da pessoa)
-    const nomePdf = "Contrato " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-");
-    const salvarPdf = () => { guardar(); const ant = document.title; document.title = nomePdf; f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); };
+    const nomePdf = arq(c, "Contrato", p.numero);
+    const salvarPdf = () => { guardar(); const ant = document.title; document.title = doc.title = nomePdf; f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); };
     $("#ct-gov").onclick = () => {
       guardar();
       let g = $("#ct-gov-passos", tela); if (g) g.remove();
