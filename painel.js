@@ -111,7 +111,7 @@
 
   // ---------- Gaveta ----------
   function abrir(html, montar) {
-    $("#gaveta-corpo").innerHTML = html; $("#gaveta").hidden = false;
+    $("#gaveta-corpo").innerHTML = '<button class="fechar-x" type="button" aria-label="Fechar">×</button>' + html; $("#gaveta").hidden = false; $("#gaveta-corpo .fechar-x").onclick = fechar;
     $("#gaveta .fundo").onclick = fechar; montar && montar($("#gaveta-corpo"));
     const p = $("#gaveta-corpo input"); p && p.focus();
   }

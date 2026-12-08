@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="painel.css?v=23">
+<link rel="stylesheet" href="painel.css?v=24">
 <script src="config.js?v=15"></script>
 <script src="trabalhos-publicados.js"></script>
 </head>
@@ -39,13 +39,17 @@
   <aside>
     <div class="marca"><img src="logo.svg" alt="" width="30" height="30"><span>agência</span></div>
     <nav id="menu">
+      <small class="grupo">Dia a dia</small>
       <button data-aba="resumo" class="ativo">Resumo</button>
       <button data-aba="agenda">Agenda</button>
-      <button data-aba="projetos">Projetos</button>
+      <small class="grupo">Vendas</small>
       <button data-aba="funil">Atendimentos</button>
       <button data-aba="clientes">Clientes</button>
       <button data-aba="pedidos">Pedidos</button>
+      <small class="grupo">Dinheiro</small>
       <button data-aba="faturas">Faturas e notas</button>
+      <small class="grupo">Agência</small>
+      <button data-aba="projetos">Projetos</button>
       <button data-aba="trabalhos">Trabalhos</button>
       <button data-aba="ajustes">Ajustes</button>
     </nav>
@@ -54,6 +58,7 @@
   </aside>
 
   <main>
+    <div id="relogio" aria-live="off"><span id="rl-dia"></span><b id="rl-hora"></b></div>
     <!-- RESUMO -->
     <section data-tela="resumo">
       <header class="th"><h1>Bom dia</h1><button class="btn" data-novo="atendimento">+ Novo atendimento</button></header>
@@ -169,10 +174,24 @@
 <div id="gaveta" hidden><div class="fundo"></div><div class="gaveta-corpo" id="gaveta-corpo"></div></div>
 <div id="toast"></div>
 
-<script src="painel.js?v=17"></script>
+<script src="painel.js?v=18"></script>
 <script src="financeiro.js?v=7"></script>
 <script src="extras.js?v=2"></script>
 <script src="cobranca.js?v=2"></script>
+<script>
+// Relógio do topo e janelas que fecham ao trocar de tela
+(function () {
+  const dia = document.getElementById("rl-dia"), hora = document.getElementById("rl-hora");
+  function tic() {
+    const d = new Date();
+    const sem = d.toLocaleDateString("pt-BR", { weekday: "long" });
+    dia.textContent = sem.charAt(0).toUpperCase() + sem.slice(1) + ", " + d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    hora.textContent = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  }
+  tic(); setInterval(tic, 1000);
+  document.getElementById("menu").addEventListener("click", e => { if (e.target.closest("button")) { document.getElementById("gaveta").hidden = true; const c = document.getElementById("ct-fechar"); if (c) c.click(); } }, true);
+})();
+</script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>

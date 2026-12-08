@@ -213,3 +213,77 @@ main{min-width:0}
 .pill.cb-antes{background:#EAF0FF;color:#1D4ED8}
 .pill.cb-dia{background:#FFF4E0;color:#A35F00}
 .pill.cb-depois{background:#FDECEC;color:#C62828}
+
+/* ===== v24: menu em grupos, relógio, janelas no meio, sem barras de rolagem ===== */
+/* barras de rolagem invisíveis (a rolagem continua com o dedo, a roda e o teclado) */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* menu */
+aside{overflow-y:auto;gap:18px}
+#menu{gap:2px}
+#menu .grupo{display:block;font:700 10.5px "Inter";letter-spacing:.12em;text-transform:uppercase;color:#5E6E8C;padding:12px 12px 4px}
+#menu .grupo:first-child{padding-top:0}
+#menu button{padding:8px 12px;font-size:14.5px}
+
+/* relógio no topo */
+#relogio{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:10px 16px;margin-bottom:18px;font-size:14px;color:var(--cinza)}
+#relogio b{font:800 22px "Sora";color:var(--tinta);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+/* tamanhos que se ajustam à tela */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.th h1{font-size:clamp(24px,3vw,32px)}
+.th-acoes{flex-wrap:wrap}
+.th-acoes input{width:clamp(160px,22vw,240px)}
+.duas{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.campos{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ag-nova{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.ag-nova #ag-texto{grid-column:1/-1}
+.tres{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.gerador{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+
+/* atendimentos: as colunas descem em vez de rolar de lado */
+.funil{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));overflow:visible;padding-bottom:0}
+.coluna{min-height:160px}
+
+/* tabelas: quebram o texto; no celular viram cartões */
+.tabela-wrap{overflow:visible}
+td{word-break:break-word}
+@media (max-width:860px){
+  .tabela-wrap table{min-width:0}
+  .tabela-wrap thead{display:none}
+  .tabela-wrap table,.tabela-wrap tbody,.tabela-wrap tr,.tabela-wrap td{display:block;width:100%}
+  .tabela-wrap tr{padding:12px 14px;border-bottom:1px solid var(--linha)}
+  .tabela-wrap tr:last-child{border-bottom:0}
+  .tabela-wrap td{border:0;padding:2px 0;font-size:14px}
+  .tabela-wrap td:first-child{font-weight:700}
+}
+
+/* janelas: no meio da área do painel, sem cobrir o menu */
+#gaveta{left:220px;display:grid;place-items:center;padding:24px}
+#gaveta[hidden]{display:none!important}
+#gaveta .fundo{background:rgba(11,19,36,.38)}
+.gaveta-corpo{position:relative;inset:auto;width:min(720px,100%);max-height:calc(100vh - 48px);border-radius:20px;box-shadow:0 24px 60px -20px rgba(11,19,36,.5);animation:surge .22s ease}
+@keyframes surge{from{transform:translateY(14px) scale(.98);opacity:0}}
+#contrato-tela{left:220px}
+@media (max-width:860px){
+  #gaveta{left:0;padding:10px}
+  .gaveta-corpo{max-height:calc(100vh - 20px);padding:20px}
+  #contrato-tela{left:0}
+}
+
+/* celular: menu em botões que quebram linha, sem rolar de lado */
+@media (max-width:860px){
+  aside{overflow:visible}
+  #menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible;gap:6px}
+  #menu .grupo{display:none}
+  #menu button{justify-content:center;text-align:center;background:#18233D;font-size:13.5px;padding:9px 8px}
+  #menu button.ativo{background:var(--brasa)}
+  #relogio{padding:8px 12px}
+  #relogio b{font-size:18px}
+}
+.fechar-x{position:sticky;top:0;justify-self:end;margin:-10px -10px -44px 0;width:36px;height:36px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--cinza);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.fechar-x:hover{background:var(--tinta);color:#fff}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px}#menu button{min-height:40px}}
+@media (max-width:860px){.tabela-wrap td:nth-child(n+3){display:inline-block;width:auto;margin-right:14px;vertical-align:middle}}
+@media (max-width:860px){aside{align-content:flex-start;gap:10px;padding:12px 14px}}
