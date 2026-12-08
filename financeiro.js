@@ -380,7 +380,7 @@
       '<div class="acoes"><button class="btn" id="ct-montar">' + (p.contratoHtml ? "Montar de novo" : "Montar o contrato") + "</button>" + (p.contratoHtml ? '<button class="btn claro" id="ct-abrir">Abrir o que já editei</button>' : "") + "</div>",
       g => {
         const ler = () => { p.contratoOpc = {}; $$("[data-cl]", g).forEach(c => p.contratoOpc[c.dataset.cl] = c.checked); p.contratoInfo = { dominio: $("#ct-dom", g).value.trim(), dpago: $("#ct-dpago", g).value, bonusMeses: parseInt($("#ct-bm", g).value) || 6, bonusTxt: $("#ct-bt", g).value.trim(), extra: $("#ct-extra", g).value.trim(), assinatura: $("#ct-ass", g).value }; };
-        $("#ct-montar", g).onclick = () => { ler(); p.contratoHtml = montarContrato(p); P.salvar(); P.fechar(); editorContrato(p); };
+        $("#ct-montar", g).onclick = () => { ler(); p.contratoHtml = montarContrato(p); p.contratoEm = p.contratoEm || hoje(); p.contratoEtapa = p.contratoEtapa || "gerado"; P.salvar(); P.fechar(); editorContrato(p); };
         if ($("#ct-abrir", g)) $("#ct-abrir", g).onclick = () => { ler(); P.salvar(); P.fechar(); editorContrato(p); };
       });
   }
@@ -431,7 +431,7 @@
   const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-label="Agência"><defs><clipPath id="lgc"><circle cx="200" cy="200" r="200"/></clipPath><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#2F8BFF"/></linearGradient></defs><g clip-path="url(#lgc)"><rect width="400" height="400" fill="#0B1E3F"/><path d="M0 232 C90 200 190 214 260 236 C320 255 370 250 400 238 V400 H0 Z" fill="url(#lgo)"/><path d="M0 232 C90 200 190 214 260 236 C320 255 370 250 400 238" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g><text x="200" y="210" text-anchor="middle" font-family="Poppins, Montserrat, Sora, Arial, sans-serif" font-weight="800" font-size="92" letter-spacing="-3" fill="#fff">agência</text><text x="200" y="300" text-anchor="middle" font-family="Poppins, Montserrat, Sora, Arial, sans-serif" font-style="italic" font-weight="500" font-size="34" fill="#fff">Desde 2019</text></svg>';
   function topoContrato() { const e = D().empresa; return '<div class="ct-topo" contenteditable="false">' + LOGO + "<div><b>" + esc(e.fantasia) + "</b><small>" + esc(e.razao) + " · CNPJ " + esc(e.cnpj) + "<br>" + esc(e.endereco) + "<br>" + esc(e.whats) + " · " + esc(e.site) + "</small></div></div>"; }
   const CSS_CONTRATO = "@page{size:A4;margin:18mm 20mm}body{font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;line-height:1.5;color:#111;margin:0}h1{font-size:13.5pt;text-align:center;margin:0 0 2mm}.sub{text-align:center;font-size:9.5pt;color:#444;margin-bottom:7mm}h2{font-size:10.5pt;margin:5mm 0 1.8mm;text-transform:uppercase;break-after:avoid}p{margin:0 0 2.2mm;text-align:justify}table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;font-size:10pt;break-inside:avoid}td,th{border:1px solid #999;padding:1.6mm 2.6mm;text-align:left}th{background:#f1f1f1}.campo{display:inline-block;min-width:34mm;border-bottom:1px solid #000}.ass-bloco{break-inside:avoid}.ass{display:flex;gap:12mm;margin-top:16mm}.ass div{flex:1;border-top:1px solid #000;padding-top:2mm;text-align:center;font-size:9.5pt}.ct-topo{display:flex;align-items:center;gap:5mm;border-bottom:2.5px solid #0B1E3F;padding-bottom:4mm;margin-bottom:7mm;font-family:Arial,sans-serif}.ct-topo .logo{width:22mm;height:22mm;flex:none}.ct-topo b{font-size:15pt;color:#0B1E3F;display:block}.ct-topo small{display:block;color:#555;font-size:8.5pt;line-height:1.45;margin-top:1mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#txt{outline:none}";
-  function editorContrato(p) {
+  function editorContrato(p, abrirGov) {
     const c = P.cli(p.clienteId);
     let tela = $("#contrato-tela"); if (tela) tela.remove();
     tela = document.createElement("div"); tela.id = "contrato-tela";
@@ -462,6 +462,7 @@
       $("#gp-pdf", g).onclick = salvarPdf;
       $("#gp-abrir", g).onclick = () => { p.contratoGov = hoje(); P.salvar(); };
     };
+    if (abrirGov) setTimeout(() => $("#ct-gov").click(), 200);
   }
 
   // ---------- Serviços ----------
@@ -486,6 +487,6 @@
   $$("[data-emp]").forEach(inp => inp.onchange = () => { garantir().empresa[inp.dataset.emp] = inp.value.trim(); P.salvar(); toast("Dados da agência salvos."); });
   $$("[data-ir]").forEach(b => b.onclick = () => irPara(b.dataset.ir));
 
-  window.AGF = { desenhar, abrirFatura };
+  window.AGF = { desenhar, abrirFatura, editarPedido, escolherContrato, editorContrato, imprimirRelacao, totalPedido };
   desenhar();
 })();

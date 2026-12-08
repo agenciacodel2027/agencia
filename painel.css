@@ -295,3 +295,20 @@ td{word-break:break-word}
 @media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px}#menu button{min-height:40px}}
 @media (max-width:860px){.tabela-wrap td:nth-child(n+3){display:inline-block;width:auto;margin-right:14px;vertical-align:middle}}
 @media (max-width:860px){aside{align-content:flex-start;gap:10px;padding:12px 14px}}
+
+/* Aba Contratos (destaque no menu) */
+#menu button.menu-destaque{background:linear-gradient(90deg,#1D4ED8,#2F8BFF);color:#fff;box-shadow:0 4px 14px rgba(47,107,255,.35)}
+#menu button.menu-destaque:hover{filter:brightness(1.08)}
+#menu button.menu-destaque.ativo{background:linear-gradient(90deg,#1D4ED8,#2F8BFF);outline:2px solid #fff;outline-offset:-2px}
+.ctr-destaque{border:2px solid #2F6BFF;box-shadow:0 6px 24px rgba(47,107,255,.12)}
+.ctr-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--linha)}
+.ctr-item:first-child{border-top:0}
+.ctr-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ctr-info small{color:var(--cinza)}
+.ctr-etapa{align-self:flex-start;font:700 11.5px "Inter";padding:3px 9px;border-radius:999px;background:#FFF4E5;color:#9A5B00}
+.ctr-etapa.falta{background:#FDECEC;color:#C62828}
+.et-eu .ctr-etapa{background:#E8F0FF;color:#1D4ED8}
+.et-cliente .ctr-etapa{background:#E7F7EE;color:#1B7F45}
+.ctr-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctr-acoes .btn.gov{background:#1351B4;border-color:#1351B4;color:#fff}
+.ctr-acoes select{width:auto;margin:0;padding:7px 8px;border-radius:10px;border:1px solid var(--linha);font:600 13px "Inter"}
