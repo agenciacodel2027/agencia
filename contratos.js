@@ -117,9 +117,23 @@
     const fone = String(c.telefone || c.whats || "").replace(/\D/g, "");
     const zap = fone ? (fone.length <= 11 ? "55" + fone : fone) : "";
     const assinadoPorMim = etapa(p) !== "gerado";
-    const texto = "Olá, " + primeiro + "! Aqui é da " + (e.fantasia || "Agência") + ". Segue o contrato " + p.numero + (assinadoPorMim ? ", já assinado por nós pelo gov.br" : "") + ".\n\n" +
-      "Para assinar também (é grátis e leva uns 2 minutos):\n1. Entre em assinador.iti.br com a sua conta gov.br;\n2. Envie o PDF do contrato e clique na linha CONTRATANTE para pôr a sua assinatura;\n3. Confirme o código que chega no seu celular;\n4. Baixe o arquivo assinado e me mande de volta por aqui.\n\n" +
-      "Se preferir, pode imprimir, assinar à mão e me mandar a foto ou o escaneado. Qualquer dúvida, é só chamar!";
+    const h = new Date().getHours(), saudacao = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+    const quem = (e.representante || "").split(" ")[0] || "equipe";
+    const servicos = (p.itens || []).map(i => (i.servico || "").toLowerCase()).filter(Boolean);
+    const objeto = servicos.length > 1 ? servicos.slice(0, -1).join(", ") + " e " + servicos[servicos.length - 1] : (servicos[0] || "serviços contratados");
+    const prox = (p.parcelas || []).slice().sort((a, b) => (a.venc || "").localeCompare(b.venc || ""))[0];
+    const texto = saudacao + ", " + primeiro + "! Tudo bem?\n\n" +
+      "Aqui é o " + quem + ", da " + (e.fantasia || "Agência") + ". Conforme combinamos, segue em anexo o Contrato de Prestação de Serviços nº " + p.numero + ", referente aos serviços de " + objeto +(c.empresa ? " da " + c.empresa : "") + "." +
+      (assinadoPorMim ? " O documento já está assinado digitalmente por nós, pelo gov.br." : "") + "\n\n" +
+      "Para assinar também, é simples e gratuito (leva cerca de 2 minutos):\n" +
+      "1. Acesse assinador.iti.br e entre com a sua conta gov.br;\n" +
+      "2. Envie o PDF do contrato e clique sobre a linha \"CONTRATANTE\" para posicionar a sua assinatura;\n" +
+      "3. Confirme com o código que chega no seu celular;\n" +
+      "4. Baixe o arquivo assinado e nos envie por aqui.\n\n" +
+      "Se preferir, também pode imprimir, assinar à mão e nos enviar a foto ou o documento escaneado.\n\n" +
+      (prox ? "Os dados para pagamento (PIX e conta) estão no quadro \"Pagamento\" do contrato. O primeiro vencimento é em " + dataBR(prox.venc) + ", no valor de " + brl(prox.valor) + ".\n\n" : "") +
+      "Fico à disposição para qualquer dúvida. Muito obrigado pela confiança!\n\n" +
+      (e.representante || "") + "\n" + (e.fantasia || "Agência") + (e.whats ? " · " + e.whats : "");
     const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
     P.abrir('<h2>Mandar o contrato ao cliente</h2><p class="sub">' + esc(c.empresa || c.nome || "") + (assinadoPorMim ? " · já assinado por você" : " · ainda sem a sua assinatura") + "</p>" +
       '<div class="env-op' + (zap ? "" : " sem") + '"><b>💬 WhatsApp</b><span>' + (zap ? esc(c.telefone || c.whats) : "Cliente sem WhatsApp cadastrado") + "</span>" + (zap ? '<a class="btn" id="env-zap" target="_blank" rel="noopener" href="https://wa.me/' + zap + "?text=" + encodeURIComponent(texto) + '">Abrir o WhatsApp com a mensagem</a>' : "") + "</div>" +
@@ -129,8 +143,9 @@
       '<details><summary>Ver a mensagem</summary><textarea rows="9" id="env-txt" readonly>' + esc(texto) + "</textarea></details>",
       g => {
         const marcar = via => { p.contratoEnviado = { via, em: hoje() }; P.salvar(); desenhar(); };
-        if ($("#env-zap", g)) $("#env-zap", g).onclick = () => marcar("WhatsApp");
-        if ($("#env-mail", g)) $("#env-mail", g).onclick = () => marcar("e-mail");
+        // Ao abrir o WhatsApp ou o e-mail, o robô também abre a pasta com o PDF assinado selecionado, para arrastar na conversa
+        if ($("#env-zap", g)) $("#env-zap", g).onclick = () => { marcar("WhatsApp"); abrirPasta(p); };
+        if ($("#env-mail", g)) $("#env-mail", g).onclick = () => { marcar("e-mail"); abrirPasta(p); };
         $("#env-imp", g).onclick = () => { marcar("impresso"); P.fechar(); F.editorContrato(p); setTimeout(() => { const b = $("#ct-pdf"); if (b) b.click(); }, 400); };
         $("#env-pasta", g).onclick = () => abrirPasta(p);
       });
