@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="painel.css?v=15">
+<link rel="stylesheet" href="painel.css?v=16">
 <script src="config.js?v=15"></script>
 <script src="trabalhos-publicados.js"></script>
 </head>
@@ -39,6 +39,8 @@
       <button data-aba="projetos">Projetos</button>
       <button data-aba="funil">Atendimentos</button>
       <button data-aba="clientes">Clientes</button>
+      <button data-aba="pedidos">Pedidos</button>
+      <button data-aba="faturas">Faturas e notas</button>
       <button data-aba="trabalhos">Trabalhos</button>
       <button data-aba="ajustes">Ajustes</button>
     </nav>
@@ -51,6 +53,7 @@
     <section data-tela="resumo">
       <header class="th"><h1>Bom dia</h1><button class="btn" data-novo="atendimento">+ Novo atendimento</button></header>
       <div class="kpis" id="kpis"></div>
+      <div class="bloco"><h2>Dinheiro <button class="link" data-ir="faturas">ver faturas →</button></h2><div class="kpis kpis-fin" id="resumo-fin"></div></div>
       <div class="duas">
         <div class="bloco"><h2>Retornar hoje</h2><div id="retornar"></div></div>
         <div class="bloco"><h2>Últimos atendimentos</h2><div id="ultimos"></div></div>
@@ -91,6 +94,38 @@
       <div class="tabela-wrap"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Cidade</th><th>Atendimentos</th><th>Fechado</th></tr></thead><tbody id="tab-cli"></tbody></table></div>
     </section>
 
+    <!-- PEDIDOS -->
+    <section data-tela="pedidos" hidden>
+      <header class="th"><h1>Pedidos</h1><div class="th-acoes"><input type="search" id="busca-ped" placeholder="Buscar pedido ou cliente"><button class="btn" data-fin="pedido">+ Novo pedido</button></div></header>
+      <p class="sub">Monte o pedido com os serviços e a forma de pagamento. Depois toque em "Gerar as faturas": cada parcela vira uma fatura com vencimento.</p>
+      <div class="tabela-wrap"><table><thead><tr><th>Pedido</th><th>Cliente e serviços</th><th>Total</th><th>Situação</th><th>Faturas</th></tr></thead><tbody id="tab-ped"></tbody></table></div>
+      <div class="duas">
+        <div class="bloco"><h2>Serviços que a agência vende <button class="link" data-fin="servico">+ serviço</button></h2><div class="tabela-wrap"><table><thead><tr><th>Serviço</th><th>Valor</th><th>Cobrança</th><th>Cód. NFS-e</th></tr></thead><tbody id="tab-serv"></tbody></table></div></div>
+        <div class="bloco"><h2>Dados da agência nos documentos</h2>
+          <div class="campos">
+            <label>Razão social<input data-emp="razao"></label>
+            <label>Nome nos documentos<input data-emp="fantasia"></label>
+            <label>CNPJ<input data-emp="cnpj"></label>
+            <label>Endereço<input data-emp="endereco"></label>
+            <label>WhatsApp<input data-emp="whats"></label>
+            <label>Site<input data-emp="site"></label>
+            <label>Chave PIX<input data-emp="pix" placeholder="Sai na fatura e na cobrança"></label>
+            <label>Município da nota<input data-emp="municipio"></label>
+            <label>Endereço do emissor de notas da Prefeitura<input data-emp="emissor" placeholder="https://..."></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FATURAS -->
+    <section data-tela="faturas" hidden>
+      <header class="th"><h1>Faturas e notas</h1><div class="th-acoes"><input type="search" id="busca-fat" placeholder="Buscar"><button class="btn claro" data-ir="pedidos">Pedidos</button></div></header>
+      <div class="kpis kpis-fin" id="fin-kpis"></div>
+      <div class="fat-filtros ag-filtros"><button class="ativo" data-f="pendentes">A receber</button><button data-f="vencidas">Vencidas</button><button data-f="pagas">Pagas</button><button data-f="notas">Nota a emitir</button><button data-f="todas">Todas</button></div>
+      <div class="tabela-wrap"><table><thead><tr><th>Nº</th><th>Cliente</th><th>Vencimento</th><th>Valor</th><th>Situação</th></tr></thead><tbody id="tab-fat"></tbody></table></div>
+      <p class="sub">Toque numa fatura para tirar o PDF, cobrar no WhatsApp, anotar o pagamento, emitir a nota na Prefeitura e tirar o recibo.</p>
+    </section>
+
     <!-- TRABALHOS -->
     <section data-tela="trabalhos" hidden>
       <header class="th"><h1>Trabalhos realizados</h1><div class="th-acoes"><button class="btn claro" id="publicar-trab">Publicar no site</button><button class="btn" data-novo="trabalho">+ Novo trabalho</button></div></header>
@@ -126,6 +161,7 @@
 <div id="gaveta" hidden><div class="fundo"></div><div class="gaveta-corpo" id="gaveta-corpo"></div></div>
 <div id="toast"></div>
 
-<script src="painel.js?v=15"></script>
+<script src="painel.js?v=17"></script>
+<script src="financeiro.js?v=2"></script>
 </body>
 </html>

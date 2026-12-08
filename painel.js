@@ -4,7 +4,7 @@
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const hoje = () => new Date().toISOString().slice(0, 10);
+  const hoje = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }; // data do Brasil, não a de Londres
   const real = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const dataBR = d => d ? d.split("-").reverse().join("/") : "";
   $$("[data-ag=nome]").forEach(el => el.textContent = AG.nome || "Agência");
@@ -100,6 +100,7 @@
     // Trabalhos
     $("#cards-trab").innerHTML = D.trabalhos.map(t => '<div class="ct" data-tr="' + t.id + '"><div class="capa" style="background-color:' + esc(t.cor || "#0B1324") + ((t.foto || ILU[t.id]) ? ";background-image:url(" + esc(t.foto || ILU[t.id]) + ")" : "") + '">' + esc(t.titulo) + '</div><div class="i"><small>' + esc(t.tipo) + " · " + esc(t.ano) + '</small><br><span class="pill' + (t.site === false ? " off" : "") + '">' + (t.site === false ? "fora do site" : "no site") + "</span></div></div>").join("");
     $$("[data-tr]").forEach(el => el.onclick = () => editarTrabalho(D.trabalhos.find(t => t.id === el.dataset.tr)));
+    if (window.AGF && window.AGF.desenhar) window.AGF.desenhar();
   }
   function itemLinha(a) {
     const atr = a.proximo && a.proximo < hoje();
@@ -177,6 +178,8 @@
     abrir("<h2>" + (novo ? "Novo cliente" : esc(c.nome)) + "</h2>" +
       '<div class="duas"><label>Nome<input id="c-nome" value="' + esc(c.nome) + '"></label><label>Empresa<input id="c-emp" value="' + esc(c.empresa) + '"></label></div>' +
       '<div class="duas"><label>WhatsApp<input id="c-tel" inputmode="tel" value="' + esc(c.telefone) + '"></label><label>E-mail<input id="c-mail" type="email" value="' + esc(c.email) + '"></label></div>' +
+      '<div class="duas"><label>CNPJ ou CPF<input id="c-doc" value="' + esc(c.doc) + '" placeholder="Para fatura e nota fiscal"></label><label>Razão social<input id="c-raz" value="' + esc(c.razao) + '" placeholder="Nome na Receita"></label></div>' +
+      '<label>Endereço (rua, número, bairro, CEP)<input id="c-end" value="' + esc(c.endereco) + '"></label>' +
       '<div class="duas"><label>Cidade<input id="c-cid" value="' + esc(c.cidade) + '"></label><label>Como chegou<select id="c-or">' + opt(["", "Site", "Instagram", "Indicação", "WhatsApp", "Visita", "Outro"], c.origem) + "</select></label></div>" +
       '<label>Observações<textarea id="c-obs" rows="3">' + esc(c.obs) + "</textarea></label>" +
       (novo ? "" : '<div class="bloco"><h2>Atendimentos</h2>' + (ats.length ? ats.map(itemLinha).join("") : '<p class="vazio">Nenhum.</p>') + "</div>") +
@@ -185,12 +188,12 @@
         $$("[data-at]", g).forEach(el => el.onclick = () => editarAtendimento(D.atendimentos.find(a => a.id === el.dataset.at)));
         $("#c-salvar", g).onclick = () => {
           c.nome = $("#c-nome", g).value.trim(); if (!c.nome) return toast("Escreva o nome.");
-          Object.assign(c, { empresa: $("#c-emp", g).value.trim(), telefone: $("#c-tel", g).value.trim(), email: $("#c-mail", g).value.trim(), cidade: $("#c-cid", g).value.trim(), origem: $("#c-or", g).value, obs: $("#c-obs", g).value });
+          Object.assign(c, { empresa: $("#c-emp", g).value.trim(), telefone: $("#c-tel", g).value.trim(), email: $("#c-mail", g).value.trim(), doc: $("#c-doc", g).value.trim(), razao: $("#c-raz", g).value.trim(), endereco: $("#c-end", g).value.trim(), cidade: $("#c-cid", g).value.trim(), origem: $("#c-or", g).value, obs: $("#c-obs", g).value });
           if (novo) D.clientes.push(c); salvar(); fechar(); toast("Cliente salvo.");
         };
         if (!novo) {
           $("#c-novo-at", g).onclick = () => editarAtendimento({ id: id(), clienteId: c.id, titulo: "", servico: SERVICOS[0], etapa: "novo", valor: "", proximo: hoje(), notas: [], criado: hoje(), _novo: 1 });
-          $("#c-apagar", g).onclick = () => { if (ats.length) return toast("Apague os atendimentos dele antes."); if (confirm("Apagar " + c.nome + "?")) { D.clientes = D.clientes.filter(x => x !== c); salvar(); fechar(); } };
+          $("#c-apagar", g).onclick = () => { if ((D.pedidos || []).some(p => p.clienteId === c.id)) return toast("Esse cliente tem pedidos: apague os pedidos antes."); if (ats.length) return toast("Apague os atendimentos dele antes."); if (confirm("Apagar " + c.nome + "?")) { D.clientes = D.clientes.filter(x => x !== c); salvar(); fechar(); } };
         }
       });
   }
@@ -350,7 +353,7 @@
     $("#ag-fixas").innerHTML = fx.map(f => '<div class="ag-dv"><div>' + esc(f.nome) + (f.obs ? "<small>" + esc(f.obs) + "</small>" : "") + "</div><b>" + reaisN(f.valor) + "</b></div>").join("") + '<div class="ag-tot">Total por mês: ' + reaisN(fx.reduce((s, f) => s + (+f.valor || 0), 0)) + "</div>";
     $("#pj-lista").innerHTML = (SEC.projetos || []).map((p, i) => '<div class="pj"><h3>' + esc(p.nome) + '</h3><small>' + esc(p.situacao || "") + '</small><span class="st ' + (p.no_ar === true ? "ok" : p.no_ar === false ? "fora" : "nd") + '" id="pj-st-' + i + '">' + (p.no_ar === true ? "● no ar" : p.no_ar === false ? "● fora do ar" : "● não conferido") + '</span><div class="lk">' + (p.site ? '<a href="' + esc(p.site) + '" target="_blank" rel="noopener">Abrir site</a>' : "") + (p.painel ? '<a href="' + esc(p.painel) + '" target="_blank" rel="noopener">Painel</a>' : "") + "</div></div>").join("");
   }
-  $$(".ag-filtros button").forEach(b => b.onclick = () => { filtroAg = b.dataset.f; $$(".ag-filtros button").forEach(x => x.classList.toggle("ativo", x === b)); desenharSec(); });
+  $$("[data-tela=agenda] .ag-filtros button").forEach(b => b.onclick = () => { filtroAg = b.dataset.f; $$("[data-tela=agenda] .ag-filtros button").forEach(x => x.classList.toggle("ativo", x === b)); desenharSec(); });
   $("#ag-recarregar").onclick = carregarSec;
   $("#ag-add").onclick = () => {
     const texto = $("#ag-texto").value.trim(); if (!texto) return toast("Escreva o compromisso.");
@@ -366,4 +369,6 @@
   // Início
   if (sessionStorage.getItem("ag_aberto") && temSenha()) { $("#trava").hidden = true; $("#app").hidden = false; desenhar(); puxarNuvem(true); }
   else prepararTrava(false);
+  // ---------- Ponte para o módulo financeiro (financeiro.js) ----------
+  window.AGP = { get D() { return D; }, salvar, abrir, fechar, toast, cli, esc, id, hoje, dataBR, opt, soNumeros, $, $$, SERVICOS };
 })();

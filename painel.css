@@ -131,3 +131,37 @@ tbody tr:hover{background:#F4F7FC}
 .pj .lk{display:flex;gap:8px;margin-top:6px}
 .pj .lk a{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid #d6dbe6;text-decoration:none;color:#0B1E3F}
 @media(max-width:760px){.ag-nova{grid-template-columns:1fr}}
+
+/* ---------- Financeiro: pedidos, faturas e notas ---------- */
+.kpi.alerta b { color: #C62828; }
+.kpis-fin { margin: 0; }
+.bloco h2 .link, button.link { background: none; border: 0; color: #2F6BFF; font: inherit; font-size: .85rem; cursor: pointer; float: right; padding: 0; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sub-t { font-size: .95rem; margin: 16px 0 6px; }
+.sub-t small { font-weight: 400; color: #6B7280; }
+.it, .pc { display: grid; gap: 6px; margin-bottom: 6px; align-items: center; }
+.it { grid-template-columns: 1.1fr 1.6fr 52px 92px 28px; }
+.pc { grid-template-columns: 1.8fr 140px 100px 28px; }
+.it input, .it select, .pc input { width: 100%; }
+.x { border: 0; background: #F3F4F6; border-radius: 8px; height: 32px; cursor: pointer; font-size: 1.1rem; color: #6B7280; }
+.x:hover { background: #FEE2E2; color: #C62828; }
+.btn.mini { padding: 6px 12px; font-size: .82rem; }
+.total-ped { text-align: right; margin: 8px 0 0; }
+.gerador { display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 8px; align-items: end; background: #F7F8FB; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.gerador label { font-size: .75rem; }
+.bloco-int { border: 1px solid #E5E7EB; border-radius: 12px; padding: 4px 12px 12px; margin: 12px 0; }
+.copia { border-bottom: 1px solid #EEF0F4; padding: 8px 0; }
+.copia small { color: #6B7280; font-size: .75rem; }
+.copia div { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.copia span { word-break: break-word; }
+.pill.fs-paga, .pill.st-concluido { background: #E8F6EE; color: #137A3E; }
+.pill.fs-aberta, .pill.st-aprovado, .pill.st-andamento { background: #EAF0FF; color: #1D4ED8; }
+.pill.fs-vencida { background: #FDECEC; color: #C62828; }
+.pill.fs-cancelada, .pill.st-cancelado, .pill.st-orcamento { background: #F3F4F6; color: #6B7280; }
+@media (max-width: 760px) {
+  .tres, .gerador { grid-template-columns: 1fr 1fr; }
+  .it { grid-template-columns: 1fr 1fr; }
+  .it .it-desc { grid-column: 1 / -1; }
+  .pc { grid-template-columns: 1fr 1fr; }
+  .pc .pc-desc { grid-column: 1 / -1; }
+}
