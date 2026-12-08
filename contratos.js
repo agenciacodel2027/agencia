@@ -153,7 +153,7 @@
             .then(r => r.json()).then(j => {
               if (!j.ok) throw new Error();
               marcar("WhatsApp"); P.fechar();
-              toast(j.anexo ? "WhatsApp aberto com a mensagem e o contrato anexado. Confira e clique em enviar." : "WhatsApp aberto com a mensagem. Não achei o PDF assinado para anexar.");
+              toast(j.pasta ? "WhatsApp Web aberto no Chrome com a mensagem. Arraste o PDF da pasta que abriu para a conversa e clique em enviar." : "WhatsApp Web aberto com a mensagem. Não achei o PDF assinado: anexe pela pasta do cliente.");
             }).catch(() => { marcar("WhatsApp"); window.open(link, "_blank", "noopener"); abrirPasta(p); });
         };
         if ($("#env-mail", g)) $("#env-mail", g).onclick = () => { marcar("e-mail"); abrirPasta(p); };
