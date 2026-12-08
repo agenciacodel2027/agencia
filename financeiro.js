@@ -23,7 +23,7 @@
     ];
     d.pedidos = d.pedidos || [];
     d.faturas = d.faturas || [];
-    d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
+    d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", banco: "461 · Asaas Gestão Financeira IP S.A.", agencia: "0001", conta: "", tipoConta: "Conta de pagamento", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     // 08/12/2026: a chave PIX da agência é o CNPJ (confirmado por ele)
     if (!d.pixCnpj) { d.pixCnpj = 1; if (!d.empresa.pix) d.empresa.pix = "34.636.073/0001-96"; }
     semearNovaKasa(d);
@@ -194,7 +194,7 @@
       '<div class="gerador"><label>Entrada<input id="g-ent" inputmode="decimal" placeholder="0"></label><label>Restante na entrega<input id="g-rest" inputmode="decimal" placeholder="0"></label><label>Mensalidades<input id="g-nm" type="number" min="0" placeholder="0"></label><label>de R$<input id="g-vm" inputmode="decimal" placeholder="0"></label><label>1ª mensalidade em<input id="g-dm" type="date"></label><button type="button" class="btn claro mini" id="g-montar">Montar parcelas</button></div>' +
       '<div id="p-parc">' + p.parcelas.map(linhaParc).join("") + '</div><button type="button" class="btn claro mini" id="p-add-pc">+ Parcela</button><p class="sub" id="p-conf"></p>' +
       '<label>Observações<textarea id="p-obs" rows="2">' + esc(p.obs) + "</textarea></label>" +
-      '<div class="acoes"><button class="btn" id="p-salvar">Salvar</button>' + (novo ? "" : '<button class="btn claro" id="p-contrato">Gerar contrato</button><button class="btn claro" id="p-imp">Imprimir pedido</button><button class="btn claro" id="p-fat">' + (temFat ? "Gerar faturas que faltam" : "Gerar as faturas") + '</button><button class="btn perigo" id="p-apagar">Apagar</button>') + "</div>",
+      '<div class="acoes"><button class="btn" id="p-salvar">Salvar</button>' + (novo ? "" : '<button class="btn claro" id="p-contrato">Gerar contrato</button><button class="btn claro" id="p-rel">Relação de pagamentos</button><button class="btn claro" id="p-imp">Imprimir pedido</button><button class="btn claro" id="p-fat">' + (temFat ? "Gerar faturas que faltam" : "Gerar as faturas") + '</button><button class="btn perigo" id="p-apagar">Apagar</button>') + "</div>",
       g => {
         const ler = () => {
           p.itens = $$(".it", g).map(el => ({ servico: $(".it-serv", el).value, desc: $(".it-desc", el).value.trim(), qtd: num($(".it-qtd", el).value) || 1, valor: num($(".it-val", el).value), codigo: (d.servicos.find(s => s.nome === $(".it-serv", el).value) || {}).codigo || "" }));
@@ -232,6 +232,7 @@
         };
         $("#p-salvar", g).onclick = () => { if (gravar()) { P.salvar(); P.fechar(); toast("Pedido salvo."); } };
         if (!novo) {
+          $("#p-rel", g).onclick = () => { if (gravar()) { P.salvar(); imprimirRelacao(p); } };
           $("#p-imp", g).onclick = () => { if (gravar()) { P.salvar(); imprimirPedido(p); } };
           $("#p-contrato", g).onclick = () => { if (gravar()) { P.salvar(); escolherContrato(p); } };
           $("#p-fat", g).onclick = () => { if (!gravar()) return; if (!p.parcelas.length) return toast("Monte as parcelas primeiro."); if (p.status === "orcamento") p.status = "aprovado"; gerarFaturas(p); P.salvar(); P.fechar(); irPara("faturas"); };
@@ -295,6 +296,25 @@
     doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + esc(titulo) + "</title><style>" + CSS_DOC + "</style></head><body>" + corpo + "</body></html>"); doc.close();
     const tituloAntes = document.title; document.title = titulo; // vira o nome do arquivo PDF
     setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = tituloAntes, 1500); }, 250);
+  }
+  // Relação de pagamentos do contrato, para mandar ao cliente (PIX ou depósito na conta da agência)
+  function imprimirRelacao(p) {
+    const c = P.cli(p.clienteId), e = D().empresa, fs = D().faturas.filter(f => f.pedidoId === p.id);
+    const branco = '<span style="display:inline-block;min-width:40mm;border-bottom:1px solid #000">&nbsp;</span>';
+    const linhas = p.parcelas.map((x, k) => {
+      const f = fs.find(y => y.parcela === k) || {};
+      const st = f.paga ? "Paga em " + dataBR(f.paga) : f.cancelada ? "Cancelada" : "A pagar";
+      return "<tr><td>" + (k + 1) + "</td><td>" + esc(x.desc) + (f.numero ? "<br><small>Fatura " + esc(f.numero) + "</small>" : "") + "</td><td>" + dataBR(x.venc) + "</td><td class=v>" + brl(x.valor) + "</td><td>" + st + "</td></tr>";
+    }).join("");
+    const aPagar = p.parcelas.reduce((t, x, k) => { const f = fs.find(y => y.parcela === k) || {}; return t + (f.paga || f.cancelada ? 0 : num(x.valor)); }, 0);
+    janela("Relação de pagamentos " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-"),
+      cab("RELAÇÃO DE PAGAMENTOS", ["Contrato / pedido nº " + esc(p.numero), "Emitida em " + dataBR(hoje())]) +
+      blocoCliente(c, "Total do contrato: <b>" + brl(totalPedido(p)) + "</b><br>Em aberto: <b>" + brl(aPagar) + "</b>") +
+      "<table><tr><th>Nº</th><th>Parcela</th><th>Vencimento</th><th class=v>Valor</th><th>Situação</th></tr>" + linhas + '<tr class="tot"><td colspan=3 class=v>TOTAL</td><td class=v>' + brl(totalPedido(p)) + "</td><td></td></tr></table>" +
+      "<h2>Como pagar</h2>" +
+      '<div class="caixa"><b>1) PIX</b> (cai na hora)<br>Chave PIX (CNPJ): <b>' + (esc(e.pix) || branco) + "</b><br>Favorecido: " + esc(e.razao) + "</div>" +
+      '<div class="caixa"><b>2) Depósito ou transferência (TED)</b><br>Banco: <b>' + (esc(e.banco) || branco) + "</b><br>Agência: <b>" + (esc(e.agencia) || branco) + "</b> · Conta: <b>" + (esc(e.conta) || branco) + "</b>" + (e.tipoConta ? " (" + esc(e.tipoConta) + ")" : "") + "<br>Favorecido: " + esc(e.razao) + " · CNPJ " + esc(e.cnpj) + "</div>" +
+      '<p style="font-size:10pt">Depois de pagar, envie o comprovante pelo WhatsApp ' + esc(e.whats) + ". Para cada pagamento emitimos o recibo e a Nota Fiscal de Serviço eletrônica (NFS-e) pela Prefeitura de " + esc(e.municipio) + ". Confira sempre se o favorecido é <b>" + esc(e.razao) + "</b> antes de confirmar o pagamento.</p>");
   }
   function imprimirPedido(p) {
     const c = P.cli(p.clienteId), e = D().empresa;
