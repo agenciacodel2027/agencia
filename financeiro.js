@@ -25,6 +25,7 @@
     d.faturas = d.faturas || [];
     d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     semearNovaKasa(d);
+    ajustarNovaKasa0912(d);
     return d;
   }
 
@@ -34,15 +35,31 @@
     let c = d.clientes.find(x => /nova\s*kasa|dayana/i.test((x.nome || "") + " " + (x.empresa || "")));
     if (!c) { c = { id: id(), nome: "Dayana Caetano de Souza", criado: hoje() }; d.clientes.push(c); }
     Object.assign(c, { empresa: c.empresa || "Nova Kasa Imobiliária", telefone: c.telefone || "(34) 99960-5131", email: c.email || "imobiliarianokasa@gmail.com", cidade: "Coromandel", doc: c.doc || "55.729.406/0001-00", razao: c.razao || "NovaKasa Administração e Empreendimentos Imobiliários Ltda", endereco: c.endereco || "Rua Juvêncio Machado, 95, São Domingos, Coromandel - MG, CEP 38552-008" });
-    const p = { id: id(), numero: "001/2026", clienteId: c.id, data: "2026-12-07", status: "aprovado", entrega: "2026-12-09", obs: "Contrato de prestação de serviços de 07/12/2026. Domínio novakasaimobiliaria.com.br (1º ano pago pela agência).",
+    const p = { id: id(), numero: "001/2026", clienteId: c.id, data: "2026-12-09", status: "aprovado", entrega: "2026-12-09", contratoInfo: { assinatura: "2026-12-09" }, obs: "Contrato de prestação de serviços assinado em 09/12/2026 (quarta). Domínio novakasaimobiliaria.com.br (1º ano pago pela agência).",
       itens: [{ servico: "Site com painel de controle", desc: "Site, painel de controle, integração com as redes sociais e robôs de automação", qtd: 1, valor: 1500, codigo: "01.07" },
         { servico: "Assessoria mensal", desc: "Assessoria mensal por 6 meses", qtd: 6, valor: 300, codigo: "17.01" }],
-      parcelas: [{ desc: "Entrada: site, painel, integração com as redes e robôs (1 de 2)", venc: "2026-12-07", valor: 1000, codigo: "01.07" },
+      parcelas: [{ desc: "Entrada: site, painel, integração com as redes e robôs (1 de 2)", venc: "2026-12-09", valor: 1000, codigo: "01.07" },
         { desc: "Restante do site (2 de 2), na entrega", venc: "2026-12-09", valor: 500, codigo: "01.07" }] };
     for (let i = 0; i < 6; i++) p.parcelas.push({ desc: "Assessoria mensal · " + (i + 1) + " de 6", venc: somaMes("2027-01-08", i), valor: 300, codigo: "17.01" });
     d.pedidos.push(p);
     gerarFaturas(p, true);
-    const f1 = d.faturas.find(f => f.pedidoId === p.id); if (f1) { f1.numero = "001/2026"; f1.emissao = "2026-12-07"; }
+    const f1 = d.faturas.find(f => f.pedidoId === p.id); if (f1) { f1.numero = "001/2026"; f1.emissao = "2026-12-09"; }
+  }
+
+  // 08/12/2026: a Dayana assina e paga a entrada na quarta, 09/12 (não está atrasada)
+  function ajustarNovaKasa0912(d) {
+    if (d.nk0912) return;
+    const p = d.pedidos.find(x => x.numero === "001/2026" && /nova\s*kasa|dayana/i.test((P.cli(x.clienteId).nome || "") + " " + (P.cli(x.clienteId).empresa || "")));
+    if (!p) return;
+    d.nk0912 = 1;
+    p.data = "2026-12-09";
+    p.contratoInfo = Object.assign({}, p.contratoInfo || {}, { assinatura: "2026-12-09" });
+    p.obs = (p.obs || "").replace("Contrato de prestação de serviços de 07/12/2026.", "Contrato de prestação de serviços assinado em 09/12/2026 (quarta).");
+    if (p.parcelas[0] && p.parcelas[0].venc === "2026-12-07") p.parcelas[0].venc = "2026-12-09";
+    const f = d.faturas.find(x => x.pedidoId === p.id && x.parcela === 0);
+    if (f && !f.paga && f.venc === "2026-12-07") { f.venc = "2026-12-09"; f.emissao = "2026-12-09"; }
+    if (p.contratoHtml) p.contratoHtml = p.contratoHtml.split("07/12/2026").join("09/12/2026").split("7 de dezembro de 2026").join("9 de dezembro de 2026");
+    setTimeout(() => P.salvar(), 0);
   }
 
   function proximoNumero(tipo, ano) {
@@ -291,11 +308,12 @@
       CLAUSULAS.map(([k, n]) => '<label class="ck"><input type="checkbox" data-cl="' + k + '"' + (s[k] ? " checked" : "") + "> " + n + "</label>").join("") +
       '<div class="duas"><label>Domínio do site (se tiver)<input id="ct-dom" value="' + esc(o.dominio || "") + '" placeholder="exemplo.com.br"></label><label>Domínio: 1º ano pago por<select id="ct-dpago">' + opt([["agencia", "Agência"], ["cliente", "Cliente"], ["nao", "Não tem domínio"]], o.dpago || "agencia") + "</select></label></div>" +
       '<div class="duas"><label>Meses de bônus<input id="ct-bm" type="number" min="1" value="' + esc(o.bonusMeses || 6) + '"></label><label>O que é bônus<input id="ct-bt" value="' + esc(o.bonusTxt || "gestão de clientes, agenda e financeiro") + '"></label></div>' +
+      '<label>Data da assinatura<input id="ct-ass" type="date" value="' + esc(o.assinatura || p.data || hoje()) + '"></label>' +
       '<label>Condições especiais (opcional)<textarea id="ct-extra" rows="2" placeholder="Algo combinado só com este cliente">' + esc(o.extra || "") + "</textarea></label>" +
       (p.contratoHtml ? '<p class="sub">Este pedido já tem um contrato editado. "Montar de novo" troca o texto pelo modelo.</p>' : "") +
       '<div class="acoes"><button class="btn" id="ct-montar">' + (p.contratoHtml ? "Montar de novo" : "Montar o contrato") + "</button>" + (p.contratoHtml ? '<button class="btn claro" id="ct-abrir">Abrir o que já editei</button>' : "") + "</div>",
       g => {
-        const ler = () => { p.contratoOpc = {}; $$("[data-cl]", g).forEach(c => p.contratoOpc[c.dataset.cl] = c.checked); p.contratoInfo = { dominio: $("#ct-dom", g).value.trim(), dpago: $("#ct-dpago", g).value, bonusMeses: parseInt($("#ct-bm", g).value) || 6, bonusTxt: $("#ct-bt", g).value.trim(), extra: $("#ct-extra", g).value.trim() }; };
+        const ler = () => { p.contratoOpc = {}; $$("[data-cl]", g).forEach(c => p.contratoOpc[c.dataset.cl] = c.checked); p.contratoInfo = { dominio: $("#ct-dom", g).value.trim(), dpago: $("#ct-dpago", g).value, bonusMeses: parseInt($("#ct-bm", g).value) || 6, bonusTxt: $("#ct-bt", g).value.trim(), extra: $("#ct-extra", g).value.trim(), assinatura: $("#ct-ass", g).value }; };
         $("#ct-montar", g).onclick = () => { ler(); p.contratoHtml = montarContrato(p); P.salvar(); P.fechar(); editorContrato(p); };
         if ($("#ct-abrir", g)) $("#ct-abrir", g).onclick = () => { ler(); P.salvar(); P.fechar(); editorContrato(p); };
       });
@@ -336,7 +354,8 @@
     h += cl("Do atraso, da rescisão e da vigência", P_("O atraso no pagamento sujeita a parcela a multa de 2% (dois por cento), juros de 1% (um por cento) ao mês e correção pelo IPCA. Atraso superior a 30 (trinta) dias permite à CONTRATADA suspender os serviços mensais até a regularização.") + P_("Qualquer das partes pode encerrar os serviços mensais mediante aviso por escrito com 30 (trinta) dias de antecedência, ficando devidas as parcelas até o encerramento. A entrada não é devolvida se o trabalho já tiver sido iniciado.") + P_("Este contrato vigora da assinatura até a conclusão dos serviços e o pagamento da última parcela."));
     if (inf.extra) h += cl("Das condições especiais", P_(esc(inf.extra).replace(/\n/g, "<br>")));
     h += cl("Do foro", P_("Fica eleito o foro da Comarca de " + esc(e.foro || e.municipio) + " para resolver qualquer questão deste contrato."));
-    const hojeTxt = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    const dAss = (inf.assinatura || p.data || hoje()).split("-").map(Number);
+    const hojeTxt = new Date(dAss[0], dAss[1] - 1, dAss[2]).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
     h += P_("E, por estarem de acordo, as partes assinam este contrato em 2 (duas) vias de igual teor, ou eletronicamente, nos termos da MP nº 2.200-2/2001 e da Lei nº 14.063/2020.") +
       '<p style="text-align:right;margin-top:4mm">' + esc(e.municipio) + " - " + esc(e.uf || "MG") + ", " + hojeTxt + ".</p>" +
       '<div class="ass-bloco"><div class="ass"><div>CONTRATADA<br>' + esc(e.representante) + "<br>" + esc(e.fantasia) + " · CNPJ " + esc(e.cnpj) + "</div><div>CONTRATANTE<br>" + esc(c.nome) + "<br>" + esc(pj ? (c.empresa || c.razao) + " · CNPJ " + c.doc : (c.doc ? "CPF " + c.doc : "")) + '</div></div><div class="ass"><div>Testemunha 1 · Nome e CPF</div><div>Testemunha 2 · Nome e CPF</div></div></div>';

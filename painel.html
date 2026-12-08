@@ -6,10 +6,15 @@
 <meta name="robots" content="noindex">
 <title>Plataforma · Agência</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1E3F">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="painel.css?v=21">
+<link rel="stylesheet" href="painel.css?v=22">
 <script src="config.js?v=15"></script>
 <script src="trabalhos-publicados.js"></script>
 </head>
@@ -165,7 +170,8 @@
 <div id="toast"></div>
 
 <script src="painel.js?v=17"></script>
-<script src="financeiro.js?v=4"></script>
-<script src="extras.js?v=1"></script>
+<script src="financeiro.js?v=5"></script>
+<script src="extras.js?v=2"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>

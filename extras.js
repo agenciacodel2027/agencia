@@ -96,5 +96,13 @@
     sessionStorage.removeItem("ag_aberto"); location.reload();
   }, 30000);
 
+  // Sem internet: avisa e continua salvando no aparelho
+  const faixa = document.createElement("div");
+  faixa.id = "sem-net"; faixa.hidden = navigator.onLine;
+  faixa.textContent = "Sem internet. Pode continuar usando: tudo fica salvo neste aparelho.";
+  document.body.prepend(faixa);
+  addEventListener("offline", () => { faixa.hidden = false; });
+  addEventListener("online", () => { faixa.hidden = true; toast("Internet de volta."); });
+
   desenharExtras();
 })();
