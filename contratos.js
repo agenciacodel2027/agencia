@@ -134,7 +134,7 @@
       "Se preferir, também pode imprimir, assinar à mão e nos enviar a foto ou o documento escaneado.\n\n" +
       (prox ? "Os dados para pagamento (PIX e conta) estão no quadro \"Pagamento\" do contrato. O primeiro vencimento é em " + dataBR(prox.venc) + ", no valor de " + brl(prox.valor) + ".\n\n" : "") +
       "Sobre a nota fiscal: assim que recebermos o contrato assinado de volta e o pagamento for confirmado, emitimos a nota e enviamos por aqui.\n\n" +
-      "Aproveitando: me envie por aqui as alterações que você quer no site e, depois, os acessos das redes sociais (usuário e senha), para conectarmos tudo ao site. Se preferir não passar a senha, pode nos adicionar como parceiro pelo Meta Business Suite (Instagram e Facebook) que eu te explico o passo a passo.\n\n" +
+      "Aproveitando: me envie por aqui as alterações que você quer no site.\n\n" +
       "Fico à disposição para qualquer dúvida. Muito obrigado pela confiança!\n\n" +
       (e.representante || "") + "\n" + (e.fantasia || "Agência") + (e.whats ? " · " + e.whats : "");
     const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
