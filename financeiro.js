@@ -272,13 +272,14 @@
   function emitirNota(f) {
     const c = P.cli(f.clienteId), e = D().empresa;
     const campos = [["Tomador (CNPJ/CPF)", c.doc || "PENDENTE: cadastre o CNPJ do cliente"], ["Razão social do tomador", c.razao || c.empresa || c.nome], ["Endereço do tomador", c.endereco || "PENDENTE"], ["E-mail do tomador", c.email || ""], ["Código do serviço (LC 116)", f.codigo || "confira na lista da Prefeitura"], ["Descrição do serviço", f.desc + ". Ref. fatura " + f.numero + (f.paga ? ", paga em " + dataBR(f.paga) : "") + "."], ["Valor do serviço", brl(f.valor).replace("R$", "").trim()], ["Município da prestação", e.municipio]];
-    P.abrir("<h2>Emitir a nota da fatura " + esc(f.numero) + "</h2><p class=\"sub\">Abra o emissor da Prefeitura e copie cada campo. Depois volte, escreva o número da nota na fatura e salve.</p>" +
+    P.abrir("<h2>Emitir a nota da fatura " + esc(f.numero) + "</h2><div id=\"nf-robo\"></div><p class=\"sub\">Sem o robô: abra o emissor e copie cada campo. Depois volte, escreva o número da nota na fatura e salve.</p>" +
       campos.map((k, i) => '<div class="copia"><small>' + esc(k[0]) + "</small><div><span>" + esc(k[1]) + '</span><button class="btn claro mini" data-cp="' + i + '">Copiar</button></div></div>').join("") +
       '<p class="sub">Os códigos de serviço são sugestões: confirme na lista do emissor da Prefeitura de ' + esc(e.municipio) + ".</p>" +
       '<div class="acoes">' + (e.emissor ? '<a class="btn" href="' + esc(e.emissor) + '" target="_blank" rel="noopener">Abrir o emissor da Prefeitura</a>' : '<span class="sub">Cadastre o endereço do emissor em "Pedidos › Dados da agência".</span>') + '<button class="btn claro" id="nf-voltar">Voltar para a fatura</button></div>',
       g => {
         $$("[data-cp]", g).forEach(b => b.onclick = () => navigator.clipboard.writeText(campos[b.dataset.cp][1]).then(() => toast("Copiado.")));
         $("#nf-voltar", g).onclick = () => abrirFatura(f);
+        if (window.AGNF) { AGNF.mostrar(f, g); AGNF.sincronizar().then(() => AGNF.mostrar(f, g)); }
       });
   }
 
