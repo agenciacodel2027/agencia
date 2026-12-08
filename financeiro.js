@@ -23,13 +23,14 @@
     ];
     d.pedidos = d.pedidos || [];
     d.faturas = d.faturas || [];
-    d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", banco: "461 · Asaas Gestão Financeira IP S.A.", agencia: "0001", conta: "", tipoConta: "Conta de pagamento", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
+    d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", banco: "461 · Asaas Gestão Financeira IP S.A.", agencia: "0001", conta: "8390070-4", tipoConta: "Conta de pagamento", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     // 08/12/2026: a chave PIX da agência é o CNPJ (confirmado por ele)
     if (!d.pixCnpj) { d.pixCnpj = 1; if (!d.empresa.pix) d.empresa.pix = "34.636.073/0001-96"; }
     semearNovaKasa(d);
     ajustarNovaKasa0912(d);
     ajustarNovaKasaUnico(d);
     ajustarNovaKasaHoje(d);
+    if (!d.contaAsaas) { d.contaAsaas = 1; if (!d.empresa.conta) { d.empresa.banco = d.empresa.banco || "461 · Asaas Gestão Financeira IP S.A."; d.empresa.agencia = d.empresa.agencia || "0001"; d.empresa.conta = "8390070-4"; setTimeout(() => P.salvar(), 0); } } // conta Asaas da agência (08/12/2026)
     return d;
   }
 
