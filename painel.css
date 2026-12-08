@@ -323,3 +323,15 @@ td{word-break:break-word}
 .env-op span{color:var(--cinza);font-size:13.5px}
 .env-op .btn{align-self:flex-start}
 .env-op.sem{opacity:.55}
+/* Contratos por etapa */
+.ctr-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.ctr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.ctr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctr-fase h2{display:flex;align-items:center;gap:8px}
+.ctr-fase .ctr-n{color:var(--cinza);font-size:.8em;font-weight:600}
+.ctr-fase > .sub{margin:-4px 0 8px}
+.ctr-fase.tem[data-fase="gerar"],.ctr-fase.tem[data-fase="assinar"],.ctr-fase.tem[data-fase="mandar"]{border:2px solid #2F6BFF;box-shadow:0 6px 24px rgba(47,107,255,.12)}
+.ctr-fase.tem[data-fase="esperando"]{border:2px solid #F0B429}
+.ctr-fase[data-fase="pronto"].tem{border-color:#9AD7B0}
+.ctr-vazio{color:var(--cinza);font-size:13.5px;margin:2px 0}
+.ctr-fase:not(.tem){padding-top:14px;padding-bottom:14px}

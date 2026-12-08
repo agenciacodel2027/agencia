@@ -1,24 +1,34 @@
-// Aba Contratos: separa os pedidos que ainda precisam de contrato e os contratos já gerados,
-// com a etapa de cada um (gerado, assinado por mim, assinado pelos dois).
+// Aba Contratos: o caminho de cada contrato, dividido em etapas:
+// 1) a gerar · 2) falta eu assinar · 3) mandar ao cliente · 4) esperando o cliente devolver · 5) assinados pelos dois (arquivados).
+// No computador da agência, com o robô de assinatura ligado, o painel confere sozinho os PDFs da pasta do cliente:
+// 1 assinatura digital = assinado por mim; 2 assinaturas = assinado pelos dois (o cliente devolveu).
 (function () {
   const P = window.AGP, F = window.AGF; if (!P || !F || !F.editorContrato) return;
   const { $, $$, esc, hoje, dataBR, toast } = P;
   const brl = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const ETAPAS = [["gerado", "Gerado, falta assinar"], ["eu", "Assinado por mim"], ["cliente", "Assinado pelos dois"]];
   const ROT = Object.fromEntries(ETAPAS);
+  const ROBO = "http://127.0.0.1:8830";
   const pedidos = () => (P.D.pedidos || []).filter(p => p.status !== "cancelado");
   const aGerar = () => pedidos().filter(p => !p.contratoHtml && p.status !== "orcamento");
   const gerados = () => pedidos().filter(p => p.contratoHtml).sort((a, b) => (b.contratoEm || b.data || "").localeCompare(a.contratoEm || a.data || ""));
   const etapa = p => p.contratoEtapa || "gerado";
+  const fase = p => !p.contratoHtml ? "gerar" : etapa(p) === "gerado" ? "assinar" : etapa(p) === "cliente" ? "pronto" : p.contratoEnviado ? "esperando" : "mandar";
   const nome = p => { const c = P.cli(p.clienteId) || {}; return c.empresa || c.nome || "Cliente"; };
+  const FASES = [
+    ["gerar", "1 · Contratos a serem gerados", "Pedidos aprovados que ainda não têm contrato.", "Nenhum contrato para gerar."],
+    ["assinar", "2 · Falta eu assinar", "Contrato pronto: assine pelo gov.br.", "Nada para você assinar."],
+    ["mandar", "3 · Mandar ao cliente assinar", "Já assinados por você: mande por WhatsApp, e-mail ou imprima para assinar à mão.", "Nada para mandar."],
+    ["esperando", "4 · Esperando o cliente devolver", "Quando o cliente mandar o PDF assinado, baixe para o computador: o robô arquivista guarda na pasta dele e o painel marca sozinho.", "Ninguém devendo assinatura."],
+    ["pronto", "5 · Assinados pelos dois (arquivados)", "Contrato completo, guardado na pasta do cliente (03 CONTRATO).", "Nenhum contrato completo ainda."]
+  ];
 
   const sec = document.createElement("section");
   sec.dataset.tela = "contratos"; sec.hidden = true;
   sec.innerHTML = '<header class="th"><h1>Contratos</h1></header>' +
-    '<p class="sub">Aqui ficam os contratos que faltam gerar e os que já saíram. Gere, assine pelo gov.br e marque quando o cliente devolver assinado.</p>' +
-    '<div class="kpis" id="ctr-kpis"></div>' +
-    '<div class="bloco ctr-destaque"><h2>Contratos a serem gerados</h2><div id="ctr-gerar"></div></div>' +
-    '<div class="bloco"><h2>Contratos já gerados</h2><div id="ctr-gerados"></div></div>';
+    '<p class="sub">Cada contrato anda por 5 etapas: gerar, você assinar, mandar ao cliente, o cliente devolver assinado e ficar arquivado.</p>' +
+    '<div class="kpis ctr-kpis" id="ctr-kpis"></div>' +
+    FASES.map(([k, t, s]) => '<div class="bloco ctr-fase" data-fase="' + k + '"><h2>' + t + ' <span class="ctr-n" id="ctr-n-' + k + '"></span></h2><p class="sub">' + s + '</p><div id="ctr-' + k + '"></div></div>').join("");
   $("main").appendChild(sec);
 
   const btn = document.createElement("button");
@@ -27,39 +37,46 @@
   btn.onclick = () => {
     $$("#menu button").forEach(x => x.classList.toggle("ativo", x === btn));
     $$("[data-tela]").forEach(s => s.hidden = s.dataset.tela !== "contratos");
-    desenhar();
+    desenhar(); conferirTodos();
   };
 
   function selo() {
-    const n = aGerar().length + gerados().filter(p => etapa(p) !== "cliente").length;
+    const n = pedidos().filter(p => ["gerar", "assinar", "mandar"].includes(fase(p)) && (p.contratoHtml || p.status !== "orcamento")).length;
     let s = $(".selo-n", btn);
     if (!n) { if (s) s.remove(); return; }
     if (!s) { s = document.createElement("span"); btn.appendChild(s); }
-    s.className = "selo-n alerta"; s.textContent = n; s.title = "Contratos pendentes";
+    s.className = "selo-n alerta"; s.textContent = n; s.title = "Contratos que dependem de você";
   }
 
-  function cartao(p, gerado) {
-    const tot = F.totalPedido(p), et = etapa(p);
-    return '<div class="ctr-item' + (gerado ? " et-" + et : "") + '" data-p="' + esc(p.id) + '">' +
-      '<div class="ctr-info"><b>' + esc(nome(p)) + "</b><small>Pedido " + esc(p.numero) + " · " + brl(tot) + (gerado ? " · gerado em " + dataBR(p.contratoEm || p.data) : " · " + dataBR(p.data)) + (p.contratoEnviado ? " · mandado por " + esc(p.contratoEnviado.via) + " em " + dataBR(p.contratoEnviado.em) : "") + "</small>" +
-      (gerado ? '<span class="ctr-etapa">' + esc(ROT[et]) + "</span>" : '<span class="ctr-etapa falta">Sem contrato</span>') + "</div>" +
-      '<div class="ctr-acoes">' + (gerado
-        ? (et === "gerado" ? '<button class="btn mini gov" data-a="gov">Assinar no gov.br</button>' : "") +
-          (et !== "cliente" ? '<button class="btn mini' + (et === "eu" ? " gov" : " claro") + '" data-a="enviar">Mandar ao cliente' + (p.contratoEnviado ? " de novo" : "") + "</button>" : "") +
-          (et !== "gerado" ? '<button class="btn claro mini" data-a="gov">Assinar de novo</button>' : "") + '<button class="btn claro mini" data-a="abrir">Abrir</button><button class="btn claro mini" data-a="rel">Pagamentos</button>' +
-          '<select data-a="etapa" title="Etapa do contrato">' + ETAPAS.map(([k, n]) => '<option value="' + k + '"' + (k === et ? " selected" : "") + ">" + n + "</option>").join("") + "</select>"
-        : '<button class="btn mini" data-a="gerar">Gerar contrato</button><button class="btn claro mini" data-a="pedido">Ver pedido</button>') + "</div></div>";
+  const B = (a, t, cls) => '<button class="btn mini ' + (cls || "claro") + '" data-a="' + a + '">' + t + "</button>";
+  function cartao(p) {
+    const f = fase(p), tot = F.totalPedido(p);
+    const info = "Pedido " + esc(p.numero) + " · " + brl(tot) +
+      (p.contratoHtml ? " · gerado em " + dataBR(p.contratoEm || p.data) : " · " + dataBR(p.data)) +
+      (p.contratoAssinadoEu ? " · você assinou em " + dataBR(p.contratoAssinadoEu) : "") +
+      (p.contratoEnviado ? " · mandado por " + esc(p.contratoEnviado.via) + " em " + dataBR(p.contratoEnviado.em) : "") +
+      (p.contratoAssinado ? " · completo em " + dataBR(p.contratoAssinado) : "");
+    const acoes = {
+      gerar: B("gerar", "Gerar contrato", "") + B("pedido", "Ver pedido"),
+      assinar: B("gov", "Assinar no gov.br", "gov") + B("abrir", "Abrir") + B("rel", "Pagamentos"),
+      mandar: B("enviar", "Mandar ao cliente", "gov") + B("pasta", "Abrir a pasta") + B("abrir", "Abrir"),
+      esperando: B("conferir", "O cliente devolveu? Conferir", "gov") + B("enviar", "Mandar de novo") + B("pasta", "Abrir a pasta") + B("feito", "Marcar como assinado pelos dois"),
+      pronto: B("pasta", "Abrir o contrato assinado", "") + B("rel", "Pagamentos")
+    }[f];
+    const volta = f === "assinar" || f === "gerar" ? "" : '<select data-a="etapa" title="Corrigir a etapa">' + ETAPAS.map(([k, n]) => '<option value="' + k + '"' + (k === etapa(p) ? " selected" : "") + ">" + n + "</option>").join("") + "</select>";
+    return '<div class="ctr-item et-' + f + '" data-p="' + esc(p.id) + '"><div class="ctr-info"><b>' + esc(nome(p)) + "</b><small>" + info + "</small></div>" +
+      '<div class="ctr-acoes">' + acoes + volta + "</div></div>";
   }
 
   function desenhar() {
-    const g = aGerar(), d = gerados();
-    $("#ctr-kpis").innerHTML =
-      '<div class="kpi' + (g.length ? " alerta" : "") + '"><b>' + g.length + "</b><span>a gerar</span></div>" +
-      '<div class="kpi"><b>' + d.filter(p => etapa(p) === "gerado").length + "</b><span>falta eu assinar</span></div>" +
-      '<div class="kpi"><b>' + d.filter(p => etapa(p) === "eu").length + "</b><span>esperando o cliente</span></div>" +
-      '<div class="kpi"><b>' + d.filter(p => etapa(p) === "cliente").length + "</b><span>assinados pelos dois</span></div>";
-    $("#ctr-gerar").innerHTML = g.length ? g.map(p => cartao(p, false)).join("") : '<p class="sub">Nenhum contrato para gerar. Todo pedido aprovado já tem o seu.</p>';
-    $("#ctr-gerados").innerHTML = d.length ? d.map(p => cartao(p, true)).join("") : '<p class="sub">Nenhum contrato gerado ainda.</p>';
+    const todos = aGerar().concat(gerados());
+    const por = Object.fromEntries(FASES.map(([k]) => [k, todos.filter(p => fase(p) === k)]));
+    $("#ctr-kpis").innerHTML = FASES.map(([k, t]) => '<div class="kpi' + (por[k].length && k !== "pronto" && k !== "esperando" ? " alerta" : "") + '"><b>' + por[k].length + "</b><span>" + t.replace(/^\d · /, "").replace("Contratos a serem gerados", "a gerar").toLowerCase() + "</span></div>").join("");
+    FASES.forEach(([k, , , vazio]) => {
+      $("#ctr-n-" + k).textContent = por[k].length ? "(" + por[k].length + ")" : "";
+      $("#ctr-" + k).innerHTML = por[k].length ? por[k].map(cartao).join("") : '<p class="ctr-vazio">' + vazio + "</p>";
+      sec.querySelector('[data-fase="' + k + '"]').classList.toggle("tem", por[k].length > 0);
+    });
     selo();
   }
 
@@ -74,10 +91,26 @@
     if (a === "gov") return F.editorContrato(p, true);
     if (a === "rel") return F.imprimirRelacao(p);
     if (a === "enviar") return enviar(p);
+    if (a === "pasta") return abrirPasta(p);
+    if (a === "conferir") return conferirAssinado(p, false).then(ok => { if (!ok) toast("Ainda não achei o PDF com as duas assinaturas na pasta do cliente. Baixe o arquivo que o cliente mandou para a pasta Downloads."); });
+    if (a === "feito") { if (confirm("Marcar o contrato de " + nome(p) + " como assinado pelos dois?")) { p.contratoEtapa = "cliente"; p.contratoAssinado = hoje(); P.salvar(); desenhar(); } }
+  });
+  sec.addEventListener("change", ev => {
+    const s = ev.target.closest("select[data-a=etapa]"); if (!s) return;
+    const p = achar(s); if (!p) return;
+    p.contratoEtapa = s.value; if (s.value === "cliente") p.contratoAssinado = p.contratoAssinado || hoje();
+    if (s.value === "gerado") { delete p.contratoEnviado; delete p.contratoAssinado; }
+    P.salvar(); desenhar(); toast("Contrato: " + ROT[s.value] + ".");
   });
 
+  function abrirPasta(p) {
+    const c = P.cli(p.clienteId) || {};
+    fetch(ROBO + "/mostrar?cliente=" + encodeURIComponent(c.empresa || c.nome || "") + "&arquivo=" + encodeURIComponent(p.contratoArquivo || ""))
+      .then(r => r.json()).then(j => toast(j.ok ? "Abri a pasta do cliente no computador." : "Não achei a pasta."))
+      .catch(() => toast("A pasta só abre no computador da agência, com o robô ligado."));
+  }
+
   // Mandar o contrato ao cliente: WhatsApp, e-mail ou impresso para assinar à mão (quem não tem nenhum dos dois)
-  const ROBO = "http://127.0.0.1:8830";
   function enviar(p) {
     const c = P.cli(p.clienteId) || {}, e = P.D.empresa || {};
     const primeiro = (c.nome || "").split(" ")[0] || "tudo bem";
@@ -89,37 +122,36 @@
       "Se preferir, pode imprimir, assinar à mão e me mandar a foto ou o escaneado. Qualquer dúvida, é só chamar!";
     const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
     P.abrir('<h2>Mandar o contrato ao cliente</h2><p class="sub">' + esc(c.empresa || c.nome || "") + (assinadoPorMim ? " · já assinado por você" : " · ainda sem a sua assinatura") + "</p>" +
-      '<div class="env-op' + (zap ? "" : " sem") + '"><b>💬 WhatsApp</b><span>' + (zap ? esc(c.telefone || c.whats) : "Cliente sem WhatsApp cadastrado") + '</span>' + (zap ? '<a class="btn" id="env-zap" target="_blank" rel="noopener" href="https://wa.me/' + zap + "?text=" + encodeURIComponent(texto) + '">Abrir o WhatsApp com a mensagem</a>' : "") + "</div>" +
+      '<div class="env-op' + (zap ? "" : " sem") + '"><b>💬 WhatsApp</b><span>' + (zap ? esc(c.telefone || c.whats) : "Cliente sem WhatsApp cadastrado") + "</span>" + (zap ? '<a class="btn" id="env-zap" target="_blank" rel="noopener" href="https://wa.me/' + zap + "?text=" + encodeURIComponent(texto) + '">Abrir o WhatsApp com a mensagem</a>' : "") + "</div>" +
       '<div class="env-op' + (c.email ? "" : " sem") + '"><b>✉️ E-mail</b><span>' + (c.email ? esc(c.email) : "Cliente sem e-mail cadastrado") + "</span>" + (c.email ? '<a class="btn" id="env-mail" href="mailto:' + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(texto) + '">Abrir o e-mail com a mensagem</a>' : "") + "</div>" +
       '<div class="env-op"><b>🖊️ Assinatura à mão</b><span>Para quem não tem WhatsApp nem e-mail: imprime 2 vias, os dois assinam e cada um fica com uma.</span><button class="btn claro" id="env-imp">Imprimir as 2 vias</button></div>' +
-      '<p class="sub">O PDF ' + (assinadoPorMim ? "assinado" : "") + ' fica na pasta do cliente (03 CONTRATO): anexe na conversa. <button class="btn claro mini" id="env-pasta">Abrir a pasta</button></p>' +
+      '<p class="sub">O PDF' + (assinadoPorMim ? " assinado" : "") + ' fica na pasta do cliente (03 CONTRATO): anexe na conversa. <button class="btn claro mini" id="env-pasta">Abrir a pasta</button></p>' +
       '<details><summary>Ver a mensagem</summary><textarea rows="9" id="env-txt" readonly>' + esc(texto) + "</textarea></details>",
       g => {
         const marcar = via => { p.contratoEnviado = { via, em: hoje() }; P.salvar(); desenhar(); };
         if ($("#env-zap", g)) $("#env-zap", g).onclick = () => marcar("WhatsApp");
         if ($("#env-mail", g)) $("#env-mail", g).onclick = () => marcar("e-mail");
         $("#env-imp", g).onclick = () => { marcar("impresso"); P.fechar(); F.editorContrato(p); setTimeout(() => { const b = $("#ct-pdf"); if (b) b.click(); }, 400); };
-        $("#env-pasta", g).onclick = () => fetch(ROBO + "/mostrar?cliente=" + encodeURIComponent(c.empresa || c.nome || "") + "&arquivo=" + encodeURIComponent(p.contratoArquivo || ""))
-          .then(r => r.json()).then(j => toast(j.ok ? "Abri a pasta do cliente no computador." : "Não achei a pasta.")).catch(() => toast("A pasta só abre no computador da agência, com o robô ligado."));
+        $("#env-pasta", g).onclick = () => abrirPasta(p);
       });
   }
-  sec.addEventListener("change", ev => {
-    const s = ev.target.closest("select[data-a=etapa]"); if (!s) return;
-    const p = achar(s); if (!p) return;
-    p.contratoEtapa = s.value; if (s.value === "cliente") p.contratoAssinado = hoje();
-    P.salvar(); desenhar(); toast("Contrato: " + ROT[s.value] + ".");
-  });
 
-  // Vigia o PDF assinado: quando o "…_assinado.pdf" baixado do gov.br chega na pasta do cliente,
-  // marca "Assinado por mim" e já abre o envio para o cliente (só no computador da agência, com o robô ligado).
+  // Confere os PDFs da pasta do cliente pelo robô: 1 assinatura = você assinou; 2 = o cliente devolveu assinado.
   function conferirAssinado(p, abrirEnvio) {
     const c = P.cli(p.clienteId) || {};
     return fetch(ROBO + "/assinado?cliente=" + encodeURIComponent(c.empresa || c.nome || "")).then(r => r.json()).then(j => {
-      if (!j.ok || etapa(p) !== "gerado" || (j.em || "") < (p.contratoEm || p.data || "")) return false;
-      p.contratoEtapa = "eu"; p.contratoAssinadoEu = j.em; p.contratoArquivo = j.arquivo; P.salvar();
-      toast("Contrato de " + nome(p) + " assinado por você. Agora é mandar ao cliente.");
+      if (!j.ok || (p.contratoEm && (j.em || "") < p.contratoEm)) return false;
+      const n = j.assinaturas || 1, antes = etapa(p);
+      if (n >= 2 && antes !== "cliente") {
+        p.contratoEtapa = "cliente"; p.contratoAssinado = j.em; p.contratoArquivo = j.arquivo;
+        if (!p.contratoAssinadoEu) p.contratoAssinadoEu = j.em;
+        P.salvar(); toast("O contrato de " + nome(p) + " voltou assinado pelos dois e está arquivado.");
+      } else if (n === 1 && antes === "gerado") {
+        p.contratoEtapa = "eu"; p.contratoAssinadoEu = j.em; p.contratoArquivo = j.arquivo;
+        P.salvar(); toast("Contrato de " + nome(p) + " assinado por você. Agora é mandar ao cliente.");
+        if (abrirEnvio) enviar(p);
+      } else return false;
       if (!sec.hidden) desenhar(); else selo();
-      if (abrirEnvio) enviar(p);
       return true;
     }).catch(() => false);
   }
@@ -128,14 +160,18 @@
     const volta = () => conferirAssinado(p, true).then(ok => { if (!ok && Date.now() < fim) setTimeout(volta, 4000); });
     volta();
   }
-  let conferido = false;
-  function conferirTodos() { if (conferido) return; conferido = true; gerados().filter(p => etapa(p) === "gerado").forEach(p => conferirAssinado(p, false)); }
-  btn.addEventListener("click", conferirTodos);
+  let ultimaConferida = 0;
+  function conferirTodos() {
+    if (Date.now() - ultimaConferida < 20000) return;
+    ultimaConferida = Date.now();
+    gerados().filter(p => ["assinar", "mandar", "esperando"].includes(fase(p))).forEach(p => conferirAssinado(p, false));
+  }
 
   window.AGCtr = { desenhar: () => { if (!sec.hidden) desenhar(); else selo(); }, vigiar, enviar };
   // Atualiza quando o contrato é gerado ou fechado em outra parte do painel
   const antes = F.desenhar;
   F.desenhar = function () { const r = antes.apply(this, arguments); if (!sec.hidden) desenhar(); else selo(); return r; };
   document.addEventListener("click", ev => { if (ev.target.closest("#ct-fechar, #ct-montar")) setTimeout(() => { if (!sec.hidden) desenhar(); else selo(); }, 60); }, true);
+  setInterval(() => { if (!sec.hidden) conferirTodos(); }, 30000);
   desenhar();
 })();
