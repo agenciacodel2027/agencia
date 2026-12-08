@@ -23,7 +23,7 @@
     ];
     d.pedidos = d.pedidos || [];
     d.faturas = d.faturas || [];
-    d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "", emissor: "", municipio: "Coromandel" }, d.empresa || {});
+    d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     semearNovaKasa(d);
     return d;
   }
@@ -131,7 +131,7 @@
       '<div class="gerador"><label>Entrada<input id="g-ent" inputmode="decimal" placeholder="0"></label><label>Restante na entrega<input id="g-rest" inputmode="decimal" placeholder="0"></label><label>Mensalidades<input id="g-nm" type="number" min="0" placeholder="0"></label><label>de R$<input id="g-vm" inputmode="decimal" placeholder="0"></label><label>1ª mensalidade em<input id="g-dm" type="date"></label><button type="button" class="btn claro mini" id="g-montar">Montar parcelas</button></div>' +
       '<div id="p-parc">' + p.parcelas.map(linhaParc).join("") + '</div><button type="button" class="btn claro mini" id="p-add-pc">+ Parcela</button><p class="sub" id="p-conf"></p>' +
       '<label>Observações<textarea id="p-obs" rows="2">' + esc(p.obs) + "</textarea></label>" +
-      '<div class="acoes"><button class="btn" id="p-salvar">Salvar</button>' + (novo ? "" : '<button class="btn claro" id="p-imp">Imprimir pedido</button><button class="btn claro" id="p-fat">' + (temFat ? "Gerar faturas que faltam" : "Gerar as faturas") + '</button><button class="btn perigo" id="p-apagar">Apagar</button>') + "</div>",
+      '<div class="acoes"><button class="btn" id="p-salvar">Salvar</button>' + (novo ? "" : '<button class="btn claro" id="p-contrato">Gerar contrato</button><button class="btn claro" id="p-imp">Imprimir pedido</button><button class="btn claro" id="p-fat">' + (temFat ? "Gerar faturas que faltam" : "Gerar as faturas") + '</button><button class="btn perigo" id="p-apagar">Apagar</button>') + "</div>",
       g => {
         const ler = () => {
           p.itens = $$(".it", g).map(el => ({ servico: $(".it-serv", el).value, desc: $(".it-desc", el).value.trim(), qtd: num($(".it-qtd", el).value) || 1, valor: num($(".it-val", el).value), codigo: (d.servicos.find(s => s.nome === $(".it-serv", el).value) || {}).codigo || "" }));
@@ -170,6 +170,7 @@
         $("#p-salvar", g).onclick = () => { if (gravar()) { P.salvar(); P.fechar(); toast("Pedido salvo."); } };
         if (!novo) {
           $("#p-imp", g).onclick = () => { if (gravar()) { P.salvar(); imprimirPedido(p); } };
+          $("#p-contrato", g).onclick = () => { if (gravar()) { P.salvar(); escolherContrato(p); } };
           $("#p-fat", g).onclick = () => { if (!gravar()) return; if (!p.parcelas.length) return toast("Monte as parcelas primeiro."); if (p.status === "orcamento") p.status = "aprovado"; gerarFaturas(p); P.salvar(); P.fechar(); irPara("faturas"); };
           $("#p-apagar", g).onclick = () => { if (d.faturas.some(f => f.pedidoId === p.id && f.paga)) return toast("Este pedido tem faturas pagas: mude a situação para Cancelado."); if (confirm("Apagar o pedido " + p.numero + " e as faturas dele?")) { d.pedidos = d.pedidos.filter(x => x.id !== p.id); d.faturas = d.faturas.filter(f => f.pedidoId !== p.id); P.salvar(); P.fechar(); } };
         }
@@ -257,6 +258,103 @@
     janela("Recibo " + f.numero, cab("RECIBO", ["Fatura " + esc(f.numero), "Pago em " + dataBR(f.paga)]) +
       '<p style="font-size:11pt;line-height:1.8">Recebemos de <b>' + esc(c.razao || c.empresa || c.nome) + "</b>" + (c.doc ? ", inscrita sob o nº " + esc(c.doc) : "") + ", a importância de <b>" + brl(f.valor) + "</b>, referente a <b>" + esc(f.desc) + "</b>, paga em " + dataBR(f.paga) + (f.forma ? " por " + esc(f.forma) : "") + ", dando plena quitação desta parcela." + (f.nf ? " Nota fiscal nº " + esc(f.nf) + "." : "") + "</p>" +
       '<p style="text-align:right">' + esc(e.municipio) + " - MG, " + new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }) + '.</p><div class="ass"><div>' + esc(e.razao) + "<br>CNPJ " + esc(e.cnpj) + "</div></div>");
+  }
+
+  // ---------- Contrato: sai montado com os dados do cliente e do pedido ----------
+  function extenso(v) {
+    const U = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+    const D = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+    const C = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+    const ate999 = n => { if (n === 100) return "cem"; const c = Math.floor(n / 100), r = n % 100, p = []; if (c) p.push(C[c]); if (r) p.push(r < 20 ? U[r] : D[Math.floor(r / 10)] + (r % 10 ? " e " + U[r % 10] : "")); return p.join(" e "); };
+    const inteiro = n => { if (!n) return "zero"; const mi = Math.floor(n / 1e6), mil = Math.floor(n % 1e6 / 1000), r = n % 1000, p = []; if (mi) p.push(ate999(mi) + (mi > 1 ? " milhões" : " milhão")); if (mil) p.push((mil === 1 ? "" : ate999(mil) + " ") + "mil"); if (r) p.push(ate999(r)); return p.length > 1 && (r < 100 || r % 100 === 0) && r ? p.slice(0, -1).join(" ") + " e " + p[p.length - 1] : p.join(" "); };
+    const reais = Math.floor(v + 1e-6), cent = Math.round((v - reais) * 100);
+    return (reais ? inteiro(reais) + (reais === 1 ? " real" : (reais % 1e6 === 0 ? " de reais" : " reais")) : "") + (cent ? (reais ? " e " : "") + inteiro(cent) + (cent === 1 ? " centavo" : " centavos") : "") || "zero reais";
+  }
+  const valorTxt = v => brl(v) + " (" + extenso(v) + ")";
+  const CLAUSULAS = [
+    ["dominio", "Domínio e hospedagem (sites)"],
+    ["semnet", "Sistema que funciona sem internet e robôs de automação"],
+    ["redes", "Integração com as redes sociais e divulgação"],
+    ["bonus", "Módulos bônus por um tempo"],
+    ["assessoria", "Assessoria mensal"],
+    ["lgpd", "Proteção de dados (LGPD)"],
+    ["portfolio", "Pode mostrar o trabalho no portfólio"]
+  ];
+  function sugestao(p) {
+    const nomes = p.itens.map(i => (i.servico + " " + i.desc).toLowerCase()).join(" ");
+    const temMensal = p.itens.some(i => (D().servicos.find(s => s.nome === i.servico) || {}).tipo === "mensal" || /mensal|assessoria/.test(i.servico.toLowerCase()));
+    return { dominio: /site|portal|painel/.test(nomes), semnet: /sistema|robô|robo|painel|gestão/.test(nomes), redes: /rede|instagram|site|portal|postagem/.test(nomes), bonus: false, assessoria: temMensal, lgpd: true, portfolio: true };
+  }
+  function escolherContrato(p) {
+    const s = Object.assign(sugestao(p), p.contratoOpc || {}), o = p.contratoInfo || {};
+    P.abrir("<h2>Contrato do pedido " + esc(p.numero) + "</h2><p class=\"sub\">O contrato sai com os dados do cliente, dos serviços e das parcelas deste pedido. Marque o que entra.</p>" +
+      CLAUSULAS.map(([k, n]) => '<label class="ck"><input type="checkbox" data-cl="' + k + '"' + (s[k] ? " checked" : "") + "> " + n + "</label>").join("") +
+      '<div class="duas"><label>Domínio do site (se tiver)<input id="ct-dom" value="' + esc(o.dominio || "") + '" placeholder="exemplo.com.br"></label><label>Domínio: 1º ano pago por<select id="ct-dpago">' + opt([["agencia", "Agência"], ["cliente", "Cliente"], ["nao", "Não tem domínio"]], o.dpago || "agencia") + "</select></label></div>" +
+      '<div class="duas"><label>Meses de bônus<input id="ct-bm" type="number" min="1" value="' + esc(o.bonusMeses || 6) + '"></label><label>O que é bônus<input id="ct-bt" value="' + esc(o.bonusTxt || "gestão de clientes, agenda e financeiro") + '"></label></div>' +
+      '<label>Condições especiais (opcional)<textarea id="ct-extra" rows="2" placeholder="Algo combinado só com este cliente">' + esc(o.extra || "") + "</textarea></label>" +
+      (p.contratoHtml ? '<p class="sub">Este pedido já tem um contrato editado. "Montar de novo" troca o texto pelo modelo.</p>' : "") +
+      '<div class="acoes"><button class="btn" id="ct-montar">' + (p.contratoHtml ? "Montar de novo" : "Montar o contrato") + "</button>" + (p.contratoHtml ? '<button class="btn claro" id="ct-abrir">Abrir o que já editei</button>' : "") + "</div>",
+      g => {
+        const ler = () => { p.contratoOpc = {}; $$("[data-cl]", g).forEach(c => p.contratoOpc[c.dataset.cl] = c.checked); p.contratoInfo = { dominio: $("#ct-dom", g).value.trim(), dpago: $("#ct-dpago", g).value, bonusMeses: parseInt($("#ct-bm", g).value) || 6, bonusTxt: $("#ct-bt", g).value.trim(), extra: $("#ct-extra", g).value.trim() }; };
+        $("#ct-montar", g).onclick = () => { ler(); p.contratoHtml = montarContrato(p); P.salvar(); P.fechar(); editorContrato(p); };
+        if ($("#ct-abrir", g)) $("#ct-abrir", g).onclick = () => { ler(); P.salvar(); P.fechar(); editorContrato(p); };
+      });
+  }
+  function montarContrato(p) {
+    const c = P.cli(p.clienteId), e = D().empresa, o = p.contratoOpc || sugestao(p), inf = p.contratoInfo || {};
+    const docC = String(c.doc || "").replace(/\D/g, ""), pj = docC.length > 11;
+    const total = totalPedido(p), mensais = p.itens.filter(i => (D().servicos.find(s => s.nome === i.servico) || {}).tipo === "mensal");
+    const meses = mensais.length ? Math.max(...mensais.map(i => num(i.qtd))) : 0;
+    let n = 0; const cl = (titulo, corpo) => "<h2>Cláusula " + (++n) + "ª · " + titulo + "</h2>" + corpo;
+    const P_ = t => "<p>" + t + "</p>";
+    const contratante = pj
+      ? "<b>CONTRATANTE:</b> " + esc((c.razao || c.empresa || c.nome).toUpperCase()) + (c.empresa && c.razao ? " (nome fantasia: " + esc(c.empresa) + ")" : "") + ", pessoa jurídica inscrita no CNPJ sob o nº " + esc(c.doc) + ", com sede em " + esc(c.endereco || "<span class=campo>&nbsp;</span>") + ", neste ato representada por " + esc(c.nome) + "."
+      : "<b>CONTRATANTE:</b> " + esc((c.nome || "").toUpperCase()) + ", inscrito(a) no CPF sob o nº " + (c.doc ? esc(c.doc) : "<span class=campo>&nbsp;</span>") + ", residente em " + esc(c.endereco || "<span class=campo>&nbsp;</span>") + ".";
+    const ob = p.itens.map((i, k) => P_(String.fromCharCode(97 + k) + ") <b>" + esc(i.servico) + "</b>" + (i.desc ? ": " + esc(i.desc) : "") + (num(i.qtd) > 1 ? " (" + num(i.qtd) + " × " + brl(i.valor) + ")" : "") + ";")).join("");
+    let h = "<h1>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h1><p class=\"sub\">" + esc(p.itens.map(i => i.servico).join(" · ")) + "</p>" +
+      "<h2>Das partes</h2>" + P_("<b>CONTRATADA:</b> " + esc(e.razao.toUpperCase()) + " (nome fantasia: " + esc(e.fantasia) + "), inscrita no CNPJ sob o nº " + esc(e.cnpj) + ", com sede em " + esc(e.endereco.replace(/ · /g, ", ")) + ", neste ato representada por " + esc(e.representante) + (e.cpfRep ? ", CPF nº " + esc(e.cpfRep) : "") + ".") +
+      P_(contratante) + P_("As partes têm, entre si, justo e contratado o presente Contrato de Prestação de Serviços, que se regerá pelas cláusulas seguintes, pelo Código Civil (Lei nº 10.406/2002)" + (o.lgpd ? ", pela Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)" : "") + " e pelo Marco Civil da Internet (Lei nº 12.965/2014).");
+    h += cl("Do objeto", P_("O presente contrato tem por objeto a prestação, pela CONTRATADA à CONTRATANTE, dos seguintes serviços:") + ob + P_("Funções ou serviços não descritos neste contrato poderão ser orçados à parte."));
+    h += cl("Do prazo de entrega", P_(p.entrega ? "Os serviços serão entregues em <b>" + dataBR(p.entrega) + "</b>, com a apresentação e o treinamento necessários. A entrega se considera aceita na data da apresentação, ressalvados os ajustes apontados por escrito pela CONTRATANTE em até 5 (cinco) dias úteis." : "O prazo de entrega será combinado entre as partes por escrito, contado do pagamento da entrada e do envio, pela CONTRATANTE, das informações e materiais necessários.") + P_("Atrasos no envio de informações e materiais pela CONTRATANTE prorrogam o prazo pelo mesmo número de dias."));
+    h += cl("Do valor e da forma de pagamento", P_("Pelos serviços, a CONTRATANTE pagará à CONTRATADA o valor total de <b>" + valorTxt(total) + "</b>, da seguinte forma:") +
+      "<table><tr><th>Parcela</th><th>Vencimento</th><th style=\"text-align:right\">Valor</th></tr>" + p.parcelas.map(x => "<tr><td>" + esc(x.desc) + "</td><td>" + dataBR(x.venc) + "</td><td style=\"text-align:right\">" + brl(x.valor) + "</td></tr>").join("") + "<tr><td colspan=2><b>Total</b></td><td style=\"text-align:right\"><b>" + brl(total) + "</b></td></tr></table>" +
+      P_("Os pagamentos serão feitos por PIX ou transferência para a conta da CONTRATADA" + (e.pix ? " (chave PIX " + esc(e.pix) + ")" : ", informada na fatura") + ". Para cada pagamento a CONTRATADA emite a fatura e a Nota Fiscal de Serviço eletrônica (NFS-e) pela Prefeitura de " + esc(e.municipio) + "."));
+    if (o.dominio) {
+      const dom = inf.dominio ? "<b>" + esc(inf.dominio) + "</b>" : "do site";
+      h += cl("Do domínio e da hospedagem", (inf.dpago === "nao" ? "" : P_("O domínio " + dom + " pertence à CONTRATANTE e deve estar registrado em seu nome ou CNPJ; se for registrado provisoriamente em nome da CONTRATADA, esta o transferirá à CONTRATANTE em até 30 (trinta) dias, sem custo. " + (inf.dpago === "agencia" ? "O primeiro ano do registro é pago pela CONTRATADA; a partir do segundo ano a renovação é de responsabilidade da CONTRATANTE, pago à parte." : "O registro e as renovações do domínio são pagos pela CONTRATANTE."))) +
+        P_("O site é publicado em hospedagem gratuita adequada ao formato contratado, sem mensalidade de hospedagem para a CONTRATANTE enquanto o site mantiver esse formato.") +
+        P_("<b>Caso a CONTRATANTE pretenda, no futuro, ampliar o site</b> (banco de dados on-line, área de login, e-mails com o domínio, armazenamento de vídeos, sistemas de terceiros ou volume de acesso acima do que a hospedagem gratuita permite), <b>a contratação e o pagamento da hospedagem, servidor ou nuvem necessários serão de inteira responsabilidade da CONTRATANTE</b>, diretamente com o fornecedor escolhido.") +
+        P_("A CONTRATADA não responde por indisponibilidade, mudança de regras, preços ou encerramento de serviços de terceiros (registro.br, GitHub, Meta, provedores de internet), mas orientará a CONTRATANTE na busca de alternativa."));
+    }
+    if (o.semnet) h += cl("Do sistema e dos robôs de automação", P_("O sistema funciona <b>também sem internet</b>: os dados de gestão ficam guardados no próprio aparelho da CONTRATANTE. Publicações on-line e envios às redes exigem conexão no momento do envio.") + P_("Os robôs de automação <b>foram criados pela CONTRATADA com auxílio de ferramentas de inteligência artificial, mas funcionam sem inteligência artificial</b>, sem assinatura de software e sem depender da CONTRATADA para rodar.") + P_("A CONTRATANTE é responsável por manter a cópia de segurança (backup) ativa, conforme orientação do treinamento. A perda de dados por defeito, furto, formatação ou troca do aparelho sem backup não é de responsabilidade da CONTRATADA."));
+    if (o.redes) h += cl("Das redes sociais e da divulgação", P_("Os serviços se interligam às redes sociais da CONTRATANTE e incluem ferramentas de divulgação (artes, legendas, links de compartilhamento e mensagens prontas). A publicação automática depende de autorização de acesso gerada pela própria CONTRATANTE nas plataformas, guardada somente em seu aparelho; a CONTRATADA não publica em nome da CONTRATANTE sem a sua autorização.") + P_("O conteúdo publicado é de responsabilidade da CONTRATANTE. Impulsionamento pago não está incluído e, se houver, é pago pela CONTRATANTE diretamente à plataforma."));
+    if (o.bonus) h += cl("Dos módulos bônus", P_("A CONTRATADA cede à CONTRATANTE, <b>sem custo, por " + (inf.bonusMeses || 6) + " meses</b> contados da entrega: " + esc(inf.bonusTxt || "módulos extras") + ". Ao fim do período, a continuidade será combinada entre as partes. Os dados lançados pela CONTRATANTE são dela e podem ser exportados a qualquer momento."));
+    if (o.assessoria) h += cl("Da assessoria mensal", P_("Pelo período de " + (meses || "<span class=campo>&nbsp;</span>") + " meses, a CONTRATADA prestará assessoria que compreende: manter os serviços no ar, ajustes básicos, suporte à equipe da CONTRATANTE por WhatsApp em dias úteis e horário comercial e orientação de divulgação.") + P_("Não estão incluídos: produção de vídeos e fotografias, gestão diária das redes sociais, impulsionamento pago e sistemas novos não descritos neste contrato. Ao fim do período, a assessoria poderá ser renovada por acordo escrito."));
+    if (o.lgpd) h += cl("Da proteção de dados pessoais (LGPD)", P_("Para os fins da LGPD, a CONTRATANTE é a <b>controladora</b> dos dados pessoais de seus clientes e visitantes, e a CONTRATADA atua como <b>operadora</b>, tratando dados somente quando necessário e conforme as instruções da CONTRATANTE (arts. 5º, VI e VII, e 39).") + P_("A CONTRATADA se obriga a: (a) não usar os dados para finalidade própria nem compartilhá-los, salvo por ordem da CONTRATANTE ou obrigação legal; (b) manter sigilo, mesmo após o fim do contrato; (c) adotar medidas de segurança aptas a proteger os dados (art. 46); (d) comunicar à CONTRATANTE, em até 48 (quarenta e oito) horas, qualquer incidente de segurança com dados pessoais (art. 48); (e) auxiliar no atendimento aos direitos dos titulares (art. 18); e (f) ao fim do contrato, devolver ou eliminar os dados a que tiver tido acesso, salvo os que a lei mandar guardar (art. 16).") + P_("A CONTRATANTE se obriga a tratar os dados com base legal adequada (art. 7º), manter política de privacidade atualizada e indicar o encarregado pelo tratamento de dados (art. 41)."));
+    h += cl("Das obrigações gerais", P_("<b>Da CONTRATANTE:</b> fornecer as informações e materiais; responder pela veracidade e pela autorização de uso do que publica; guardar com segurança senhas e chaves de acesso; e pagar nas datas combinadas.") + P_("<b>Da CONTRATADA:</b> entregar os serviços no prazo; treinar a equipe da CONTRATANTE; e entregar os acessos aos serviços entregues."));
+    h += cl("Da propriedade e do uso", P_("A marca, os textos, as fotos e os dados da CONTRATANTE pertencem a ela. Quitado o valor dos serviços, a CONTRATANTE tem o direito de uso do que foi entregue por tempo indeterminado, para o seu próprio negócio. O código-fonte e a estrutura técnica, de autoria da CONTRATADA (Lei nº 9.609/1998), não podem ser revendidos, cedidos ou copiados para terceiros sem autorização escrita.") + (o.portfolio ? P_("A CONTRATADA poderá citar a CONTRATANTE como cliente e mostrar o trabalho em seu portfólio, sem expor dados pessoais ou informações internas.") : ""));
+    h += cl("Do atraso, da rescisão e da vigência", P_("O atraso no pagamento sujeita a parcela a multa de 2% (dois por cento), juros de 1% (um por cento) ao mês e correção pelo IPCA. Atraso superior a 30 (trinta) dias permite à CONTRATADA suspender os serviços mensais até a regularização.") + P_("Qualquer das partes pode encerrar os serviços mensais mediante aviso por escrito com 30 (trinta) dias de antecedência, ficando devidas as parcelas até o encerramento. A entrada não é devolvida se o trabalho já tiver sido iniciado.") + P_("Este contrato vigora da assinatura até a conclusão dos serviços e o pagamento da última parcela."));
+    if (inf.extra) h += cl("Das condições especiais", P_(esc(inf.extra).replace(/\n/g, "<br>")));
+    h += cl("Do foro", P_("Fica eleito o foro da Comarca de " + esc(e.foro || e.municipio) + " para resolver qualquer questão deste contrato."));
+    const hojeTxt = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    h += P_("E, por estarem de acordo, as partes assinam este contrato em 2 (duas) vias de igual teor, ou eletronicamente, nos termos da MP nº 2.200-2/2001 e da Lei nº 14.063/2020.") +
+      '<p style="text-align:right;margin-top:4mm">' + esc(e.municipio) + " - " + esc(e.uf || "MG") + ", " + hojeTxt + ".</p>" +
+      '<div class="ass-bloco"><div class="ass"><div>CONTRATADA<br>' + esc(e.representante) + "<br>" + esc(e.fantasia) + " · CNPJ " + esc(e.cnpj) + "</div><div>CONTRATANTE<br>" + esc(c.nome) + "<br>" + esc(pj ? (c.empresa || c.razao) + " · CNPJ " + c.doc : (c.doc ? "CPF " + c.doc : "")) + '</div></div><div class="ass"><div>Testemunha 1 · Nome e CPF</div><div>Testemunha 2 · Nome e CPF</div></div></div>';
+    return h;
+  }
+  const CSS_CONTRATO = "@page{size:A4;margin:18mm 20mm}body{font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;line-height:1.5;color:#111;margin:0}h1{font-size:13.5pt;text-align:center;margin:0 0 2mm}.sub{text-align:center;font-size:9.5pt;color:#444;margin-bottom:7mm}h2{font-size:10.5pt;margin:5mm 0 1.8mm;text-transform:uppercase;break-after:avoid}p{margin:0 0 2.2mm;text-align:justify}table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;font-size:10pt;break-inside:avoid}td,th{border:1px solid #999;padding:1.6mm 2.6mm;text-align:left}th{background:#f1f1f1}.campo{display:inline-block;min-width:34mm;border-bottom:1px solid #000}.ass-bloco{break-inside:avoid}.ass{display:flex;gap:12mm;margin-top:16mm}.ass div{flex:1;border-top:1px solid #000;padding-top:2mm;text-align:center;font-size:9.5pt}";
+  function editorContrato(p) {
+    const c = P.cli(p.clienteId);
+    let tela = $("#contrato-tela"); if (tela) tela.remove();
+    tela = document.createElement("div"); tela.id = "contrato-tela";
+    tela.innerHTML = '<div class="ct-barra"><b>Contrato · ' + esc(c.empresa || c.nome) + ' · pedido ' + esc(p.numero) + '</b><span class="sub">Clique no texto para mudar o que quiser.</span><button class="btn" id="ct-pdf">Imprimir / PDF</button><button class="btn claro" id="ct-salvar">Salvar o texto</button><button class="btn claro" id="ct-fechar">Fechar</button></div><iframe id="ct-doc" title="Contrato"></iframe>';
+    document.body.appendChild(tela);
+    const f = $("#ct-doc"), doc = f.contentWindow.document;
+    doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato</title><style>' + CSS_CONTRATO + "@media screen{body{max-width:180mm;margin:12mm auto;padding:16mm 18mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.12)}html{background:#eef0f4}}</style></head><body contenteditable=\"true\" spellcheck=\"true\">" + (p.contratoHtml || montarContrato(p)) + "</body></html>"); doc.close();
+    const guardar = () => { p.contratoHtml = doc.body.innerHTML; const i = D().pedidos.findIndex(x => x.id === p.id); if (i >= 0) D().pedidos[i] = p; P.salvar(); };
+    $("#ct-salvar").onclick = () => { guardar(); toast("Contrato salvo neste pedido."); };
+    $("#ct-pdf").onclick = () => { guardar(); const ant = document.title; document.title = "Contrato " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-"); f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); };
+    $("#ct-fechar").onclick = () => { guardar(); tela.remove(); };
   }
 
   // ---------- Serviços ----------

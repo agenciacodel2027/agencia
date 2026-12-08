@@ -279,3 +279,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @keyframes pulso{to{box-shadow:0 0 0 12px rgba(61,220,132,0)}}
 .vagas{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-top:-6px}
 @media (prefers-reduced-motion:reduce){.pulso{animation:none}}
+
+/* Rodapé: tecnologias com que a agência trabalha (só os nomes, sem logos oficiais) */
+footer .tecnologias{display:block;border-top:1px solid var(--linha);padding-top:22px;margin-bottom:4px}
+footer .tecnologias + .wrap{border-top:0;padding-top:14px}
+.tec-rot{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.tecnologias ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tecnologias li{border:1px solid var(--linha);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--cinza)}
