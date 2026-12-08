@@ -125,14 +125,14 @@
     const texto = saudacao + ", " + primeiro + "! Tudo bem?\n\n" +
       "Aqui é o " + quem + ", da " + (e.fantasia || "Agência") + ". Conforme combinamos, segue em anexo o Contrato de Prestação de Serviços nº " + p.numero + ", referente aos serviços de " + objeto +(c.empresa ? " da " + c.empresa : "") + "." +
       (assinadoPorMim ? " O documento já está assinado digitalmente por nós, pelo gov.br." : "") + "\n\n" +
-      "Para assinar também, é simples e gratuito (leva cerca de 2 minutos):\n" +
+      "Para darmos andamento, precisamos que você assine o contrato e nos mande de volta. É simples e gratuito (leva cerca de 2 minutos):\n" +
       "1. Acesse assinador.iti.br e entre com a sua conta gov.br;\n" +
       "2. Envie o PDF do contrato e clique sobre a linha \"CONTRATANTE\" para posicionar a sua assinatura;\n" +
       "3. Confirme com o código que chega no seu celular;\n" +
       "4. Baixe o arquivo assinado e nos envie por aqui.\n\n" +
       "Se preferir, também pode imprimir, assinar à mão e nos enviar a foto ou o documento escaneado.\n\n" +
       (prox ? "Os dados para pagamento (PIX e conta) estão no quadro \"Pagamento\" do contrato. O primeiro vencimento é em " + dataBR(prox.venc) + ", no valor de " + brl(prox.valor) + ".\n\n" : "") +
-      "Sobre as notas fiscais: para melhor controle, emitimos todas as notas em uma data fixa, no dia " + (e.diaNf || "5") + " de cada mês, referentes aos pagamentos do mês anterior. A nota é enviada por aqui assim que for emitida.\n\n" +
+      "Sobre a nota fiscal: assim que recebermos o contrato assinado de volta e o pagamento for confirmado, emitimos a nota e enviamos por aqui.\n\n" +
       "Fico à disposição para qualquer dúvida. Muito obrigado pela confiança!\n\n" +
       (e.representante || "") + "\n" + (e.fantasia || "Agência") + (e.whats ? " · " + e.whats : "");
     const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
