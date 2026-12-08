@@ -516,10 +516,9 @@
                 if (!s.fim) return setTimeout(ver, 2000);
                 bt.disabled = false;
                 if (s.ok) {
-                  p.contratoEtapa = "eu"; p.contratoAssinadoEu = hoje(); p.contratoArquivo = s.arquivo || ""; P.salvar();
-                  msg.innerHTML = "✅ Assinado por você e guardado na pasta do cliente (03 CONTRATO). Agora é mandar para o cliente assinar.";
-                  bt.textContent = "Assinar de novo";
-                  if (window.AGCtr) window.AGCtr.desenhar();
+                  msg.innerHTML = "✅ O assinador abriu no seu navegador e o PDF está selecionado na pasta" + (s.pagina ? " (a linha da CONTRATADA fica na página " + s.pagina + ")" : "") + ".<br>Entre no gov.br, arraste o PDF, assine e clique em <b>Baixar arquivo</b>. Quando o PDF assinado chegar, o painel marca sozinho e abre o envio para o cliente.";
+                  bt.textContent = "Abrir de novo";
+                  if (window.AGCtr && window.AGCtr.vigiar) window.AGCtr.vigiar(p);
                 }
               }).catch(() => setTimeout(ver, 3000));
               ver();

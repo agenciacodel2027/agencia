@@ -110,7 +110,29 @@
     P.salvar(); desenhar(); toast("Contrato: " + ROT[s.value] + ".");
   });
 
-  window.AGCtr = { desenhar: () => { if (!sec.hidden) desenhar(); else selo(); } };
+  // Vigia o PDF assinado: quando o "…_assinado.pdf" baixado do gov.br chega na pasta do cliente,
+  // marca "Assinado por mim" e já abre o envio para o cliente (só no computador da agência, com o robô ligado).
+  function conferirAssinado(p, abrirEnvio) {
+    const c = P.cli(p.clienteId) || {};
+    return fetch(ROBO + "/assinado?cliente=" + encodeURIComponent(c.empresa || c.nome || "")).then(r => r.json()).then(j => {
+      if (!j.ok || etapa(p) !== "gerado" || (j.em || "") < (p.contratoEm || p.data || "")) return false;
+      p.contratoEtapa = "eu"; p.contratoAssinadoEu = j.em; p.contratoArquivo = j.arquivo; P.salvar();
+      toast("Contrato de " + nome(p) + " assinado por você. Agora é mandar ao cliente.");
+      if (!sec.hidden) desenhar(); else selo();
+      if (abrirEnvio) enviar(p);
+      return true;
+    }).catch(() => false);
+  }
+  function vigiar(p) {
+    const fim = Date.now() + 30 * 60 * 1000;
+    const volta = () => conferirAssinado(p, true).then(ok => { if (!ok && Date.now() < fim) setTimeout(volta, 4000); });
+    volta();
+  }
+  let conferido = false;
+  function conferirTodos() { if (conferido) return; conferido = true; gerados().filter(p => etapa(p) === "gerado").forEach(p => conferirAssinado(p, false)); }
+  btn.addEventListener("click", conferirTodos);
+
+  window.AGCtr = { desenhar: () => { if (!sec.hidden) desenhar(); else selo(); }, vigiar, enviar };
   // Atualiza quando o contrato é gerado ou fechado em outra parte do painel
   const antes = F.desenhar;
   F.desenhar = function () { const r = antes.apply(this, arguments); if (!sec.hidden) desenhar(); else selo(); return r; };
