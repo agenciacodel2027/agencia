@@ -132,6 +132,7 @@
       "4. Baixe o arquivo assinado e nos envie por aqui.\n\n" +
       "Se preferir, também pode imprimir, assinar à mão e nos enviar a foto ou o documento escaneado.\n\n" +
       (prox ? "Os dados para pagamento (PIX e conta) estão no quadro \"Pagamento\" do contrato. O primeiro vencimento é em " + dataBR(prox.venc) + ", no valor de " + brl(prox.valor) + ".\n\n" : "") +
+      "Sobre as notas fiscais: para melhor controle, emitimos todas as notas em uma data fixa, no dia " + (e.diaNf || "5") + " de cada mês, referentes aos pagamentos do mês anterior. A nota é enviada por aqui assim que for emitida.\n\n" +
       "Fico à disposição para qualquer dúvida. Muito obrigado pela confiança!\n\n" +
       (e.representante || "") + "\n" + (e.fantasia || "Agência") + (e.whats ? " · " + e.whats : "");
     const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
@@ -144,7 +145,17 @@
       g => {
         const marcar = via => { p.contratoEnviado = { via, em: hoje() }; P.salvar(); desenhar(); };
         // Ao abrir o WhatsApp ou o e-mail, o robô também abre a pasta com o PDF assinado selecionado, para arrastar na conversa
-        if ($("#env-zap", g)) $("#env-zap", g).onclick = () => { marcar("WhatsApp"); abrirPasta(p); };
+        // No computador da agência o robô abre o WhatsApp do PC já com a mensagem e o PDF anexado (só falta clicar em enviar)
+        if ($("#env-zap", g)) $("#env-zap", g).onclick = ev => {
+          ev.preventDefault();
+          const link = ev.currentTarget.href;
+          fetch(ROBO + "/whatsapp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fone: zap, texto, arquivo: p.contratoArquivo || "" }) })
+            .then(r => r.json()).then(j => {
+              if (!j.ok) throw new Error();
+              marcar("WhatsApp"); P.fechar();
+              toast(j.anexo ? "WhatsApp aberto com a mensagem e o contrato anexado. Confira e clique em enviar." : "WhatsApp aberto com a mensagem. Não achei o PDF assinado para anexar.");
+            }).catch(() => { marcar("WhatsApp"); window.open(link, "_blank", "noopener"); abrirPasta(p); });
+        };
         if ($("#env-mail", g)) $("#env-mail", g).onclick = () => { marcar("e-mail"); abrirPasta(p); };
         $("#env-imp", g).onclick = () => { marcar("impresso"); P.fechar(); F.editorContrato(p); setTimeout(() => { const b = $("#ct-pdf"); if (b) b.click(); }, 400); };
         $("#env-pasta", g).onclick = () => abrirPasta(p);
