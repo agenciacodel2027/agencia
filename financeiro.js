@@ -30,6 +30,7 @@
     ajustarNovaKasa0912(d);
     ajustarNovaKasaUnico(d);
     ajustarNovaKasaHoje(d);
+    ajustarNovaKasaZap(d);
     if (!d.contaAsaas) { d.contaAsaas = 1; if (!d.empresa.conta) { d.empresa.banco = d.empresa.banco || "461 · Asaas Gestão Financeira IP S.A."; d.empresa.agencia = d.empresa.agencia || "0001"; d.empresa.conta = "8390070-4"; setTimeout(() => P.salvar(), 0); } } // conta Asaas da agência (08/12/2026)
     return d;
   }
@@ -70,6 +71,15 @@
   // 08/12/2026 (pedido dele): o pagamento único da Dayana passa a ser "hoje ou até amanhã"
   // (08/12 ou até 09/12/2026) e o contrato é assinado hoje, 08/12, pelo gov.br.
   const UNICO_NK_HOJE = "Site, painel, integração com as redes e robôs (pagamento único, à vista: de 08/12 até 09/12/2026)";
+  // 08/12/2026: WhatsApp da Dayana (Nova Kasa), passado pelo Marcão: +55 34 9166-9197
+  function ajustarNovaKasaZap(d) {
+    if (d.nkZap) return;
+    const c = (d.clientes || []).find(x => /nova\s*kasa|dayana/i.test((x.nome || "") + " " + (x.empresa || "")));
+    if (!c) return;
+    d.nkZap = 1; if (c.telefone && P.soNumeros(c.telefone) !== "3491669197") c.telefone2 = c.telefone; c.telefone = "(34) 9166-9197";
+    setTimeout(() => P.salvar(), 0);
+  }
+
   function ajustarNovaKasaHoje(d) {
     if (d.nkHoje) return;
     const p = d.pedidos.find(x => x.numero === "001/2026" && /nova\s*kasa|dayana/i.test((P.cli(x.clienteId).nome || "") + " " + (P.cli(x.clienteId).empresa || "")));

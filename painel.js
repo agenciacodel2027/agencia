@@ -178,6 +178,7 @@
     abrir("<h2>" + (novo ? "Novo cliente" : esc(c.nome)) + "</h2>" +
       '<div class="duas"><label>Nome<input id="c-nome" value="' + esc(c.nome) + '"></label><label>Empresa<input id="c-emp" value="' + esc(c.empresa) + '"></label></div>' +
       '<div class="duas"><label>WhatsApp<input id="c-tel" inputmode="tel" value="' + esc(c.telefone) + '"></label><label>E-mail<input id="c-mail" type="email" value="' + esc(c.email) + '"></label></div>' +
+      '<div class="duas"><label>2º WhatsApp (opcional)<input id="c-tel2" inputmode="tel" value="' + esc(c.telefone2 || "") + '"></label><span></span></div>' +
       '<div class="duas"><label>CNPJ ou CPF<input id="c-doc" value="' + esc(c.doc) + '" placeholder="Para fatura e nota fiscal"></label><label>Razão social<input id="c-raz" value="' + esc(c.razao) + '" placeholder="Nome na Receita"></label></div>' +
       '<label>Endereço (rua, número, bairro, CEP)<input id="c-end" value="' + esc(c.endereco) + '"></label>' +
       '<div class="duas"><label>Cidade<input id="c-cid" value="' + esc(c.cidade) + '"></label><label>Como chegou<select id="c-or">' + opt(["", "Site", "Instagram", "Indicação", "WhatsApp", "Visita", "Outro"], c.origem) + "</select></label></div>" +
@@ -188,7 +189,7 @@
         $$("[data-at]", g).forEach(el => el.onclick = () => editarAtendimento(D.atendimentos.find(a => a.id === el.dataset.at)));
         $("#c-salvar", g).onclick = () => {
           c.nome = $("#c-nome", g).value.trim(); if (!c.nome) return toast("Escreva o nome.");
-          Object.assign(c, { empresa: $("#c-emp", g).value.trim(), telefone: $("#c-tel", g).value.trim(), email: $("#c-mail", g).value.trim(), doc: $("#c-doc", g).value.trim(), razao: $("#c-raz", g).value.trim(), endereco: $("#c-end", g).value.trim(), cidade: $("#c-cid", g).value.trim(), origem: $("#c-or", g).value, obs: $("#c-obs", g).value });
+          Object.assign(c, { empresa: $("#c-emp", g).value.trim(), telefone: $("#c-tel", g).value.trim(), telefone2: $("#c-tel2", g).value.trim(), email: $("#c-mail", g).value.trim(), doc: $("#c-doc", g).value.trim(), razao: $("#c-raz", g).value.trim(), endereco: $("#c-end", g).value.trim(), cidade: $("#c-cid", g).value.trim(), origem: $("#c-or", g).value, obs: $("#c-obs", g).value });
           if (novo) D.clientes.push(c); salvar(); fechar(); toast("Cliente salvo.");
         };
         if (!novo) {

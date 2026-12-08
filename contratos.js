@@ -116,6 +116,7 @@
     const primeiro = (c.nome || "").split(" ")[0] || "tudo bem";
     const fone = String(c.telefone || c.whats || "").replace(/\D/g, "");
     const zap = fone ? (fone.length <= 11 ? "55" + fone : fone) : "";
+    const fone2 = String(c.telefone2 || "").replace(/\D/g, ""), zap2 = fone2 ? (fone2.length <= 11 ? "55" + fone2 : fone2) : "";
     const assinadoPorMim = etapa(p) !== "gerado";
     const h = new Date().getHours(), saudacao = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
     const quem = (e.representante || "").split(" ")[0] || "equipe";
@@ -137,7 +138,8 @@
       (e.representante || "") + "\n" + (e.fantasia || "Agência") + (e.whats ? " · " + e.whats : "");
     const assunto = "Contrato " + p.numero + " · " + (e.fantasia || "Agência");
     P.abrir('<h2>Mandar o contrato ao cliente</h2><p class="sub">' + esc(c.empresa || c.nome || "") + (assinadoPorMim ? " · já assinado por você" : " · ainda sem a sua assinatura") + "</p>" +
-      '<div class="env-op' + (zap ? "" : " sem") + '"><b>💬 WhatsApp</b><span>' + (zap ? esc(c.telefone || c.whats) : "Cliente sem WhatsApp cadastrado") + "</span>" + (zap ? '<a class="btn" id="env-zap" target="_blank" rel="noopener" href="https://wa.me/' + zap + "?text=" + encodeURIComponent(texto) + '">Abrir o WhatsApp com a mensagem</a>' : "") + "</div>" +
+      '<div class="env-op' + (zap ? "" : " sem") + '"><b>💬 WhatsApp</b><span>' + (zap ? esc(c.telefone || c.whats) : "Cliente sem WhatsApp cadastrado") + "</span>" + (zap ? '<a class="btn" id="env-zap" target="_blank" rel="noopener" href="https://wa.me/' + zap + "?text=" + encodeURIComponent(texto) + '">Abrir o WhatsApp com a mensagem</a>' : "") +
+        (zap2 ? '<span>2º número: ' + esc(c.telefone2) + '</span><a class="btn claro" target="_blank" rel="noopener" href="https://web.whatsapp.com/send?phone=' + zap2 + "&text=" + encodeURIComponent(texto) + '">Mandar também no 2º número</a>' : "") + "</div>" +
       '<div class="env-op' + (c.email ? "" : " sem") + '"><b>✉️ E-mail</b><span>' + (c.email ? esc(c.email) : "Cliente sem e-mail cadastrado") + "</span>" + (c.email ? '<a class="btn" id="env-mail" href="mailto:' + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(texto) + '">Abrir o e-mail com a mensagem</a>' : "") + "</div>" +
       '<div class="env-op"><b>🖊️ Assinatura à mão</b><span>Para quem não tem WhatsApp nem e-mail: imprime 2 vias, os dois assinam e cada um fica com uma.</span><button class="btn claro" id="env-imp">Imprimir as 2 vias</button></div>' +
       '<p class="sub">O PDF' + (assinadoPorMim ? " assinado" : "") + ' fica na pasta do cliente (03 CONTRATO): anexe na conversa. <button class="btn claro mini" id="env-pasta">Abrir a pasta</button></p>' +
