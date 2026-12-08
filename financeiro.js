@@ -26,9 +26,11 @@
     d.empresa = Object.assign({ razao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", fantasia: "Agência Coro", cnpj: "34.636.073/0001-96", endereco: "Jardim Vitória II · Coromandel - MG · CEP 38550-000", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     semearNovaKasa(d);
     ajustarNovaKasa0912(d);
+    ajustarNovaKasaUnico(d);
     return d;
   }
 
+  const UNICO_NK = "Site, painel, integração com as redes e robôs (pagamento único)";
   // Nova Kasa: o contrato de 07/12/2026 já entra pronto (uma vez só)
   function semearNovaKasa(d) {
     if (d.semNovaKasa) return; d.semNovaKasa = 1;
@@ -38,8 +40,7 @@
     const p = { id: id(), numero: "001/2026", clienteId: c.id, data: "2026-12-09", status: "aprovado", entrega: "2026-12-09", contratoInfo: { assinatura: "2026-12-09" }, obs: "Contrato de prestação de serviços assinado em 09/12/2026 (quarta). Domínio novakasaimobiliaria.com.br (1º ano pago pela agência).",
       itens: [{ servico: "Site com painel de controle", desc: "Site, painel de controle, integração com as redes sociais e robôs de automação", qtd: 1, valor: 1500, codigo: "01.07" },
         { servico: "Assessoria mensal", desc: "Assessoria mensal por 6 meses", qtd: 6, valor: 300, codigo: "17.01" }],
-      parcelas: [{ desc: "Entrada: site, painel, integração com as redes e robôs (1 de 2)", venc: "2026-12-09", valor: 1000, codigo: "01.07" },
-        { desc: "Restante do site (2 de 2), na entrega", venc: "2026-12-09", valor: 500, codigo: "01.07" }] };
+      parcelas: [{ desc: UNICO_NK, venc: "2026-12-09", valor: 1500, codigo: "01.07" }] };
     for (let i = 0; i < 6; i++) p.parcelas.push({ desc: "Assessoria mensal · " + (i + 1) + " de 6", venc: somaMes("2027-01-08", i), valor: 300, codigo: "17.01" });
     d.pedidos.push(p);
     gerarFaturas(p, true);
@@ -59,6 +60,30 @@
     const f = d.faturas.find(x => x.pedidoId === p.id && x.parcela === 0);
     if (f && !f.paga && f.venc === "2026-12-07") { f.venc = "2026-12-09"; f.emissao = "2026-12-09"; }
     if (p.contratoHtml) p.contratoHtml = p.contratoHtml.split("07/12/2026").join("09/12/2026").split("7 de dezembro de 2026").join("9 de dezembro de 2026");
+    setTimeout(() => P.salvar(), 0);
+  }
+
+  // 08/12/2026: o site da Nova Kasa é pagamento único de R$ 1.500 da Dayana na quarta, 09/12
+  // (não mais entrada de R$ 1.000 + R$ 500 na entrega). As mensalidades seguem iguais.
+  function ajustarNovaKasaUnico(d) {
+    if (d.nkUnico) return;
+    const p = d.pedidos.find(x => x.numero === "001/2026" && /nova\s*kasa|dayana/i.test((P.cli(x.clienteId).nome || "") + " " + (P.cli(x.clienteId).empresa || "")));
+    if (!p) return;
+    d.nkUnico = 1;
+    if (p.parcelas[0] && p.parcelas[0].valor === 1500) return; // já está certo
+    const fs = d.faturas.filter(f => f.pedidoId === p.id);
+    const f0 = fs.find(f => f.parcela === 0), f1 = fs.find(f => f.parcela === 1);
+    if ((f0 && f0.paga) || (f1 && f1.paga)) { d.nkUnico = 0; return; } // já tem pagamento anotado: não mexe sozinho
+    p.parcelas.splice(0, 2, { desc: UNICO_NK, venc: "2026-12-09", valor: 1500, codigo: "01.07" });
+    if (f0) Object.assign(f0, { desc: UNICO_NK, valor: 1500, venc: "2026-12-09", emissao: "2026-12-09" });
+    if (f1) {
+      d.faturas = d.faturas.filter(f => f !== f1);
+      // as mensalidades sobem uma posição e um número (003 vira 002...), se a numeração for só deste pedido
+      const resto = d.faturas.filter(f => f.pedidoId === p.id && f.parcela > 1).sort((x, y) => x.parcela - y.parcela);
+      const soDeste = d.faturas.every(f => f.pedidoId === p.id || !/\/2026$/.test(f.numero || ""));
+      resto.forEach(f => { f.parcela -= 1; if (soDeste) f.numero = String(parseInt(f.numero, 10) - 1).padStart(3, "0") + "/2026"; });
+    }
+    if (p.contratoHtml) { p.contratoHtmlAntigo = p.contratoHtml; p.contratoHtml = montarContrato(p); }
     setTimeout(() => P.salvar(), 0);
   }
 
