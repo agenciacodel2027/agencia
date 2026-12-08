@@ -435,7 +435,7 @@
     const c = P.cli(p.clienteId);
     let tela = $("#contrato-tela"); if (tela) tela.remove();
     tela = document.createElement("div"); tela.id = "contrato-tela";
-    tela.innerHTML = '<div class="ct-barra"><b>Contrato · ' + esc(c.empresa || c.nome) + ' · pedido ' + esc(p.numero) + '</b><span class="sub">Clique no texto para mudar o que quiser.</span><button class="btn" id="ct-pdf">Imprimir / PDF</button><button class="btn claro" id="ct-salvar">Salvar o texto</button><button class="btn claro" id="ct-fechar">Fechar</button></div><iframe id="ct-doc" title="Contrato"></iframe>';
+    tela.innerHTML = '<div class="ct-barra"><b>Contrato · ' + esc(c.empresa || c.nome) + ' · pedido ' + esc(p.numero) + '</b><span class="sub">Clique no texto para mudar o que quiser.</span><button class="btn gov" id="ct-gov">Assinar no gov.br</button><button class="btn claro" id="ct-pdf">Imprimir / PDF</button><button class="btn claro" id="ct-salvar">Salvar o texto</button><button class="btn claro" id="ct-fechar">Fechar</button></div><iframe id="ct-doc" title="Contrato"></iframe>';
     document.body.appendChild(tela);
     const f = $("#ct-doc"), doc = f.contentWindow.document;
     doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato</title><style>' + CSS_CONTRATO + "@media screen{body{max-width:180mm;margin:12mm auto;padding:16mm 18mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.12)}html{background:#eef0f4}}</style></head><body>" + topoContrato() + "<main id=\"txt\" contenteditable=\"true\" spellcheck=\"true\">" + (p.contratoHtml || montarContrato(p)) + "</main></body></html>"); doc.close();
@@ -443,6 +443,25 @@
     $("#ct-salvar").onclick = () => { guardar(); toast("Contrato salvo neste pedido."); };
     $("#ct-pdf").onclick = () => { guardar(); const ant = document.title; document.title = "Contrato " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-"); f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); };
     $("#ct-fechar").onclick = () => { guardar(); tela.remove(); };
+    // Assinar no gov.br: 1) salva o PDF com o nome certo; 2) abre o assinador oficial (o login e o código são da pessoa)
+    const nomePdf = "Contrato " + (c.empresa || c.nome) + " " + p.numero.replace("/", "-");
+    const salvarPdf = () => { guardar(); const ant = document.title; document.title = nomePdf; f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => document.title = ant, 1500); };
+    $("#ct-gov").onclick = () => {
+      guardar();
+      let g = $("#ct-gov-passos", tela); if (g) g.remove();
+      g = document.createElement("div"); g.id = "ct-gov-passos";
+      g.innerHTML = '<div class="gp-caixa" role="dialog" aria-label="Assinar no gov.br"><button class="x" id="gp-x" title="Fechar">×</button><h3>Assinar no gov.br</h3>' +
+        '<ol><li><b>Salve o PDF.</b> Na janela que abrir, escolha <b>"Salvar como PDF"</b>. O nome já vem pronto: <i>' + esc(nomePdf) + '.pdf</i><br><button class="btn" id="gp-pdf">1. Salvar o PDF</button></li>' +
+        '<li><b>Abra o assinador</b> e entre com a sua conta gov.br (prata ou ouro).<br><a class="btn" id="gp-abrir" href="https://assinador.iti.br/" target="_blank" rel="noopener">2. Abrir o assinador gov.br ↗</a></li>' +
+        '<li>Envie o PDF que você salvou, <b>clique na linha da CONTRATADA</b> para pôr a assinatura e confirme o código que chega no celular.</li>' +
+        '<li>Baixe o PDF assinado e mande para o cliente. Ele assina pelo gov.br dele, na linha da CONTRATANTE, e devolve.</li></ol>' +
+        '<p class="sub">O login e o código são só seus: o painel não guarda nem vê a sua senha do gov.br.</p></div>';
+      tela.appendChild(g);
+      $("#gp-x", g).onclick = () => g.remove();
+      g.onclick = ev => { if (ev.target === g) g.remove(); };
+      $("#gp-pdf", g).onclick = salvarPdf;
+      $("#gp-abrir", g).onclick = () => { p.contratoGov = hoje(); P.salvar(); };
+    };
   }
 
   // ---------- Serviços ----------
