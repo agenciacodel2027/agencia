@@ -1,7 +1,7 @@
 // Funciona sem internet: guarda uma cópia do site e do painel no aparelho.
 // Com internet, busca sempre a versão nova (e atualiza a cópia); sem internet, usa a cópia.
 // Ao mudar a lista de arquivos, suba o número da VERSAO.
-const VERSAO = "agencia-v6";
+const VERSAO = "agencia-v7";
 const ARQUIVOS = [
   "./", "index.html", "painel.html", "404.html",
   "site.css", "site.js", "painel.css", "painel.js", "financeiro.js", "extras.js", "cobranca.js",
