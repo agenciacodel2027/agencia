@@ -202,3 +202,14 @@ main{min-width:0}
 @media (max-width:860px){.th{flex-wrap:wrap}.th-acoes{flex-wrap:wrap}.th-acoes input{flex:1 1 100%;min-width:0;order:-1}.kpi{min-width:0}.kpi b{font-size:clamp(16px,4.8vw,30px);white-space:nowrap}.duas{grid-template-columns:minmax(0,1fr)}.bloco{min-width:0}}
 
 #sem-net{position:sticky;top:0;z-index:70;background:#C98A1B;color:#fff;text-align:center;font:600 14px "Inter";padding:8px 12px}
+
+/* Robô de cobrança */
+.cb-item{border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.cb-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+.cb-top small{color:var(--cinza)}
+.cb-top b{white-space:nowrap;font:800 18px "Sora"}
+.cb-msg{font-size:14px;line-height:1.45;margin-bottom:8px;resize:vertical}
+.cb-item .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.pill.cb-antes{background:#EAF0FF;color:#1D4ED8}
+.pill.cb-dia{background:#FFF4E0;color:#A35F00}
+.pill.cb-depois{background:#FDECEC;color:#C62828}
