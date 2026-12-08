@@ -6,10 +6,26 @@
 <title>agência · Marketing que vende, com tecnologia e IA · Coromandel MG</title>
 <meta name="description" content="Agência de Coromandel (MG): de produtora de vídeo a produtos digitais com IA. Sites com painel, sistemas de gestão, robôs, aplicativos, atendimento automático e vídeos.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://agenciacoro.com.br/">
+<meta name="theme-color" content="#0B1E3F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="agência">
+<meta property="og:url" content="https://agenciacoro.com.br/">
+<meta property="og:title" content="agência · Marketing que vende. Tecnologia que trabalha por você.">
+<meta property="og:description" content="Sites com painel, atendimento com IA, sistemas, robôs e aplicativos. Agência de Coromandel (MG) desde 2019. Você vê a amostra funcionando antes de fechar.">
+<meta property="og:image" content="https://agenciacoro.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"agência","alternateName":"Agência Coro","url":"https://agenciacoro.com.br/","logo":"https://agenciacoro.com.br/logo.svg","image":"https://agenciacoro.com.br/compartilhar.png","description":"Agência de Coromandel (MG): sites com painel, atendimento com IA, sistemas de gestão, robôs de automação e aplicativos.","telephone":"+55 34 99721-1050","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"Jardim Vitória II","addressLocality":"Coromandel","addressRegion":"MG","postalCode":"38550-000","addressCountry":"BR"},"areaServed":["Coromandel","Minas Gerais","Brasil"],"sameAs":["https://instagram.com/agenciacoro"]}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Poppins:ital,wght@0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <script src="config.js?v=15"></script>
 <script src="trabalhos-publicados.js?v=15"></script>
 </head>
@@ -18,15 +34,17 @@
 <header>
   <div class="wrap topo">
     <a class="marca grande" href="#"><img src="logo.svg" alt="agência" width="48" height="48"><span>agência</span></a>
-    <nav>
+    <nav id="nav-site">
       <a href="#solucoes">Soluções</a>
       <a href="#clientes">Clientes</a>
       <a href="#historia">Nossa história</a>
       <a href="#trabalhos">Trabalhos</a>
+      <a href="#como">Como funciona</a>
       <a href="#planos">Como contratar</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn" href="#contato">Quero minha amostra</a>
+    <a class="btn topo-btn" href="#contato">Quero minha amostra</a>
+    <button class="menu-cel" id="menu-cel" aria-label="Abrir o menu" aria-expanded="false" aria-controls="nav-site"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -66,7 +84,7 @@
   <div class="banda">
   <div class="wrap faixa-num">
     <div><b data-conta="2019">2019</b><span>no mercado, desde a produtora de vídeo</span></div>
-    <div><b>12 marcas</b><span>já confiaram na agência</span></div>
+    <div><b><span data-marcas>14</span> marcas</b><span>já confiaram na agência</span></div>
     <div><b>24 h</b><span>robôs e atendimento trabalhando por você</span></div>
     <div><b>Painel</b><span>em todo site: você mesmo atualiza</span></div>
   </div>
@@ -158,7 +176,7 @@
         <p>Do poder público ao varejo, do rádio ao agro: quem move Coromandel já trabalhou com a gente.</p>
       </div>
       <div class="prova-num sobe">
-        <div><b>14</b><span>marcas atendidas</span></div>
+        <div><b data-marcas>14</b><span>marcas atendidas</span></div>
         <div><b>10</b><span>setores diferentes</span></div>
         <div><b>2019</b><span>no mercado desde</span></div>
       </div>
@@ -191,7 +209,7 @@
         <p>Não somos agência de capital que some depois da entrega. Somos gente daqui: conhecemos o seu cliente, a sua rua e a sua concorrência. Precisou, é só chamar no WhatsApp ou marcar um café.</p>
         <ul>
           <li><b>Olho no olho.</b> Reunião aqui na cidade, sem depender de vídeo-chamada.</li>
-          <li><b>12 marcas da cidade</b> já confiaram na agência, do poder público ao varejo.</li>
+          <li><b><span data-marcas>14</span> marcas da região</b> já confiaram na agência, do poder público ao varejo.</li>
           <li><b>Suporte com quem fez.</b> Você fala direto com quem montou o seu projeto.</li>
         </ul>
         <a class="btn" href="#contato">Quero falar com alguém daqui</a>
@@ -225,6 +243,22 @@
         <p>Marcas, campanhas e marketing para quem move Coromandel, e agora sites, robôs e rádio com IA. Os que estão no ar você pode abrir agora.</p>
       </div>
       <div class="projetos" id="lista-trabalhos"></div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como" class="como">
+    <div class="wrap">
+      <div class="cab sobe">
+        <h2>Do primeiro “oi” ao projeto no ar.</h2>
+        <p>Sem enrolação e sem pagar no escuro: você vê funcionando antes de decidir.</p>
+      </div>
+      <ol class="passos">
+        <li class="sobe"><span>1</span><h3>Conversa</h3><p>Você conta o que está tomando o seu tempo ou fazendo perder venda. Pelo WhatsApp ou num café aqui na cidade.</p></li>
+        <li class="sobe"><span>2</span><h3>Amostra funcionando</h3><p>A gente monta uma amostra de verdade, com a cara da sua empresa, para você abrir no celular.</p></li>
+        <li class="sobe"><span>3</span><h3>Ajustes e aprovação</h3><p>Você pede as mudanças, aprova o valor e só então fecha. Tudo em contrato, com nota fiscal.</p></li>
+        <li class="sobe"><span>4</span><h3>No ar, com suporte</h3><p>Publicamos, ensinamos a usar o painel e seguimos junto. Travou? Fala direto com quem fez.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -269,6 +303,8 @@
         <details class="sobe"><summary>Quanto tempo leva?</summary><p>Um site com painel fica pronto em poucos dias. Sistemas e aplicativos, conforme o tamanho. Você vê uma amostra funcionando antes.</p></details>
         <details class="sobe"><summary>O atendimento com IA fala errado com o cliente?</summary><p>Ele responde só o que você aprovou e passa para você o que não souber. Nada de prometer o que a sua empresa não faz.</p></details>
         <details class="sobe"><summary>E se eu não gostar?</summary><p>Você vê a amostra funcionando antes de fechar. Não gostou, não fecha. Simples assim.</p></details>
+        <details class="sobe"><summary>O site fica no meu nome?</summary><p>Sim. O domínio (o endereço .com.br) é registrado no nome da sua empresa, e você recebe os acessos. Nada de ficar refém da agência.</p></details>
+        <details class="sobe"><summary>Como funciona o pagamento?</summary><p>Combinamos na proposta: normalmente uma entrada e o restante na entrega, por PIX ou transferência, com contrato e nota fiscal. A assessoria mensal é opcional.</p></details>
         <details class="sobe"><summary>Vocês atendem fora de Coromandel?</summary><p>Sim. O trabalho é todo pela internet; aqui na região a gente também vai até você.</p></details>
       </div>
     </div>
@@ -322,6 +358,6 @@
   <div class="ia-opcoes" id="ia-opcoes"></div>
 </div>
 
-<script src="site.js?v=15"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>

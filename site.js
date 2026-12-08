@@ -56,13 +56,16 @@
     "Atendimento com IA": "Um assistente como este, treinado com as informações da sua empresa, respondendo a qualquer hora e te passando quem quer comprar.",
     "Sistema de gestão": "Clientes, contratos, estoque ou agenda num painel só, com lembrete de quem retornar.",
     "Robô de automação": "Robôs que postam nas redes, juntam informações e fazem as tarefas repetitivas sem ninguém apertar botão.",
-    "Aplicativo": "Seu site vira aplicativo, com ícone na tela do cliente e publicação na Google Play.",
+    "Aplicativo": "Aplicativo de verdade, com ícone na tela do cliente e publicação na Google Play. Foi assim que criamos o app VAZEI.",
+    "Redes sociais e Google": "Artes e legendas prontas toda semana, postadas no horário certo, e a sua empresa bem cadastrada no Google.",
+    "Rádio, portal ou painel": "Rádio online 24 horas, portal de notícias com robô de publicação ou painel com mapas e números que se atualizam sozinhos.",
     "Ainda não sei": "Sem problema. Conta pra gente o que está tomando o seu tempo que a gente sugere o caminho."
   };
   function comecar() {
     msgs.innerHTML = "";
     diga("Oi! Sou o assistente da " + (AG.nome || "agência") + ". Em 3 perguntas eu te deixo pronto para falar com a equipe.");
     diga("O que você está procurando?");
+    if (AG.whatsapp) { const z = document.createElement("a"); z.className = "ia-direto"; z.href = zapLink("Olá! Vim pelo site da agência."); z.target = "_blank"; z.rel = "noopener"; z.textContent = "Prefiro falar direto com uma pessoa →"; msgs.appendChild(z); }
     botoes(Object.keys(respostas), s => {
       ficha.servico = s; diga(respostas[s]);
       setTimeout(() => { diga("Qual é o seu negócio? (ex.: loja de roupas, clínica, imobiliária)"); pergunta(n => {
@@ -82,6 +85,23 @@
   }
   $("#ia-abrir").onclick = () => { caixa.hidden = !caixa.hidden; if (!caixa.hidden && !msgs.children.length) comecar(); };
   $("#ia-fechar").onclick = () => caixa.hidden = true;
+
+  // Número de marcas: conta os quadros da seção de clientes (fica igual em todo lugar)
+  const nMarcas = document.querySelectorAll("#clientes .marca-tile").length;
+  if (nMarcas) document.querySelectorAll("[data-marcas]").forEach(el => el.textContent = nMarcas);
+
+  // Menu do celular
+  const cab = document.querySelector("header"), btnMenu = $("#menu-cel");
+  const fecharMenu = () => { cab.classList.remove("menu-aberto"); btnMenu.setAttribute("aria-expanded", "false"); btnMenu.setAttribute("aria-label", "Abrir o menu"); };
+  btnMenu.onclick = () => { const ab = cab.classList.toggle("menu-aberto"); btnMenu.setAttribute("aria-expanded", ab); btnMenu.setAttribute("aria-label", ab ? "Fechar o menu" : "Abrir o menu"); };
+  document.querySelectorAll("#nav-site a").forEach(a => a.addEventListener("click", fecharMenu));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { fecharMenu(); caixa.hidden = true; } });
+
+  // Cabeçalho com sombra ao rolar e item do menu aceso na seção em que a pessoa está
+  addEventListener("scroll", () => cab.classList.toggle("rolou", scrollY > 10), { passive: true });
+  const links = Array.from(document.querySelectorAll("#nav-site a"));
+  const ioMenu = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach(a => { const sec = document.querySelector(a.getAttribute("href")); if (sec) ioMenu.observe(sec); });
 
   // Entrada suave
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .1 });

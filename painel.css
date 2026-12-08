@@ -174,3 +174,29 @@ tbody tr:hover{background:#F4F7FC}
 .ct-barra b { margin-right: auto; }
 .ct-barra .sub { margin: 0; }
 #ct-doc { flex: 1; width: 100%; border: 0; }
+
+/* ---------- Extras: avisos no menu, gráfico e próximos recebimentos ---------- */
+#menu button{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.selo-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#2F6BFF;color:#fff;font:700 11px/20px "Inter";text-align:center}
+.selo-n.alerta{background:#E5484D}
+.bloco h2 .leg{float:right;font:500 12px "Inter";color:var(--cinza);display:flex;gap:6px;align-items:center}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.l-rec,.gbar .rec{background:#2F6BFF}
+.l-prev,.gbar .prev{background:#C9D8FF}
+.graf{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:190px;padding-top:8px}
+.gcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.gval{font-size:11px;color:var(--cinza);min-height:14px;white-space:nowrap}
+.gbar{flex:1;width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 4px 4px;overflow:hidden;background:#F1F4FA}
+.gbar i{display:block;width:100%;transition:height .5s ease}
+.gcol span{font-size:12px;font-weight:600;color:var(--cinza)}
+.gcol.este span{color:var(--tinta)}
+.gcol.este .gbar{outline:2px solid #2F6BFF;outline-offset:2px}
+.linha-item .dir{text-align:right;white-space:nowrap}
+.atrasado{color:#C62828;font-weight:600}
+@media (max-width:860px){#menu button{flex:none}.graf{height:160px;gap:6px}}
+
+/* celular: a tabela rola de lado sem alargar a tela toda */
+main{min-width:0}
+.tabela-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:860px){#app{grid-template-columns:minmax(0,1fr)}.tabela-wrap table{min-width:620px}}
+@media (max-width:860px){.th{flex-wrap:wrap}.th-acoes{flex-wrap:wrap}.th-acoes input{flex:1 1 100%;min-width:0;order:-1}.kpi{min-width:0}.kpi b{font-size:clamp(16px,4.8vw,30px);white-space:nowrap}.duas{grid-template-columns:minmax(0,1fr)}.bloco{min-width:0}}

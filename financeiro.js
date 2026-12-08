@@ -379,6 +379,6 @@
   $$("[data-emp]").forEach(inp => inp.onchange = () => { garantir().empresa[inp.dataset.emp] = inp.value.trim(); P.salvar(); toast("Dados da agência salvos."); });
   $$("[data-ir]").forEach(b => b.onclick = () => irPara(b.dataset.ir));
 
-  window.AGF = { desenhar };
+  window.AGF = { desenhar, abrirFatura };
   desenhar();
 })();
