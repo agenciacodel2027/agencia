@@ -12,7 +12,7 @@
     (AG.whatsapp ? '<br><a href="https://wa.me/' + esc(AG.whatsapp) + '" target="_blank" rel="noopener">WhatsApp (' + AG.whatsapp.slice(2, 4) + ") " + AG.whatsapp.slice(4, 9) + "-" + AG.whatsapp.slice(9) + "</a>" : "") +
     (AG.email ? '<br><a href="mailto:' + esc(AG.email) + '">' + esc(AG.email) + "</a>" : "") +
     (AG.instagram ? '<br><a href="https://instagram.com/' + esc(AG.instagram.replace("@", "")) + '" target="_blank" rel="noopener">' + esc(AG.instagram) + "</a>" : "");
-  $("#rodape").textContent = "Agência Publicitária · CNPJ " + (AG.cnpj || "");
+  $("#rodape").textContent = (AG.razao || "") + " · CNPJ " + (AG.cnpj || "");
 
   // Trabalhos realizados (vêm da plataforma)
   const ILU = { t1: "ilustracoes/prefeitura.svg", t2: "ilustracoes/imobiliaria.svg", t3: "ilustracoes/portal-radio.svg", t4: "ilustracoes/painel-dados.svg", t5: "ilustracoes/transmissao.svg", t6: "ilustracoes/natal.svg", t7: "ilustracoes/radio-fm.svg", t8: "ilustracoes/marca.svg", t9: "ilustracoes/identidade.svg", t10: "ilustracoes/marketing.svg", t11: "ilustracoes/vestibular.svg", t12: "ilustracoes/agro.svg", t13: "ilustracoes/filmagem.svg", t14: "ilustracoes/expo.svg" };
