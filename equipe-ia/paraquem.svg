@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 330" role="img" aria-label="Para quem é: infoprodutor iniciante, social media ou freelancer, pequena agência e quem cria conteúdo sem aparecer">
+<rect width="1040" height="330" rx="28" fill="#FFFFFF"/>
+<g font-family="Poppins,Arial" text-anchor="middle">
+<g transform="translate(140 0)">
+<circle cx="0" cy="120" r="78" fill="#FEF3C7"/>
+<circle cx="0" cy="98" r="26" fill="#E8B48A"/><path d="M-26 92c2-26 50-26 52 0-8-10-44-10-52 0z" fill="#3F2A1D"/>
+<path d="M-44 180c4-40 24-56 44-56s40 16 44 56z" fill="#2563EB"/>
+<rect x="-30" y="150" width="60" height="40" rx="6" fill="#0A0F1F"/><text x="0" y="176" font-size="14" font-weight="800" fill="#FFC531">1º</text>
+<text x="0" y="238" font-weight="800" font-size="19" fill="#0F172A">Infoprodutor</text>
+<text x="0" y="262" font-family="Inter,Arial" font-size="15" fill="#5B6475">tirando o 1º produto</text>
+<text x="0" y="282" font-family="Inter,Arial" font-size="15" fill="#5B6475">do papel</text>
+</g>
+<g transform="translate(395 0)">
+<circle cx="0" cy="120" r="78" fill="#DCFCE7"/>
+<circle cx="0" cy="98" r="26" fill="#C68B5E"/><path d="M-28 96c0-34 56-34 56 0l-6-8c-10-14-34-14-44 0z" fill="#1F1209"/>
+<path d="M-44 180c4-40 24-56 44-56s40 16 44 56z" fill="#16A34A"/>
+<rect x="34" y="120" width="34" height="58" rx="8" fill="#0A0F1F"/><rect x="38" y="126" width="26" height="44" rx="4" fill="#F472B6"/>
+<text x="0" y="238" font-weight="800" font-size="19" fill="#0F172A">Social media</text>
+<text x="0" y="262" font-family="Inter,Arial" font-size="15" fill="#5B6475">e freelancer que quer</text>
+<text x="0" y="282" font-family="Inter,Arial" font-size="15" fill="#5B6475">entregar mais</text>
+</g>
+<g transform="translate(650 0)">
+<circle cx="0" cy="120" r="78" fill="#DBEAFE"/>
+<circle cx="-26" cy="104" r="18" fill="#E8B48A"/><path d="M-52 170c2-30 14-42 26-42s24 12 26 42z" fill="#7C3AED"/>
+<circle cx="26" cy="104" r="18" fill="#8D5A3B"/><path d="M0 170c2-30 14-42 26-42s24 12 26 42z" fill="#F59E0B"/>
+<text x="0" y="238" font-weight="800" font-size="19" fill="#0F172A">Pequena agência</text>
+<text x="0" y="262" font-family="Inter,Arial" font-size="15" fill="#5B6475">que quer uma estrutura</text>
+<text x="0" y="282" font-family="Inter,Arial" font-size="15" fill="#5B6475">de IA organizada</text>
+</g>
+<g transform="translate(900 0)">
+<circle cx="0" cy="120" r="78" fill="#FCE7F3"/>
+<rect x="-46" y="80" width="92" height="70" rx="10" fill="#0A0F1F"/><path d="M-10 98l26 17-26 17z" fill="#FFC531"/>
+<circle cx="-30" cy="170" r="14" fill="#94A3B8"/><path d="M-36 166h12M-30 160v12" stroke="#fff" stroke-width="3"/>
+<text x="0" y="238" font-weight="800" font-size="19" fill="#0F172A">Sem aparecer</text>
+<text x="0" y="262" font-family="Inter,Arial" font-size="15" fill="#5B6475">conteúdo com narração</text>
+<text x="0" y="282" font-family="Inter,Arial" font-size="15" fill="#5B6475">por IA, sem rosto</text>
+</g>
+</g>
+</svg>
