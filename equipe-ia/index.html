@@ -12,91 +12,127 @@
 <meta property="og:title" content="Equipe IA Pronta · Sua equipe de 15, sem contratar ninguém">
 <meta property="og:description" content="Um diretor coordena, 15 agentes de IA executam e você só aprova. Kit em português para o Claude Code.">
 <meta property="og:url" content="https://agenciacoro.com.br/equipe-ia/">
-<meta name="theme-color" content="#12141C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312141C'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23FFB020'/%3E%3Cg fill='%232EC4B6'%3E%3Ccircle cx='32' cy='10' r='4'/%3E%3Ccircle cx='54' cy='32' r='4'/%3E%3Ccircle cx='32' cy='54' r='4'/%3E%3Ccircle cx='10' cy='32' r='4'/%3E%3Ccircle cx='48' cy='16' r='4'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='16' cy='48' r='4'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0A0F1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0F1F'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23FFC531'/%3E%3Cg fill='%23FFC531'%3E%3Ccircle cx='32' cy='10' r='4'/%3E%3Ccircle cx='54' cy='32' r='4'/%3E%3Ccircle cx='32' cy='54' r='4'/%3E%3Ccircle cx='10' cy='32' r='4'/%3E%3Ccircle cx='48' cy='16' r='4'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='16' cy='48' r='4'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#12141C;--card:#232735;--ink:#F4F1EA;--mut:#9AA0B4;--amb:#FFB020;--tur:#2EC4B6;--line:#2E3344;color-scheme:dark}
+:root{--bg:#FFFFFF;--alt:#F3F5FA;--card:#FFFFFF;--ink:#0F172A;--mut:#5B6475;--line:#E4E8F0;--acc:#FFC531;--acc2:#B7791F;--go:#16A34A;--go2:#0F7A36;--ok:#16A34A;--okbg:#DCFCE7;--navy:#0A0F1F;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,Arial,Helvetica,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Arial,sans-serif;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
-p{margin:0 0 1em}a{color:var(--tur)}
-.w{max-width:1160px;margin:0 auto;padding:0 20px}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.alt{background:#181B25}
-.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1160px;margin:0 auto}
-.logo{display:flex;gap:10px;align-items:center;font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none}
-.logo b{color:var(--amb)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 20px 72px}
-.selo{display:inline-block;border:1px solid var(--tur);color:var(--tur);border-radius:99px;padding:4px 14px;font-size:14px;margin-bottom:18px}
-.sub{font-size:19px;color:#D9D6CF;max-width:36em}
-.btn{display:inline-block;background:var(--amb);color:#12141C;font:700 18px "Space Grotesk",sans-serif;padding:16px 28px;border-radius:12px;text-decoration:none;min-height:44px}
-.btn:hover,.btn:focus-visible{filter:brightness(1.08);outline:3px solid #fff3;outline-offset:3px}
-.mini{font-size:14px;color:var(--mut);margin-top:12px}
-.roda{width:100%;max-width:520px;justify-self:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border-radius:14px;padding:22px}
-.card h3{color:var(--ink)}
-.passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.passos .card::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tur);color:#12141C;font:700 18px "Space Grotesk";margin-bottom:12px}
-.time{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.ag{display:flex;gap:12px;background:var(--card);border-radius:12px;padding:14px}
-.ag i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--tur);margin-top:7px}
-.ag.d i{background:var(--amb)}
-.ag b{display:block}.ag span{font-size:15px;color:var(--mut)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Inter,Arial,Helvetica,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Poppins,Arial,sans-serif;font-weight:800;line-height:1.12;margin:0 0 .55em;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5.6vw,58px)}h2{font-size:clamp(27px,3.8vw,40px);text-align:center;max-width:22em;margin-left:auto;margin-right:auto}h3{font-size:20px;font-weight:700}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:9px;background:var(--acc);margin:16px auto 0}
+.card h2::after,.preco h2::after,.gar h2::after,.custo h2::after{display:none}
+h1 em,h2 em{font-style:normal;color:var(--navy);background:linear-gradient(transparent 58%,var(--acc) 58%);padding:0 .08em}
+p{margin:0 0 1em}a{color:#1D4ED8}
+strong{font-weight:700}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:80px 0}
+.alt{background:var(--alt)}
+.top{position:absolute;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;max-width:1100px;margin:0 auto}
+.logo{display:flex;gap:10px;align-items:center;font:800 19px Poppins,sans-serif;color:#fff;text-decoration:none}
+.logo .m{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--navy);font:800 15px Poppins,sans-serif}
+.logo b{color:var(--acc);font-weight:800}
+.top .mini{font-weight:700;color:#fff;text-decoration:none;border:1.5px solid #ffffff55;padding:8px 16px;border-radius:99px}
+.herobg{background:radial-gradient(900px 500px at 50% -10%,#1E3A8A 0%,transparent 70%),var(--navy);color:#fff}
+.hero{text-align:center;max-width:920px;margin:0 auto;padding:110px 22px 80px}
+.hero h1{color:#fff}.hero h1 em{color:var(--acc);background:none;padding:0}
+.selo{display:inline-block;background:#ffffff14;border:1px solid #ffffff30;color:#E2E8F0;border-radius:99px;padding:7px 16px;font-size:13.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:24px}
+.sub{font-size:20px;color:#CBD5E1;max-width:40em;margin:0 auto 28px}
+.heroimg{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 30px;border-radius:22px;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff1f}
+.hero ul.ok{display:inline-block;text-align:left;margin:0 auto 26px}
+.hero ul.ok li{color:#E2E8F0}
+.btn{display:inline-block;background:var(--go);color:#fff;font:800 19px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.01em;padding:20px 36px;border-radius:14px;text-decoration:none;min-height:44px;box-shadow:0 7px 0 var(--go2),0 20px 40px -12px #16A34A88;transition:transform .12s,box-shadow .12s;max-width:100%}
+.btn:hover{transform:translateY(3px);box-shadow:0 4px 0 var(--go2),0 14px 30px -12px #16A34A88}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.hero .btn,.preco .btn{animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.035)}}}
+.mini{font-size:14.5px;color:var(--mut);margin-top:16px}
+.hero .mini{color:#94A3B8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 34px -22px #0f172a40}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.passos .card{border-top:5px solid var(--acc)}
+.passos .card::before{counter-increment:p;content:"Passo " counter(p);display:inline-block;font:800 13px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:var(--navy);color:var(--acc);padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.time{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.ag{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ag i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font:800 14px Poppins,sans-serif;font-style:normal;color:var(--acc);background:var(--navy)}
+.ag.d i{background:var(--acc);color:var(--navy)}
+.ag b{display:block}.ag span{font-size:15px;color:var(--mut);line-height:1.45}
 ul.ok{list-style:none;padding:0;margin:0}
-ul.ok li{padding:8px 0 8px 30px;position:relative}
-ul.ok li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2px solid var(--tur);border-bottom:2px solid var(--tur);transform:rotate(-45deg)}
-ul.no li::before{border-color:#E86B5B;width:12px;height:0;border-left:0;transform:none;top:20px}
-.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.custo{border:2px solid var(--tur);border-radius:16px;padding:28px;background:#162026}
-.preco{text-align:center;background:var(--card);border-radius:20px;padding:40px 24px;max-width:620px;margin:0 auto;border:2px solid var(--amb)}
-.preco .v{font:700 clamp(52px,9vw,80px) "Space Grotesk",sans-serif;color:var(--amb);margin:8px 0}
-.gar{display:flex;gap:24px;align-items:center}
+ul.ok li{padding:7px 0 7px 34px;position:relative}
+ul.ok li::before{content:"";position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+ul.no li::before{background:#DC2626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.custo{border-radius:20px;padding:32px;background:#FFFBEB;border:2px dashed #F5C542}
+.custo h2{text-align:left;margin-left:0}
+.preco{text-align:center;background:var(--card);border-radius:26px;padding:44px 26px;max-width:600px;margin:0 auto;border:3px solid var(--go);box-shadow:0 30px 70px -30px #16A34A66}
+.preco .v{font:800 clamp(58px,10vw,88px)/1 Poppins,sans-serif;color:var(--go);margin:14px 0 10px}
+.gar{display:flex;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.gar h2{text-align:left;margin-left:0}
 .gar svg{flex:none}
-details{background:var(--card);border-radius:12px;margin-bottom:10px;padding:0 20px}
-summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}
-details p{color:#D9D6CF}
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;min-height:44px}
+details[open]{border-color:var(--go)}
+details p{color:#334155}
+.fim{background:var(--navy);color:#E2E8F0}
+.fim h2{color:#fff}
+.fim .card{background:#111A33;border-color:#1E2A4A;color:#E2E8F0;box-shadow:none}
+.fim .mini{color:#94A3B8}
+footer{padding:44px 0;color:var(--mut);font-size:14.5px;background:var(--alt)}
 .c{text-align:center}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:16px}.roda{max-width:360px;order:-1}.gar{flex-direction:column;text-align:center}}
-@media(prefers-reduced-motion:no-preference){.pulso{animation:p 3s ease-in-out infinite}@keyframes p{50%{opacity:.45}}}
+.mesa{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 60px -30px #0f172a55}
+.mesa .cab{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.mesa .cab b{color:var(--ink);font:700 16px Poppins,sans-serif}
+.bal{border-radius:16px;padding:12px 16px;margin-bottom:10px;font-size:16px;max-width:88%}
+.bal.eu{background:var(--navy);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bal.dir{background:var(--alt);border-bottom-left-radius:4px}
+.bal small{display:block;font-size:12.5px;opacity:.7;font-weight:700;margin-bottom:2px}
+.tar{list-style:none;padding:0;margin:14px 0 0}
+.tar li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:15.5px}
+.tar i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--acc);font:800 12px Poppins,sans-serif;font-style:normal}
+.tar em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tar .f{background:var(--okbg);color:var(--go2)}
+.tar .a{background:#FEF3C7;color:#92400E}
+.tar .n{background:var(--alt);color:var(--mut)}
+.aprovar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:14px;background:#FEF9C3;border:1px solid #FDE68A;font-size:15px}
+.aprovar b{color:#92400E}
+.apres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.apres h2{text-align:left;margin-left:0}.apres h2::after{margin-left:0}
+.apres .card{margin-top:8px}
+.thumb{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 22px;border-radius:16px;box-shadow:0 18px 40px -20px #0006}
+.sticky{display:none}
+@media(max-width:860px){.apres{grid-template-columns:1fr;gap:28px}.gar{flex-direction:column;text-align:center}.gar h2{text-align:center}section{padding:60px 0}.hero{padding-top:96px}.btn{font-size:17px;padding:18px 22px}
+.sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0A0F1Ff0;backdrop-filter:blur(6px)}
+.sticky .btn{display:block;text-align:center;animation:none;font-size:16px;padding:14px}
+body{padding-bottom:78px}}
 </style>
 </head>
 <body>
 
+<div class="herobg">
 <header class="top">
-  <a class="logo" href="#"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9" fill="#FFB020"/><g fill="#2EC4B6"><circle cx="32" cy="8" r="4"/><circle cx="56" cy="32" r="4"/><circle cx="32" cy="56" r="4"/><circle cx="8" cy="32" r="4"/><circle cx="49" cy="15" r="4"/><circle cx="49" cy="49" r="4"/><circle cx="15" cy="49" r="4"/><circle cx="15" cy="15" r="4"/></g></svg>EQUIPE IA <b>PRONTA</b></a>
+  <a class="logo" href="#"><span class="m" aria-hidden="true">IA</span>Equipe IA <b>Pronta</b></a>
   <a href="#preco" class="mini" style="margin:0">Ver preço</a>
 </header>
-
-<main>
-<div class="w hero">
-  <div>
-    <span class="selo">Novo · Kit em português para o Claude Code · Feito para infoprodutor brasileiro</span>
-    <h1>Tenha uma equipe de marketing completa. Sem contratar ninguém.</h1>
+<div class="hero">
+    <span class="selo">Kit em português para o Claude Code</span>
+    <h1>Tenha uma equipe de marketing completa. <em>Sem contratar ninguém.</em></h1>
     <p class="sub">16 agentes de IA prontos fazem pesquisa, oferta, copy, conteúdo sem aparecer e vendas. Você pede ao diretor, ele organiza o trabalho e você só aprova. Em português, sem programar.</p>
-    <ul class="ok" style="margin-bottom:20px">
+    <img class="heroimg" src="kit.jpg" width="1080" height="1080" alt="O kit Equipe IA Pronta: painel de tarefas com o diretor, o pesquisador e o copywriter trabalhando, e a pasta com os arquivos dos agentes">
+    <br>
+    <ul class="ok">
       <li>O que você aprova uma vez, os 16 ficam sabendo.</li>
       <li>Pagar copywriter, designer e gestor de tráfego todo mês? Aqui é um pagamento único.</li>
       <li>Kit e bônus liberados na hora. Aulas em vídeo chegando até 31/01/2027.</li>
     </ul>
+    <br>
     <a class="btn comprar" href="#preco">Quero minha equipe agora · R$ 47,90</a>
     <p class="mini">Pagamento único pela Kiwify · Garantia de 7 dias · Precisa de assinatura paga do Claude (veja o custo abaixo, sem letra miúda)</p>
-  </div>
-  <svg class="roda" viewBox="0 0 520 520" role="img" aria-label="O diretor no centro, ligado aos 15 agentes em volta, e o painel compartilhado como um anel">
-    <circle cx="260" cy="260" r="150" fill="none" stroke="#2EC4B6" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 8"/>
-    <g id="linhas" stroke="#2EC4B6" stroke-opacity=".35" stroke-width="1.5"></g>
-    <g id="pontos"></g>
-    <circle cx="260" cy="260" r="62" fill="#FFB020"/>
-    <text x="260" y="254" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="22" fill="#12141C">Diretor</text>
-    <text x="260" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="15" fill="#12141C">+ você aprova</text>
-    <text x="260" y="512" text-anchor="middle" font-family="Inter,Arial" font-size="15" fill="#2EC4B6" class="pulso">anel = painel compartilhado</text>
-  </svg>
 </div>
+</div>
+<main>
 
 <section class="alt"><div class="w">
   <h2>Você faz tudo sozinho. E a IA ainda pede que você explique tudo de novo.</h2>
@@ -119,17 +155,31 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
 </div></section>
 
 <section><div class="w">
-  <h2>Apresentamos a Equipe IA Pronta</h2>
-  <div class="duas">
+  <div class="apres">
+    <div class="mesa" role="img" aria-label="Exemplo de uma rodada: você pede ao diretor, os especialistas trabalham em ordem e o resultado espera a sua aprovação">
+    <div class="cab"><b>Rodada 1 · Meu negócio</b><span>hoje, 9h12</span></div>
+    <div class="bal eu"><small>Você</small>Diretor, monta uma oferta para o meu curso de confeitaria.</div>
+    <div class="bal dir"><small>Diretor</small>Combinado. Li a ficha do seu negócio. Vou chamar 4 especialistas, nesta ordem:</div>
+    <ul class="tar">
+      <li><i>PE</i>Pesquisador · público e dores<em class="f">Entregue</em></li>
+      <li><i>EO</i>Estrategista de oferta · preço e bônus<em class="f">Entregue</em></li>
+      <li><i>CW</i>Copywriter · página de vendas<em class="a">Escrevendo</em></li>
+      <li><i>RR</i>Roteirista · 3 reels sem rosto<em class="n">Na fila</em></li>
+    </ul>
+    <div class="aprovar"><span>Nada é publicado sem você.</span><b>2 itens para aprovar</b></div>
+  </div>
+    <div>
+    <h2>Apresentamos a Equipe IA Pronta</h2>
     <div>
       <p>Um kit com <strong>16 agentes de IA já configurados para o Claude Code</strong>: 1 diretor e 15 especialistas que trabalham juntos no seu negócio digital.</p>
       <p>Você não precisa programar nem montar nada do zero. Copia uma pasta, segue as aulas e começa a conversar com a equipe em português.</p>
     </div>
-    <div class="card" style="border-left:4px solid var(--amb)">
+    <div class="card" style="border-left:4px solid var(--acc)">
       <h3>O diferencial: o painel</h3>
       <p>A equipe tem uma memória compartilhada. Lá ficam o seu negócio, o seu público, o seu tom de voz e tudo o que você já aprovou.</p>
-      <p style="margin:0;color:var(--amb);font-weight:600">O que você aprova uma vez, os 15 ficam sabendo.</p>
+      <p style="margin:0;color:var(--acc2);font-weight:700">O que você aprova uma vez, os 15 ficam sabendo.</p>
     </div>
+  </div>
   </div>
 </div></section>
 
@@ -163,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
   </div>
   <h3 style="margin-top:48px">As aulas, módulo a módulo</h3>
   <p style="color:var(--mut)">Vídeos curtos em tela gravada com narração. Você vê exatamente onde clicar.</p>
-  <p class="card" style="border-left:4px solid var(--amb)"><strong>Aviso honesto:</strong> o kit, o guia de instalação e os bônus são liberados na hora da compra. As aulas em vídeo estão em produção e serão liberadas na área de membros até <strong id="data-aulas">31/01/2027</strong>. Você é avisado por e-mail a cada módulo novo.</p>
+  <p class="card" style="border-left:4px solid var(--acc)"><strong>Aviso honesto:</strong> o kit, o guia de instalação e os bônus são liberados na hora da compra. As aulas em vídeo estão em produção e serão liberadas na área de membros até <strong id="data-aulas">31/01/2027</strong>. Você é avisado por e-mail a cada módulo novo.</p>
   <div class="grid" id="modulos"></div>
   <p class="c" style="margin-top:32px"><a class="btn comprar" href="#preco">Quero minha equipe agora · R$ 47,90</a></p>
 </div></section>
@@ -204,6 +254,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
     <p style="margin:0">Este kit <strong>não promete faturamento</strong>. Ele organiza e acelera o seu trabalho; o resultado depende do seu produto, da sua oferta e da sua execução.</p>
   </div>
   <div class="preco">
+    <img class="thumb" src="capa.jpg" width="600" height="500" loading="lazy" alt="Capa do produto Equipe IA Pronta">
     <h2 style="margin:0">Equipe IA Pronta</h2>
     <p style="color:var(--mut);margin:6px 0 0">16 agentes + painel + manual + 5 módulos de aulas + 3 bônus</p>
     <div class="v">R$ 47,90</div>
@@ -216,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
 
 <section class="alt"><div class="w">
   <div class="gar">
-    <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" fill="none" stroke="#2EC4B6" stroke-width="4"/><text x="70" y="72" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="700" font-size="44" fill="#F4F1EA">7</text><text x="70" y="98" text-anchor="middle" font-family="Inter,Arial" font-size="15" fill="#2EC4B6">dias</text></svg>
+    <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" fill="none" stroke="#16A34A" stroke-width="5"/><circle cx="70" cy="70" r="54" fill="#DCFCE7"/><text x="70" y="76" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="50" fill="#0F172A">7</text><text x="70" y="100" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="15" fill="#0F7A36">dias</text></svg>
     <div>
       <h2>Garantia incondicional de 7 dias</h2>
       <p>Entre, instale, assista às aulas e teste a equipe. Se em até 7 dias você achar que não é para você, por qualquer motivo, peça o reembolso pela própria Kiwify e recebe 100% de volta. Sem perguntas e sem burocracia.</p>
@@ -233,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
   <div id="faq"></div>
 </div></section>
 
-<section class="alt c"><div class="w" style="max-width:820px">
+<section class="fim c"><div class="w" style="max-width:820px">
   <h2>Você pode continuar fazendo tudo sozinho. Ou pode ter uma equipe hoje.</h2>
   <p>Pense no que você faz toda semana: pesquisar, escrever, postar, responder, vender. Tudo na sua mão.</p>
   <p>Agora imagine pedir ao diretor e ver 15 especialistas trabalhando na ordem certa, lendo o seu negócio no painel, entregando tudo pronto para você aprovar.</p>
@@ -259,6 +310,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
   <p><a href="/">agenciacoro.com.br</a></p>
 </div></footer>
 
+<div class="sticky"><a class="btn comprar" href="#preco">Quero minha equipe · R$ 47,90</a></div>
 <script>
 {
 // Link do checkout da Kiwify: colar aqui quando o produto estiver cadastrado.
@@ -271,7 +323,7 @@ const passos = [
   ["O diretor divide o trabalho.", "Cada especialista faz a sua parte, na ordem certa, e entrega numa pasta própria."],
   ["Você revisa e aprova.", "Nada é publicado, enviado ou pago pela equipe. Ela prepara; você decide."]
 ];
-document.getElementById("passos").innerHTML = passos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:#D9D6CF">${d}</p></div>`).join("");
+document.getElementById("passos").innerHTML = passos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:#334155">${d}</p></div>`).join("");
 
 const time = [
   ["Diretor", "Recebe o seu pedido, divide em tarefas, coordena e resume o que precisa da sua aprovação"],
@@ -291,7 +343,7 @@ const time = [
   ["Sucesso do cliente", "Prepara o onboarding e o suporte dos seus alunos ou clientes"],
   ["Analista de dados", "Organiza as métricas da semana e mostra o que melhorar"]
 ];
-document.getElementById("time").innerHTML = time.map(([n, d], i) => `<div class="ag${i ? "" : " d"}"><i></i><div><b>${n}</b><span>${d}</span></div></div>`).join("");
+document.getElementById("time").innerHTML = time.map(([n, d], i) => `<div class="ag${i ? "" : " d"}"><i>${n.split(" ").filter(x=>x.length>2).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</i><div><b>${n}</b><span>${d}</span></div></div>`).join("");
 
 const modulos = [
   ["Módulo 1 · Instalação do zero", "Qual plano do Claude assinar, como instalar o Claude Code, copiar a pasta e fazer o primeiro teste. Inclui a aula \"Como trabalhar dentro do limite do plano Pro\"."],
@@ -300,7 +352,7 @@ const modulos = [
   ["Módulo 4 · Vender", "Página de vendas, cadastro na Kiwify ou Hotmart, funil perpétuo, lançamento simples e scripts de direct."],
   ["Módulo 5 · Rotina de 30 minutos", "Como pedir, revisar, aprovar e medir com o diretor, sem virar refém da ferramenta."]
 ];
-document.getElementById("modulos").innerHTML = modulos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:#D9D6CF">${d}</p></div>`).join("");
+document.getElementById("modulos").innerHTML = modulos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:#334155">${d}</p></div>`).join("");
 
 const faq = [
   ["Preciso pagar o Claude? Preciso do plano Max?", "Sim, precisa de um plano pago do Claude, porque o gratuito não inclui o Claude Code. O Pro (US$ 20/mês no site oficial) basta, e a gente ensina a trabalhar dentro do limite dele. O Max é opcional, para quem usa muito."],
@@ -321,15 +373,6 @@ const faq = [
 ];
 document.getElementById("faq").innerHTML = faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("");
 
-// Roda: 15 agentes em volta do diretor
-const L = document.getElementById("linhas"), P = document.getElementById("pontos");
-let l = "", p = "";
-for (let i = 0; i < 15; i++) {
-  const a = (i / 15) * 2 * Math.PI - Math.PI / 2, x = 260 + 210 * Math.cos(a), y = 260 + 210 * Math.sin(a);
-  l += `<line x1="260" y1="260" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
-  p += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="#2EC4B6"/>`;
-}
-L.innerHTML = l; P.innerHTML = p;
 }
 </script>
 </body>
