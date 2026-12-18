@@ -103,6 +103,10 @@ footer{padding:44px 0;color:var(--mut);font-size:14.5px;background:var(--alt)}
 .apres .card{margin-top:8px}
 .thumb{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 22px;border-radius:16px;box-shadow:0 18px 40px -20px #0006}
 .sticky{display:none}
+.amostra{max-width:860px;margin:22px auto 28px;background:#0A0F1F;border-radius:22px;padding:14px;box-shadow:0 30px 60px -30px #0f172a88}
+.amostra video{display:block;width:100%;height:auto;border-radius:14px;background:#000}
+.amostra .leg{color:#CBD5E1;font-size:.95rem;margin:12px 6px 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.amostra .leg b{background:var(--acc);color:#0A0F1F;border-radius:999px;padding:3px 12px;font-size:.8rem}
 .ilus{display:block;width:100%;height:auto;margin:6px auto 40px;border-radius:22px;box-shadow:0 30px 60px -34px #0f172a66}
 @media(max-width:860px){.apres{grid-template-columns:1fr;gap:28px}.gar{flex-direction:column;text-align:center}.gar h2{text-align:center}section{padding:60px 0}.hero{padding-top:96px}.btn{font-size:17px;padding:18px 22px}
 .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0A0F1Ff0;backdrop-filter:blur(6px)}
@@ -290,6 +294,10 @@ body{padding-bottom:78px}}
   </div>
   <h3 style="margin-top:48px">As aulas, módulo a módulo</h3>
   <p style="color:var(--mut)">Vídeos curtos em tela gravada com narração. Você vê exatamente onde clicar.</p>
+  <div class="amostra">
+    <video controls preload="none" playsinline poster="aula-amostra.jpg" width="1280" height="720"><source src="aula-amostra.mp4" type="video/mp4">Seu navegador não abre o vídeo.</video>
+    <p class="leg"><b>AULA DE AMOSTRA</b> Aula 1.1 · Qual plano do Claude assinar (2 min). Assista antes de comprar: é assim que todas as aulas são.</p>
+  </div>
   <p class="card" style="border-left:4px solid var(--acc)"><strong>Aviso honesto:</strong> o kit, o guia de instalação e os bônus são liberados na hora da compra. As aulas em vídeo estão em produção e serão liberadas na área de membros até <strong id="data-aulas">31/01/2027</strong>. Você é avisado por e-mail a cada módulo novo.</p>
   <div class="grid" id="modulos"></div>
   <p class="c" style="margin-top:32px"><a class="btn comprar" href="#preco">Quero minha equipe agora · R$ 47,90</a></p>
