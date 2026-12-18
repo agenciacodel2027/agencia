@@ -108,9 +108,71 @@ footer{padding:44px 0;color:var(--mut);font-size:14.5px;background:var(--alt)}
 .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0A0F1Ff0;backdrop-filter:blur(6px)}
 .sticky .btn{display:block;text-align:center;animation:none;font-size:16px;padding:14px}
 body{padding-bottom:78px}}
+.prog{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc),var(--go));z-index:20}
+.herobg{position:relative;overflow:hidden}
+.herobg::before,.herobg::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.herobg::before{width:440px;height:440px;background:#2563EB;opacity:.5;top:-140px;left:-140px}
+.herobg::after{width:400px;height:400px;background:#16A34A;opacity:.3;bottom:-170px;right:-120px}
+.hero,.top{position:relative;z-index:1}.top{position:absolute;z-index:3}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:36px auto 0}
+.nums div{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:16px 8px;backdrop-filter:blur(4px)}
+.nums b{display:block;font:800 34px/1.1 Poppins,sans-serif;color:var(--acc)}
+.nums span{font-size:13.5px;color:#CBD5E1}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,1fr)}}
+.ag,.card,.ilus{transition:transform .25s,box-shadow .25s,border-color .25s}
+.ag:hover,.grid .card:hover,.passos .card:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 22px 40px -22px #0f172a66}
+.capa{display:block;width:calc(100% + 52px);max-width:none;height:auto;margin:-26px -26px 18px;border-radius:18px 18px 0 0}
+.grid .card{overflow:hidden}
+.mesa .live{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#DC2626}
+.mesa .live::before{content:"";width:9px;height:9px;border-radius:50%;background:#DC2626}
+.tar em{transition:background .35s,color .35s}
+@media(prefers-reduced-motion:no-preference){
+.herobg::before{animation:orb 13s ease-in-out infinite alternate}
+.herobg::after{animation:orb 16s ease-in-out infinite alternate-reverse}
+@keyframes orb{to{transform:translate(140px,90px) scale(1.2)}}
+.heroimg{animation:flut 6s ease-in-out infinite}
+@keyframes flut{50%{transform:translateY(-12px)}}
+.mesa .live::before{animation:pisca 1.2s infinite}@keyframes pisca{50%{opacity:.15}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.bal.oc{opacity:0;transform:translateY(10px)}.bal{transition:opacity .5s,transform .5s}
+}
+.faixa{background:var(--acc);overflow:hidden;padding:15px 0;white-space:nowrap;font:800 16px Poppins,sans-serif;color:var(--navy);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 10px 30px -12px #FFC53188}
+.trilho{display:inline-flex;gap:40px;padding-left:40px}
+.trilho span::before{content:"✓ ";color:var(--go2)}
+.equipe{background:radial-gradient(700px 420px at 50% 50%,#1E3A8A66,transparent 70%),var(--navy);color:#E2E8F0;overflow:hidden}
+.equipe h2{color:#fff}.equipe h2 em{color:var(--acc);background:none}
+.orb{--r:min(250px,41vw);position:relative;width:calc(var(--r)*2 + 70px);aspect-ratio:1;margin:30px auto 10px}
+.orb .anel{position:absolute;inset:35px;border:2px dashed #ffffff26;border-radius:50%}
+.orb .gira{position:absolute;inset:0}
+.orb .p{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;transform:rotate(calc(var(--i)*24deg)) translate(var(--r)) rotate(calc(var(--i)*-24deg))}
+.orb .p span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#111A33;border:2px solid var(--c,#FFC531);font-size:27px;box-shadow:0 0 22px -4px var(--c,#FFC531)}
+.orb .centro{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px;border-radius:50%;background:var(--acc);color:var(--navy);display:grid;place-items:center;text-align:center;font:800 17px/1.15 Poppins,sans-serif;box-shadow:0 0 0 12px #FFC53122,0 0 70px #FFC531aa}
+.orb .centro small{display:block;font-size:30px}
+.ag i{font-size:22px;background:var(--c,var(--navy))!important}
+.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.bn{position:relative;border-radius:20px;padding:30px 22px 22px;background:linear-gradient(160deg,#111A33,#0A0F1F);color:#E2E8F0;border:1px solid #FFC53155;box-shadow:0 24px 50px -28px #000c}
+.bn .tag{position:absolute;top:-14px;left:22px;background:var(--acc);color:var(--navy);font:800 13px Poppins,sans-serif;padding:6px 14px;border-radius:99px;letter-spacing:.06em}
+.bn .ic{font-size:42px;line-height:1;margin-bottom:12px;display:block}
+.bn h3{color:#fff;margin-bottom:6px}.bn p{margin:0;font-size:15.5px;color:#CBD5E1}
+.bn .gratis{display:inline-block;margin-top:12px;color:var(--go);background:#16A34A22;border-radius:99px;padding:3px 12px;font-weight:800;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+.trilho{animation:corre 38s linear infinite}@keyframes corre{to{transform:translateX(-50%)}}
+.orb .gira{animation:gira 70s linear infinite}.orb .p span{animation:gira 70s linear infinite reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.orb .centro{animation:respira 3s ease-in-out infinite}@keyframes respira{50%{box-shadow:0 0 0 22px #FFC53114,0 0 90px #FFC531cc}}
+.bn{animation:brilho 4s ease-in-out infinite}@keyframes brilho{50%{border-color:#FFC531cc}}
+}
+.foto-prob{position:relative;max-width:820px;margin:0 auto}
+.foto-prob .ilus{margin-bottom:40px}
+.chip{position:absolute;background:#fff;color:var(--ink);font:700 15px Poppins,sans-serif;padding:9px 15px;border-radius:12px;box-shadow:0 14px 30px -10px #0008;white-space:nowrap}
+@media(max-width:600px){.chip{font-size:12px;padding:6px 10px}}
+@media(prefers-reduced-motion:no-preference){.chip{animation:boia 3.2s ease-in-out infinite;animation-delay:var(--d)}@keyframes boia{50%{transform:translateY(-9px) rotate(-2deg)}}}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 
 <div class="herobg">
 <header class="top">
@@ -131,13 +193,21 @@ body{padding-bottom:78px}}
     <br>
     <a class="btn comprar" href="#preco">Quero minha equipe agora · R$ 47,90</a>
     <p class="mini">Pagamento único pela Kiwify · Garantia de 7 dias · Precisa de assinatura paga do Claude (veja o custo abaixo, sem letra miúda)</p>
+    <div class="nums">
+      <div><b data-n="16">16</b><span>agentes de IA</span></div>
+      <div><b data-n="1">1</b><span>painel com memória</span></div>
+      <div><b data-n="5">5</b><span>módulos de aulas</span></div>
+      <div><b data-n="7">7</b><span>dias de garantia</span></div>
+    </div>
 </div>
 </div>
+<div class="faixa" aria-hidden="true"><div class="trilho"><span>Pesquisa de público</span><span>Oferta irresistível</span><span>Página de vendas</span><span>Roteiro de reels</span><span>Carrossel</span><span>Legendas</span><span>Funil perpétuo</span><span>E-mails de venda</span><span>Scripts de direct</span><span>Calendário de posts</span><span>Plano de anúncios</span><span>Métricas da semana</span><span>Pesquisa de público</span><span>Oferta irresistível</span><span>Página de vendas</span><span>Roteiro de reels</span><span>Carrossel</span><span>Legendas</span><span>Funil perpétuo</span><span>E-mails de venda</span><span>Scripts de direct</span><span>Calendário de posts</span><span>Plano de anúncios</span><span>Métricas da semana</span></div></div>
 <main>
 
 <section class="alt"><div class="w">
   <h2>Você faz tudo sozinho. E a IA ainda pede que você explique tudo de novo.</h2>
-  <img class="ilus" style="max-width:520px" src="problema.svg" width="560" height="420" loading="lazy" alt="Uma pessoa sozinha no notebook cercada de tarefas: legenda, direct, oferta, página, anúncio, edição de reel">
+  <div class="foto-prob"><img class="ilus" src="problema.jpg" width="1200" height="675" loading="lazy" alt="Uma mulher cansada, com a mão na cabeça, na frente do notebook">
+    <span class="chip" style="left:4%;top:10%;--d:0s">📩 Direct (37)</span><span class="chip" style="right:5%;top:16%;--d:.8s">✍️ Legenda?</span><span class="chip" style="left:7%;bottom:22%;--d:1.6s">💰 Oferta?</span><span class="chip" style="right:7%;bottom:28%;--d:2.4s">🎬 Editar reel</span></div>
   <div class="duas">
     <div>
       <p>Você posta, edita, escreve legenda, responde direct, pensa na oferta, monta a página, tenta vender. E não tem dinheiro para pagar copywriter, designer e gestor de tráfego.</p>
@@ -159,7 +229,7 @@ body{padding-bottom:78px}}
 <section><div class="w">
   <div class="apres">
     <div class="mesa" role="img" aria-label="Exemplo de uma rodada: você pede ao diretor, os especialistas trabalham em ordem e o resultado espera a sua aprovação">
-    <div class="cab"><b>Rodada 1 · Meu negócio</b><span>hoje, 9h12</span></div>
+    <div class="cab"><b>Rodada 1 · Meu negócio</b><span class="live">Simulação</span></div>
     <div class="bal eu"><small>Você</small>Diretor, monta uma oferta para o meu curso de confeitaria.</div>
     <div class="bal dir"><small>Diretor</small>Combinado. Li a ficha do seu negócio. Vou chamar 4 especialistas, nesta ordem:</div>
     <ul class="tar">
@@ -185,6 +255,12 @@ body{padding-bottom:78px}}
   </div>
 </div></section>
 
+<section class="equipe c"><div class="w">
+  <h2>1 diretor. 15 especialistas. <em>Todos trabalhando para você.</em></h2>
+  <div class="orb" role="img" aria-label="O diretor no centro e os 15 especialistas em volta, trabalhando juntos"><div class="anel"></div><div class="gira"><div class="p" style="--i:0;--c:#38BDF8"><span>🔎</span></div><div class="p" style="--i:1;--c:#F472B6"><span>🎯</span></div><div class="p" style="--i:2;--c:#A78BFA"><span>📦</span></div><div class="p" style="--i:3;--c:#34D399"><span>✍️</span></div><div class="p" style="--i:4;--c:#FB923C"><span>🎬</span></div><div class="p" style="--i:5;--c:#F87171"><span>🎨</span></div><div class="p" style="--i:6;--c:#60A5FA"><span>🎞️</span></div><div class="p" style="--i:7;--c:#FBBF24"><span>📱</span></div><div class="p" style="--i:8;--c:#22D3EE"><span>📣</span></div><div class="p" style="--i:9;--c:#E879F9"><span>🚀</span></div><div class="p" style="--i:10;--c:#4ADE80"><span>♾️</span></div><div class="p" style="--i:11;--c:#F9A8D4"><span>💌</span></div><div class="p" style="--i:12;--c:#93C5FD"><span>💬</span></div><div class="p" style="--i:13;--c:#FCD34D"><span>🤝</span></div><div class="p" style="--i:14;--c:#5EEAD4"><span>📊</span></div></div><div class="centro"><span><small>⭐</small>Diretor</span></div></div>
+  <p style="max-width:34em;margin:18px auto 0;color:#CBD5E1">Você fala com um só. O diretor chama quem precisa, na ordem certa, e te entrega tudo pronto para aprovar.</p>
+</div></section>
+
 <section class="alt"><div class="w">
   <h2>Funciona como uma agência. Só que você é o dono e a equipe é de IA.</h2>
   <img class="ilus" src="fluxo.svg" width="1040" height="300" loading="lazy" alt="Como funciona: você pede, o diretor divide o trabalho, os especialistas fazem cada parte e você aprova">
@@ -196,8 +272,7 @@ body{padding-bottom:78px}}
 <section><div class="w">
   <h2>Tudo o que vem na Equipe IA Pronta</h2>
   <img class="ilus" src="mockup.jpg" width="1200" height="800" loading="lazy" alt="Mockup do kit: a capa, o painel do diretor com os 15 agentes e a pasta pronta para copiar">
-  <div class="duas">
-    <div class="card">
+  <div class="card" style="max-width:760px;margin:0 auto">
       <h3>O kit (download)</h3>
       <ul class="ok">
         <li><strong>Pasta pronta com 16 agentes</strong> (1 diretor + 15 especialistas), em português.</li>
@@ -206,14 +281,12 @@ body{padding-bottom:78px}}
         <li><strong>Ficha "Meu Negócio"</strong>: você preenche uma vez e os agentes leem antes de trabalhar.</li>
       </ul>
     </div>
-    <div class="card">
-      <h3>Incluído no mesmo valor</h3>
-      <ul class="ok">
-        <li><strong>Primeiros 20 comandos:</strong> os pedidos da primeira semana, em ordem.</li>
-        <li><strong>Checklist "Do zero ao produto no ar":</strong> cada etapa para marcar como feita.</li>
-        <li><strong>Atualizações do kit por 12 meses</strong>, quando o Claude mudar algo importante.</li>
-      </ul>
-    </div>
+  </div>
+  <h3 style="margin-top:44px;text-align:center">E você ainda leva 3 bônus 🎁</h3>
+  <div class="bonus">
+    <div class="bn"><span class="tag">BÔNUS 1</span><span class="ic">⚡</span><h3>Primeiros 20 comandos</h3><p>Os pedidos da primeira semana, em ordem. É só copiar e mandar ao diretor.</p><span class="gratis">Incluído</span></div>
+    <div class="bn"><span class="tag">BÔNUS 2</span><span class="ic">✅</span><h3>Checklist "Do zero ao produto no ar"</h3><p>Cada etapa para marcar como feita, da ideia ao link de venda.</p><span class="gratis">Incluído</span></div>
+    <div class="bn"><span class="tag">BÔNUS 3</span><span class="ic">🔄</span><h3>12 meses de atualizações</h3><p>Quando o Claude mudar algo importante, o kit é atualizado e você recebe.</p><span class="gratis">Incluído</span></div>
   </div>
   <h3 style="margin-top:48px">As aulas, módulo a módulo</h3>
   <p style="color:var(--mut)">Vídeos curtos em tela gravada com narração. Você vê exatamente onde clicar.</p>
@@ -271,7 +344,7 @@ body{padding-bottom:78px}}
 
 <section class="alt"><div class="w">
   <div class="gar">
-    <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" fill="none" stroke="#16A34A" stroke-width="5"/><circle cx="70" cy="70" r="54" fill="#DCFCE7"/><text x="70" y="76" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="50" fill="#0F172A">7</text><text x="70" y="100" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="15" fill="#0F7A36">dias</text></svg>
+    <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs><g fill="url(#ouro)"><circle cx="159.0" cy="85.0" r="11"/><circle cx="155.4" cy="107.9" r="11"/><circle cx="144.9" cy="128.5" r="11"/><circle cx="128.5" cy="144.9" r="11"/><circle cx="107.9" cy="155.4" r="11"/><circle cx="85.0" cy="159.0" r="11"/><circle cx="62.1" cy="155.4" r="11"/><circle cx="41.5" cy="144.9" r="11"/><circle cx="25.1" cy="128.5" r="11"/><circle cx="14.6" cy="107.9" r="11"/><circle cx="11.0" cy="85.0" r="11"/><circle cx="14.6" cy="62.1" r="11"/><circle cx="25.1" cy="41.5" r="11"/><circle cx="41.5" cy="25.1" r="11"/><circle cx="62.1" cy="14.6" r="11"/><circle cx="85.0" cy="11.0" r="11"/><circle cx="107.9" cy="14.6" r="11"/><circle cx="128.5" cy="25.1" r="11"/><circle cx="144.9" cy="41.5" r="11"/><circle cx="155.4" cy="62.1" r="11"/><circle cx="85" cy="85" r="74"/></g><circle cx="85" cy="85" r="60" fill="#0A0F1F"/><circle cx="85" cy="85" r="54" fill="none" stroke="#FDE68A" stroke-width="2" stroke-dasharray="3 5"/><text x="85" y="62" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="13" fill="#FDE68A" letter-spacing="2">GARANTIA</text><text x="85" y="104" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="46" fill="#FFC531">7</text><text x="85" y="124" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="14" fill="#FDE68A" letter-spacing="2">DIAS</text></svg>
     <div>
       <h2>Garantia incondicional de 7 dias</h2>
       <p>Entre, instale, assista às aulas e teste a equipe. Se em até 7 dias você achar que não é para você, por qualquer motivo, peça o reembolso pela própria Kiwify e recebe 100% de volta. Sem perguntas e sem burocracia.</p>
@@ -310,7 +383,7 @@ body{padding-bottom:78px}}
 
 <footer><div class="w">
   <p>Equipe IA Pronta · Agência Coro · Coromandel/MG · Venda e reembolso pela Kiwify · Suporte: <span id="email-suporte">agenciacoro2027@gmail.com</span></p>
-  <p>Claude e Claude Code são marcas da Anthropic. Este produto é independente e não tem relação oficial com a Anthropic.<br>Este produto não garante resultados financeiros. O resultado depende do seu produto, da sua oferta e da sua execução.</p>
+  <p>Fotos: Unsplash. Claude e Claude Code são marcas da Anthropic. Este produto é independente e não tem relação oficial com a Anthropic.<br>Este produto não garante resultados financeiros. O resultado depende do seu produto, da sua oferta e da sua execução.</p>
   <p><a href="/">agenciacoro.com.br</a></p>
 </div></footer>
 
@@ -347,7 +420,8 @@ const time = [
   ["Sucesso do cliente", "Prepara o onboarding e o suporte dos seus alunos ou clientes"],
   ["Analista de dados", "Organiza as métricas da semana e mostra o que melhorar"]
 ];
-document.getElementById("time").innerHTML = time.map(([n, d], i) => `<div class="ag${i ? "" : " d"}"><i>${n.split(" ").filter(x=>x.length>2).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</i><div><b>${n}</b><span>${d}</span></div></div>`).join("");
+const ico = ["⭐","🔎","🎯","📦","✍️","🎬","🎨","🎞️","📱","📣","🚀","♾️","💌","💬","🤝","📊"], cor = ["#FFC531","#38BDF8","#F472B6","#A78BFA","#34D399","#FB923C","#F87171","#60A5FA","#FBBF24","#22D3EE","#E879F9","#4ADE80","#F9A8D4","#93C5FD","#FCD34D","#5EEAD4"];
+document.getElementById("time").innerHTML = time.map(([n, d], i) => `<div class="ag${i ? "" : " d"}"><i style="--c:${cor[i]}22">${ico[i]}</i><div><b>${n}</b><span>${d}</span></div></div>`).join("");
 
 const modulos = [
   ["Módulo 1 · Instalação do zero", "Qual plano do Claude assinar, como instalar o Claude Code, copiar a pasta e fazer o primeiro teste. Inclui a aula \"Como trabalhar dentro do limite do plano Pro\"."],
@@ -356,7 +430,7 @@ const modulos = [
   ["Módulo 4 · Vender", "Página de vendas, cadastro na Kiwify ou Hotmart, funil perpétuo, lançamento simples e scripts de direct."],
   ["Módulo 5 · Rotina de 30 minutos", "Como pedir, revisar, aprovar e medir com o diretor, sem virar refém da ferramenta."]
 ];
-document.getElementById("modulos").innerHTML = modulos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:#334155">${d}</p></div>`).join("");
+document.getElementById("modulos").innerHTML = modulos.map(([t, d], i) => `<div class="card"><img class="capa" src="modulo${i+1}.jpg" width="1280" height="720" loading="lazy" alt="Capa do ${t.split(" · ")[0]}"><h3>${t}</h3><p style="margin:0;color:#334155">${d}</p></div>`).join("");
 
 const faq = [
   ["Preciso pagar o Claude? Preciso do plano Max?", "Sim, precisa de um plano pago do Claude, porque o gratuito não inclui o Claude Code. O Pro (US$ 20/mês no site oficial) basta, e a gente ensina a trabalhar dentro do limite dele. O Max é opcional, para quem usa muito."],
@@ -377,6 +451,30 @@ const faq = [
 ];
 document.getElementById("faq").innerHTML = faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("");
 
+// ===== Imersão: barra de progresso, revelar ao rolar, números, demo da mesa =====
+const prog = document.querySelector(".prog");
+addEventListener("scroll", () => { const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, {passive:true});
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!calmo && "IntersectionObserver" in window) {
+  const alvos = document.querySelectorAll("main h2, main .card, main .ag, main .ilus, main details, .mesa, .preco, .gar, .custo");
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  alvos.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+  // números contando
+  document.querySelectorAll(".nums b").forEach(b => { const n = +b.dataset.n; let t0; b.textContent = "0";
+    const passo = t => { t0 ??= t; const p = Math.min((t - t0) / 1200, 1); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(passo); };
+    setTimeout(() => requestAnimationFrame(passo), 400); });
+  // demo da mesa: a rodada acontece na frente da pessoa
+  const mesa = document.querySelector(".mesa"), bals = mesa.querySelectorAll(".bal"), itens = mesa.querySelectorAll(".tar li"), apr = mesa.querySelector(".aprovar b");
+  const st = (li, c, t) => { const em = li.querySelector("em"); em.className = c; em.textContent = t; };
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  async function rodada() {
+    bals.forEach(b => b.classList.add("oc")); itens.forEach(li => { st(li, "n", "Na fila"); li.style.opacity = .35; }); apr.textContent = "0 itens para aprovar";
+    await espera(500); bals[0].classList.remove("oc"); await espera(1100); bals[1].classList.remove("oc"); await espera(800);
+    for (let i = 0; i < itens.length; i++) { itens[i].style.opacity = 1; st(itens[i], "a", "Trabalhando"); await espera(1300); st(itens[i], "f", "Entregue"); apr.textContent = (i + 1) + (i ? " itens" : " item") + " para aprovar"; await espera(300); }
+    await espera(4500); rodada();
+  }
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); rodada(); } }, {threshold:.4}).observe(mesa);
+}
 }
 </script>
 </body>
