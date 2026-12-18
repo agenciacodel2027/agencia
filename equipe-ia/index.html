@@ -75,7 +75,7 @@ ul.no li::before{background:#DC2626 url("data:image/svg+xml,%3Csvg xmlns='http:/
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 22px}
 summary{cursor:pointer;font-weight:700;padding:18px 0;min-height:44px}
 details[open]{border-color:var(--go)}
-details p{color:#334155}
+details p{color:var(--mut)}
 .fim{background:var(--navy);color:#E2E8F0}
 .fim h2{color:#fff}
 .fim .card{background:#111A33;border-color:#1E2A4A;color:#E2E8F0;box-shadow:none}
@@ -173,12 +173,80 @@ body{padding-bottom:78px}}
 .chip{position:absolute;background:#fff;color:var(--ink);font:700 15px Poppins,sans-serif;padding:9px 15px;border-radius:12px;box-shadow:0 14px 30px -10px #0008;white-space:nowrap}
 @media(max-width:600px){.chip{font-size:12px;padding:6px 10px}}
 @media(prefers-reduced-motion:no-preference){.chip{animation:boia 3.2s ease-in-out infinite;animation-delay:var(--d)}@keyframes boia{50%{transform:translateY(-9px) rotate(-2deg)}}}
+
+/* ===== Visual streaming (18/12): fundo escuro, pôsteres coloridos, catálogo de aulas ===== */
+:root{--bg:#0B0B10;--alt:#121219;--card:#17171F;--ink:#EDEDF2;--mut:#A3A6B4;--line:#272734;--navy:#0B0B10;--okbg:#14532D;color-scheme:dark;
+--m1:#FF3D57;--m2:#FF8A00;--m3:#E83EC8;--m4:#16C784;--m5:#2F80FF}
+a{color:#7DB4FF}
+h1 em,h2 em{color:#0B0B10}
+.card,.ag,.mesa,details,.gar{box-shadow:0 18px 40px -26px #000}
+details p,.gar p{color:#C9CBD6!important}
+.custo{background:#1A1608;border-color:#FFC53188}
+.bal.dir{background:#22222C}
+.tar .n{background:#22222C}
+.aprovar{background:#2A2208;border-color:#FFC53155}.aprovar b{color:#FFC531}
+footer{background:#08080C}
+.herobg{background:#0B0B10}
+.herobg::before{background:var(--m3);opacity:.35}.herobg::after{background:var(--m5);opacity:.35}
+.parede{position:absolute;inset:-30% -20%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:16px;transform:rotate(-9deg);opacity:.95;pointer-events:none}
+@media(max-width:700px){.parede{grid-template-columns:repeat(9,120px);inset:-10% auto auto -60%;width:max-content}}
+.parede img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block}
+.parede div{display:grid;gap:16px}
+.veu{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,#0B0B10d9 0%,#0B0B1099 55%,#0B0B1033 100%),linear-gradient(180deg,#0B0B1099,transparent 30%,transparent 70%,#0B0B10);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.parede div{animation:sobe 60s linear infinite alternate}.parede div:nth-child(even){animation-direction:alternate-reverse}@keyframes sobe{to{transform:translateY(-18%)}}}
+.catalogo{background:#0B0B10;padding:0 0 70px;overflow:hidden}
+.bill{position:relative;min-height:min(62vw,560px);display:flex;align-items:flex-end;background:#000 center/cover no-repeat;padding:0}
+.bill::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B0B10f2 0%,#0B0B10aa 40%,transparent 75%),linear-gradient(0deg,#0B0B10 0%,transparent 40%)}
+.bill .w{position:relative;width:100%;padding-bottom:56px}
+.bill .tag{display:inline-block;background:var(--m1);color:#fff;font:800 13px Poppins,sans-serif;letter-spacing:.06em;padding:6px 14px;border-radius:6px;margin-bottom:14px}
+.bill h2{text-align:left;margin:0 0 .3em;max-width:14em;font-size:clamp(30px,5vw,56px);color:#fff}.bill h2::after{display:none}
+.bill p{max-width:34em;color:#D6D8E0;font-size:18px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.play{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0B0B10;font:800 18px Poppins,sans-serif;border:0;border-radius:10px;padding:16px 26px;cursor:pointer;min-height:44px}
+.play:hover{background:#E6E6EA}.play:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.bill .btn{animation:none;padding:16px 26px;font-size:17px}
+.fila{margin-top:34px}
+.fila .cab2{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.fila h3{margin:0;font-size:22px;display:flex;align-items:center;gap:10px;color:#fff}
+.fila h3 b{background:var(--c);color:#fff;font:800 13px Poppins,sans-serif;padding:5px 11px;border-radius:6px;letter-spacing:.05em}
+.fila h3 span{font-weight:600;color:var(--mut);font-size:15px}
+.setas{display:flex;gap:8px}
+.setas button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font-size:20px;cursor:pointer}
+.setas button:hover{background:var(--c)}
+.trilha{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 22px;scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+.ep{flex:0 0 clamp(150px,19vw,200px);scroll-snap-align:start;position:relative;border-radius:10px;overflow:hidden;background:#000;text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s;border:0;padding:0;cursor:pointer;text-align:left;font:inherit}
+.ep img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px}
+.ep .tit{display:block;padding:9px 2px 0;font-size:14px;font-weight:700;line-height:1.3;color:#E6E7EE;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ep .tit small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+.ep .sel.l{right:auto;left:10px;background:var(--c)}
+.top10 .ep{flex-basis:clamp(190px,25vw,250px);padding-left:clamp(52px,7vw,80px)}
+.top10 .num{position:absolute;left:0;bottom:44px;font:800 clamp(110px,15vw,170px)/.8 Poppins,sans-serif;color:#0B0B10;-webkit-text-stroke:3px var(--c);z-index:0}
+.top10 .ep img{position:relative;z-index:1}.top10 .ep .sel{z-index:2}
+.ep{background:none;overflow:visible}
+.ep:hover,.ep:focus-visible{transform:translateY(-6px) scale(1.04);z-index:2;outline:0}
+.ep:hover img,.ep:focus-visible img{box-shadow:0 0 0 3px var(--c),0 24px 40px -14px var(--c)}
+.ep .sel{position:absolute;top:10px;right:10px;font:800 12px Poppins,sans-serif;padding:5px 10px;border-radius:6px;background:#000000c0;color:#fff;letter-spacing:.03em}
+.ep .sel.gratis{background:var(--go);color:#fff}
+.oferta{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;margin-top:30px;padding:24px 28px;border-radius:18px;background:linear-gradient(110deg,#FF3D5733,#E83EC833 40%,#2F80FF33);border:1px solid #ffffff22}
+.oferta .v2{font:800 40px/1 Poppins,sans-serif;color:#fff}.oferta .v2 small{display:block;font:600 14px Inter,sans-serif;color:#D6D8E0;margin-top:6px}
+.oferta ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:#E6E7EE;font-weight:600}
+.oferta li::before{content:"✓ ";color:var(--go)}
+.oferta .btn{animation:none}
+.fila h3 b{white-space:nowrap}
+@media(max-width:700px){.setas{display:none}.fila h3{flex-wrap:wrap;font-size:19px;gap:6px 10px}.bill .w{padding-bottom:36px}}
+dialog.tela{width:min(1100px,94vw);padding:0;border:0;border-radius:14px;background:#000;color:#fff}
+dialog.tela::backdrop{background:#000d}
+dialog.tela video{display:block;width:100%;height:auto}
+dialog.tela .fecha{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+dialog.tela .rodape{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;background:#111}
+dialog.tela .rodape .btn{animation:none;font-size:15px;padding:12px 18px}
 </style>
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
 
 <div class="herobg">
+<div class="parede" aria-hidden="true"><div><img src="capas/poster1.jpg" alt="" width="400" height="600"><img src="capas/poster2.jpg" alt="" width="400" height="600"><img src="capas/poster3.jpg" alt="" width="400" height="600"><img src="capas/poster4.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster2.jpg" alt="" width="400" height="600"><img src="capas/poster3.jpg" alt="" width="400" height="600"><img src="capas/poster4.jpg" alt="" width="400" height="600"><img src="capas/poster5.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster3.jpg" alt="" width="400" height="600"><img src="capas/poster4.jpg" alt="" width="400" height="600"><img src="capas/poster5.jpg" alt="" width="400" height="600"><img src="capas/poster1.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster4.jpg" alt="" width="400" height="600"><img src="capas/poster5.jpg" alt="" width="400" height="600"><img src="capas/poster1.jpg" alt="" width="400" height="600"><img src="capas/poster2.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster5.jpg" alt="" width="400" height="600"><img src="capas/poster1.jpg" alt="" width="400" height="600"><img src="capas/poster2.jpg" alt="" width="400" height="600"><img src="capas/poster3.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster1.jpg" alt="" width="400" height="600"><img src="capas/poster2.jpg" alt="" width="400" height="600"><img src="capas/poster3.jpg" alt="" width="400" height="600"><img src="capas/poster4.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster2.jpg" alt="" width="400" height="600"><img src="capas/poster3.jpg" alt="" width="400" height="600"><img src="capas/poster4.jpg" alt="" width="400" height="600"><img src="capas/poster5.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster3.jpg" alt="" width="400" height="600"><img src="capas/poster4.jpg" alt="" width="400" height="600"><img src="capas/poster5.jpg" alt="" width="400" height="600"><img src="capas/poster1.jpg" alt="" width="400" height="600"></div><div><img src="capas/poster4.jpg" alt="" width="400" height="600"><img src="capas/poster5.jpg" alt="" width="400" height="600"><img src="capas/poster1.jpg" alt="" width="400" height="600"><img src="capas/poster2.jpg" alt="" width="400" height="600"></div></div><div class="veu" aria-hidden="true"></div>
 <header class="top">
   <a class="logo" href="#"><span class="m" aria-hidden="true">IA</span>Equipe IA <b>Pronta</b></a>
   <a href="#preco" class="mini" style="margin:0">Ver preço</a>
@@ -292,16 +360,27 @@ body{padding-bottom:78px}}
     <div class="bn"><span class="tag">BÔNUS 2</span><span class="ic">✅</span><h3>Checklist "Do zero ao produto no ar"</h3><p>Cada etapa para marcar como feita, da ideia ao link de venda.</p><span class="gratis">Incluído</span></div>
     <div class="bn"><span class="tag">BÔNUS 3</span><span class="ic">🔄</span><h3>12 meses de atualizações</h3><p>Quando o Claude mudar algo importante, o kit é atualizado e você recebe.</p><span class="gratis">Incluído</span></div>
   </div>
-  <h3 style="margin-top:48px">As aulas, módulo a módulo</h3>
-  <p style="color:var(--mut)">Vídeos curtos em tela gravada com narração. Você vê exatamente onde clicar.</p>
-  <div class="amostra">
-    <video controls preload="none" playsinline poster="aula-amostra.jpg" width="1280" height="720"><source src="aula-amostra.mp4" type="video/mp4">Seu navegador não abre o vídeo.</video>
-    <p class="leg"><b>AULA DE AMOSTRA</b> Aula 1.1 · Qual plano do Claude assinar (2 min). Assista antes de comprar: é assim que todas as aulas são.</p>
-  </div>
-  <p class="card" style="border-left:4px solid var(--acc)"><strong>Aviso honesto:</strong> o kit, o guia de instalação e os bônus são liberados na hora da compra. As aulas em vídeo estão em produção e serão liberadas na área de membros até <strong id="data-aulas">31/01/2027</strong>. Você é avisado por e-mail a cada módulo novo.</p>
-  <div class="grid" id="modulos"></div>
-  <p class="c" style="margin-top:32px"><a class="btn comprar" href="#preco">Quero minha equipe agora · R$ 47,90</a></p>
 </div></section>
+
+<section class="catalogo" id="aulas">
+  <div class="bill" style="background-image:url(capas/bill.jpg)"><div class="w">
+    <span class="tag">AULA GRÁTIS</span>
+    <h2>Escolha a aula. Aperte o play. Faça junto.</h2>
+    <p>32 aulas curtas, de até 2min30 cada, em 5 módulos. Tela gravada com narração: você vê exatamente onde clicar. Assista agora a Aula 1.1 de graça.</p>
+    <div class="acoes"><button class="play" type="button" data-play>▶ Assistir grátis</button><a class="btn comprar" href="#preco">Liberar todas · R$ 47,90</a></div>
+  </div></div>
+  <div class="w">
+    <div id="filas"></div>
+    <div class="oferta">
+      <div class="v2">R$ 47,90<small>pagamento único · Pix, cartão ou boleto</small></div>
+      <ul><li>32 aulas curtas</li><li>16 agentes prontos</li><li>3 bônus</li><li>Garantia de 7 dias</li></ul>
+      <a class="btn comprar" href="#preco">Quero minha equipe agora</a>
+    </div>
+  <p class="card" style="margin-top:22px;border-left:4px solid var(--acc)"><strong>Aviso honesto:</strong> o kit, o guia de instalação e os bônus são liberados na hora da compra. As aulas em vídeo estão em produção e serão liberadas na área de membros até <strong id="data-aulas">31/01/2027</strong>. Você é avisado por e-mail a cada módulo novo.</p>
+  </div>
+</section>
+<dialog class="tela" id="tela"><button class="fecha" type="button" aria-label="Fechar">✕</button><video controls playsinline preload="none" poster="capas/ep-1.1.jpg" width="1280" height="720"><source src="aula-amostra.mp4" type="video/mp4"></video>
+  <div class="rodape"><span><b>Aula 1.1 · Qual plano do Claude assinar.</b> As outras 31 são liberadas na compra.</span><a class="btn comprar" href="#preco">Liberar todas · R$ 47,90</a></div></dialog>
 
 <section class="alt"><div class="w"><img class="ilus" src="paraquem.svg" width="1040" height="330" loading="lazy" alt="Para quem é: infoprodutor iniciante, social media ou freelancer, pequena agência e quem cria conteúdo sem aparecer"></div><div class="w duas">
   <div>
@@ -400,7 +479,6 @@ body{padding-bottom:78px}}
 {
 // Link do checkout da Kiwify: colar aqui quando o produto estiver cadastrado.
 const CHECKOUT = "https://pay.kiwify.com.br/tn3gkEN";
-if (CHECKOUT) document.querySelectorAll(".comprar").forEach(a => a.href = CHECKOUT);
 
 const passos = [
   ["Você preenche a ficha do seu negócio uma vez.", "O diretor faz uma pergunta de cada vez: o que você vende, para quem, como você fala. Isso vai para o painel."],
@@ -408,7 +486,7 @@ const passos = [
   ["O diretor divide o trabalho.", "Cada especialista faz a sua parte, na ordem certa, e entrega numa pasta própria."],
   ["Você revisa e aprova.", "Nada é publicado, enviado ou pago pela equipe. Ela prepara; você decide."]
 ];
-document.getElementById("passos").innerHTML = passos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:#334155">${d}</p></div>`).join("");
+document.getElementById("passos").innerHTML = passos.map(([t, d]) => `<div class="card"><h3>${t}</h3><p style="margin:0;color:var(--mut)">${d}</p></div>`).join("");
 
 const time = [
   ["Diretor", "Recebe o seu pedido, divide em tarefas, coordena e resume o que precisa da sua aprovação"],
@@ -438,7 +516,28 @@ const modulos = [
   ["Módulo 4 · Vender", "Página de vendas, cadastro na Kiwify ou Hotmart, funil perpétuo, lançamento simples e scripts de direct."],
   ["Módulo 5 · Rotina de 30 minutos", "Como pedir, revisar, aprovar e medir com o diretor, sem virar refém da ferramenta."]
 ];
-document.getElementById("modulos").innerHTML = modulos.map(([t, d], i) => `<div class="card"><img class="capa" src="modulo${i+1}.jpg" width="1280" height="720" loading="lazy" alt="Capa do ${t.split(" · ")[0]}"><h3>${t}</h3><p style="margin:0;color:#334155">${d}</p></div>`).join("");
+const aulas = [
+ [1,"Instalação do zero",[["1.0","Boas-vindas: o que você vai montar"],["1.1","Qual plano do Claude assinar"],["1.2","Baixar e colocar a pasta no lugar certo"],["1.3A","Abrir o Claude Code pelo aplicativo"],["1.3B","Plano B: instalar pelo terminal no Windows"],["1.3C","Plano B: instalar pelo terminal no Mac"],["1.4","Conferir se a equipe está lá"],["1.5","O primeiro comando"],["1.6","Como trabalhar dentro do limite do plano Pro"],["1.7","Deu erro? Os problemas mais comuns"]]],
+ [2,"Primeira rodada com o Meu Negócio",[["2.1","O painel e a ficha Meu Negócio"],["2.2","Preenchendo o Meu Negócio com o Diretor"],["2.3","Montar a rodada 1 e aprovar o plano"],["2.4","Pesquisador: público, dores e concorrentes"],["2.5","Estrategista de oferta: escolher a sua oferta"],["2.6","Copywriter: o rascunho da página de vendas"],["2.7","Revisar, pedir ajustes e fechar a rodada"]]],
+ [3,"Conteúdo sem aparecer",[["3.1","Configure como você aparece"],["3.2","Roteiros de reels sem rosto"],["3.3","Carrosséis e legendas"],["3.4","Vídeo com narração por IA"],["3.5","O lote da semana: calendário"]]],
+ [4,"Vender",[["4.1","Página de vendas: do rascunho à versão final"],["4.2","Cadastro do produto na Kiwify ou Hotmart"],["4.3","Funil perpétuo simples"],["4.4","Lançamento simples"],["4.5","Scripts de direct e objeções"]]],
+ [5,"Rotina semanal de 30 minutos",[["5.1","A rotina de 30 minutos em 4 blocos"],["5.2","Medir: números reais com o analista"],["5.3","Revisar e decidir"],["5.4","Pedir a próxima rodada"],["5.5","Retomar de onde parou"]]]
+];
+const card = (m, id, t, n) => {
+  const dentro = `${n ? `<span class="num">${n}</span>` : ""}<img src="capas/ep-${id}-poster.jpg" width="360" height="540" loading="lazy" alt="Aula ${id}: ${t}">${id === "1.1" ? `<span class="sel gratis">▶ GRÁTIS</span>` : `<span class="sel">🔒</span>`}<span class="tit">${t}<small>${id === "1.1" ? "Assista agora, de graça" : "Liberada na compra"}</small></span>`;
+  return id === "1.1" ? `<button class="ep" type="button" data-play style="--c:var(--m${m})">${dentro}</button>` : `<a class="ep comprar" href="#preco" style="--c:var(--m${m})">${dentro}</a>`;
+};
+const comece = [["1.0",1],["1.1",1],["1.2",1],["1.3A",1],["2.2",2],["2.5",2],["3.2",3],["4.1",4],["5.1",5]];
+const nomeDe = id => aulas.flatMap(([m, , eps]) => eps).find(([i]) => i === id)[1];
+document.getElementById("filas").innerHTML = `<div class="fila top10" style="--c:var(--acc)"><div class="cab2"><h3><b style="background:var(--acc);color:#0B0B10">COMECE POR AQUI</b>O caminho mais rápido até a sua primeira oferta</h3><div class="setas"><button type="button" aria-label="Voltar" data-dir="-1">‹</button><button type="button" aria-label="Avançar" data-dir="1">›</button></div></div><div class="trilha">${comece.map(([id, m], i) => card(m, id, nomeDe(id), i + 1)).join("")}</div></div>` + aulas.map(([m, nome, eps]) => `<div class="fila" style="--c:var(--m${m})"><div class="cab2"><h3><b>MÓDULO ${m}</b>${nome} <span>${eps.length} aulas</span></h3><div class="setas"><button type="button" aria-label="Voltar" data-dir="-1">‹</button><button type="button" aria-label="Avançar" data-dir="1">›</button></div></div><div class="trilha">${eps.map(([id, t]) => card(m, id, t)).join("")}</div></div>`).join("");
+document.querySelectorAll(".fila .setas button").forEach(b => b.addEventListener("click", () => { const t = b.closest(".fila").querySelector(".trilha"); t.scrollBy({left: b.dataset.dir * t.clientWidth * 0.85, behavior: "smooth"}); }));
+document.querySelectorAll(".trilha").forEach(t => t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); t.scrollBy({left: (e.key === "ArrowRight" ? 1 : -1) * t.clientWidth * 0.85, behavior: "smooth"}); } }));
+const tela = document.getElementById("tela"), vid = tela.querySelector("video");
+document.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () => { if (tela.showModal) tela.showModal(); else tela.setAttribute("open", ""); vid.play().catch(() => {}); }));
+const fechar = () => { vid.pause(); tela.close ? tela.close() : tela.removeAttribute("open"); };
+tela.querySelector(".fecha").addEventListener("click", fechar);
+tela.addEventListener("click", e => { if (e.target === tela) fechar(); });
+tela.addEventListener("close", () => vid.pause());
 
 const faq = [
   ["Preciso pagar o Claude? Preciso do plano Max?", "Sim, precisa de um plano pago do Claude, porque o gratuito não inclui o Claude Code. O Pro (US$ 20/mês no site oficial) basta, e a gente ensina a trabalhar dentro do limite dele. O Max é opcional, para quem usa muito."],
@@ -458,6 +557,8 @@ const faq = [
   ["Posso usar para atender clientes da minha agência?", "Sim. Você pode prestar serviço para clientes usando os agentes. Só não pode revender, compartilhar ou repassar os arquivos do kit."]
 ];
 document.getElementById("faq").innerHTML = faq.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("");
+
+if (CHECKOUT) document.querySelectorAll(".comprar").forEach(a => a.href = CHECKOUT);
 
 // ===== Imersão: barra de progresso, revelar ao rolar, números, demo da mesa =====
 const prog = document.querySelector(".prog");
