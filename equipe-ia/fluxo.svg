@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 300" role="img" aria-label="Como funciona: você pede, o diretor divide o trabalho, os especialistas fazem cada parte e você aprova">
+<defs><marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94A3B8"/></marker></defs>
+<rect width="1040" height="300" rx="28" fill="#0A0F1F"/>
+<g font-family="Poppins,Arial" text-anchor="middle">
+<circle cx="120" cy="130" r="56" fill="#1E293B" stroke="#FFC531" stroke-width="3"/>
+<circle cx="120" cy="112" r="18" fill="#F4C7A1"/><path d="M88 162c4-24 18-34 32-34s28 10 32 34z" fill="#16A34A"/>
+<text x="120" y="222" font-weight="800" font-size="20" fill="#fff">Você pede</text>
+<text x="120" y="248" font-family="Inter,Arial" font-size="15" fill="#94A3B8">"monta minha oferta"</text>
+<line x1="190" y1="130" x2="300" y2="130" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#s)"/>
+<circle cx="370" cy="130" r="60" fill="#FFC531"/>
+<path d="M370 96l10 26 26 8-26 8-10 26-10-26-26-8 26-8z" fill="#0A0F1F"/>
+<text x="370" y="222" font-weight="800" font-size="20" fill="#fff">O diretor divide</text>
+<text x="370" y="248" font-family="Inter,Arial" font-size="15" fill="#94A3B8">lê o painel do seu negócio</text>
+<line x1="440" y1="130" x2="520" y2="130" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#s)"/>
+<g font-weight="800" font-size="14">
+<rect x="540" y="44" width="150" height="40" rx="10" fill="#1E293B"/><text x="615" y="70" fill="#E2E8F0">Pesquisador ✓</text>
+<rect x="540" y="94" width="150" height="40" rx="10" fill="#1E293B"/><text x="615" y="120" fill="#E2E8F0">Oferta ✓</text>
+<rect x="540" y="144" width="150" height="40" rx="10" fill="#1E293B"/><text x="615" y="170" fill="#E2E8F0">Copywriter ✓</text>
+<rect x="540" y="194" width="150" height="40" rx="10" fill="#1E293B"/><text x="615" y="220" fill="#E2E8F0">Roteirista ✓</text>
+</g>
+<text x="615" y="266" font-weight="800" font-size="20" fill="#fff">Cada um faz a sua parte</text>
+<line x1="706" y1="130" x2="800" y2="130" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#s)"/>
+<circle cx="890" cy="130" r="60" fill="#16A34A"/>
+<path d="M862 132l20 20 38-42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="890" y="222" font-weight="800" font-size="20" fill="#fff">Você aprova</text>
+<text x="890" y="248" font-family="Inter,Arial" font-size="15" fill="#94A3B8">nada sai sem você</text>
+</g>
+</svg>
