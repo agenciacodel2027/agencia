@@ -328,3 +328,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .ia-direto:hover{text-decoration:underline}
 
 .marca span b{font-weight:800;color:#0E9F8E}
+
+.nossos{margin-top:44px}.nossos h3{font:700 24px/1.2 "Sora";letter-spacing:-.02em;margin:0 0 18px}
+.nossos-grade{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nossos a{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao);color:var(--cinza);text-decoration:none;line-height:1.4}
+.nossos a:hover{border-color:var(--brasa)}.nossos img{border-radius:16px;flex:none}.nossos b{display:block;color:var(--tinta);font:700 19px "Sora"}
+@media(max-width:700px){.nossos-grade{grid-template-columns:1fr}}
