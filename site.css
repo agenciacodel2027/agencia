@@ -201,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .ico{width:30px;height:30px;color:var(--brasa);margin-bottom:4px}
 .sol.grande:first-child .ico,.sol.escura .ico{color:#fff}
 @media (max-width:960px){
-  .marcas-grade{grid-template-columns:1fr 1fr}
+  .marcas-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marca-tile:nth-child(4n){border-right:1px solid var(--linha)}
   .marca-tile:nth-child(2n){border-right:0}
   .marca-tile:nth-last-child(-n+4){border-bottom:1px solid var(--linha)}
@@ -235,6 +235,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .marca-tile .mono.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .marca-tile:hover .mono.logo{filter:none;box-shadow:0 10px 24px -14px rgba(11,30,63,.55)}
 .marca-tile .mono:not(.logo){width:64px;height:64px;border-radius:16px;font-size:18px}
+.marca-tile > div{min-width:0;overflow-wrap:break-word}
+@media (max-width:560px){.marca-tile{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 14px}.marca-tile small{display:block;margin-top:4px;font-size:11px;line-height:1.4;letter-spacing:.03em}}
 
 /* gatilhos e pertencimento */
 .hero{position:relative;isolation:isolate}
