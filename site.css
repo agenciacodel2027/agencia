@@ -326,3 +326,5 @@ nav a,.btn{white-space:nowrap}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--brasa);outline-offset:3px;border-radius:8px}
 .ia-direto{align-self:flex-start;font-size:14px;font-weight:600;color:#1D4ED8;text-decoration:none;padding:2px 4px}
 .ia-direto:hover{text-decoration:underline}
+
+.marca span b{font-weight:800;color:#0E9F8E}

@@ -1,6 +1,6 @@
 // Dados da agência usados pelo site e pela plataforma. Mude aqui e suba de novo.
 window.AG = {
-  nome: "Agência",
+  nome: "Agência Gestão e Tecnologia",
   razao: "AGENCIA GESTAO E TECNOLOGIA LTDA",
   cnpj: "70.626.799/0001-01",
   cidade: "Coromandel · MG",
@@ -9,5 +9,5 @@ window.AG = {
   // WhatsApp com DDI e DDD, só números. Ex.: "5534999999999". Vazio = PENDENTE.
   whatsapp: "5534997211050",
   email: "",
-  instagram: "@agenciacoro"
+  instagram: "@agenciatecbr"
 };
