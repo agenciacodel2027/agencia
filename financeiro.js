@@ -23,7 +23,7 @@
     ];
     d.pedidos = d.pedidos || [];
     d.faturas = d.faturas || [];
-    d.empresa = Object.assign({ razao: "AGENCIA GESTAO E TECNOLOGIA LTDA", fantasia: "Agência Coro", cnpj: "70.626.799/0001-01", endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112", favRazao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", favCnpj: "34.636.073/0001-96", whats: "(34) 99721-1050", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", banco: "461 · Asaas Gestão Financeira IP S.A.", agencia: "0001", conta: "8390070-4", tipoConta: "Conta de pagamento", diaNf: "5", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
+    d.empresa = Object.assign({ razao: "AGENCIA GESTAO E TECNOLOGIA LTDA", fantasia: "Agência Coro", cnpj: "70.626.799/0001-01", endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112", favRazao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", favCnpj: "34.636.073/0001-96", whats: "(34) 92004-3717", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", banco: "461 · Asaas Gestão Financeira IP S.A.", agencia: "0001", conta: "8390070-4", tipoConta: "Conta de pagamento", diaNf: "5", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     // 08/12/2026: a chave PIX da agência é o CNPJ (confirmado por ele)
     if (!d.pixCnpj) { d.pixCnpj = 1; if (!d.empresa.pix) d.empresa.pix = "34.636.073/0001-96"; }
     // 14/12/2026: a empresa passou a ser a AGENCIA GESTAO E TECNOLOGIA LTDA (CNPJ 70.626.799/0001-01) em contratos, faturas e documentos.

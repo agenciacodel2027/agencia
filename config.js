@@ -7,7 +7,7 @@ window.AG = {
   endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel, MG · CEP 38553-112",
   desde: 2019,
   // WhatsApp com DDI e DDD, só números. Ex.: "5534999999999". Vazio = PENDENTE.
-  whatsapp: "5534997211050",
+  whatsapp: "5534920043717",
   email: "",
   instagram: "@agenciatecbr"
 };
