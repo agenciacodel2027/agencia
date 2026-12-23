@@ -396,7 +396,7 @@
       "<table><tr><th>Descrição</th><th>Vencimento</th><th class=v>Valor</th></tr><tr><td><b>" + esc(f.desc) + "</b></td><td>" + dataBR(f.venc) + "</td><td class=v><b>" + brl(f.valor) + '</b></td></tr><tr class="tot"><td colspan=2 class=v>VALOR DESTA FATURA</td><td class=v>' + brl(f.valor) + "</td></tr></table>" +
       (f.paga ? '<p><span class="sel">PAGA em ' + dataBR(f.paga) + (f.forma ? " · " + esc(f.forma) : "") + "</span></p>" : "") +
       (prox.length ? "<h2>Próximas cobranças</h2><table><tr><th>Descrição</th><th>Vencimento</th><th class=v>Valor</th></tr>" + prox.map(x => "<tr><td>" + esc(x.desc) + "</td><td>" + dataBR(x.venc) + "</td><td class=v>" + brl(x.valor) + "</td></tr>").join("") + "</table>" : "") +
-      (f.paga ? "" : '<h2>Como pagar</h2><div class="caixa">PIX · chave: <b>' + (esc(e.pix) || "________________________") + "</b><br>Favorecido: " + esc(e.favRazao || e.razao) + " · CNPJ " + esc(e.favCnpj || e.cnpj) + "<br>Envie o comprovante pelo WhatsApp " + esc(e.whats) + ". A Nota Fiscal de Serviço eletrônica (NFS-e) é emitida pela Prefeitura de " + esc(e.municipio) + " após o pagamento.</div>") +
+      (f.paga ? "" : '<h2>Como pagar</h2><div class="caixa">PIX · chave: <b>' + (esc(e.pix) || "________________________") + "</b><br>Favorecido: " + esc(e.favRazao || e.razao) + " · CNPJ " + esc(e.favCnpj || e.cnpj) + (e.conta ? "<br>Depósito ou TED · " + esc(e.banco) + " · Agência <b>" + esc(e.agencia) + "</b> · Conta <b>" + esc(e.conta) + "</b>" : "") + "<br>Envie o comprovante pelo WhatsApp " + esc(e.whats) + ". A Nota Fiscal de Serviço eletrônica (NFS-e) é emitida pela Prefeitura de " + esc(e.municipio) + " após o pagamento.</div>") +
       '<p class="pe">Atraso: multa de 2%, juros de 1% ao mês e correção pelo IPCA, conforme o contrato. Esta fatura não substitui a nota fiscal.</p>');
   }
   function imprimirRecibo(f) {
@@ -512,7 +512,7 @@
     const c = P.cli(p.clienteId);
     let tela = $("#contrato-tela"); if (tela) tela.remove();
     tela = document.createElement("div"); tela.id = "contrato-tela";
-    tela.innerHTML = '<div class="ct-barra"><b>Contrato · ' + esc(c.empresa || c.nome) + ' · pedido ' + esc(p.numero) + '</b><span class="sub">Clique no texto para mudar o que quiser.</span><button class="btn gov" id="ct-gov">Assinar no gov.br</button><button class="btn claro" id="ct-pdf">Imprimir / PDF</button><button class="btn claro" id="ct-salvar">Salvar o texto</button><button class="btn claro" id="ct-fechar">Fechar</button></div><iframe id="ct-doc" title="Contrato"></iframe>';
+    tela.innerHTML = '<div class="ct-barra"><b>Contrato · ' + esc(c.empresa || c.nome) + ' · pedido ' + esc(p.numero) + '</b><span class="sub">Clique no texto para mudar o que quiser.</span><button class="btn gov" id="ct-gov">Assinar</button><button class="btn claro" id="ct-pdf">Imprimir / PDF</button><button class="btn claro" id="ct-salvar">Salvar o texto</button><button class="btn claro" id="ct-fechar">Fechar</button></div><iframe id="ct-doc" title="Contrato"></iframe>';
     document.body.appendChild(tela);
     const f = $("#ct-doc"), doc = f.contentWindow.document;
     doc.open(); doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Contrato</title><style>' + CSS_CONTRATO + CSS_PAG + "@media screen{body{max-width:180mm;margin:12mm auto;padding:16mm 18mm;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.12)}html{background:#eef0f4}}</style></head><body>" + topoContrato() + "<main id=\"txt\" contenteditable=\"true\" spellcheck=\"true\">" + (p.contratoHtml || montarContrato(p)) + "</main></body></html>"); doc.close();
@@ -533,13 +533,13 @@
       guardar();
       let g = $("#ct-gov-passos", tela); if (g) g.remove();
       g = document.createElement("div"); g.id = "ct-gov-passos";
-      g.innerHTML = '<div class="gp-caixa" role="dialog" aria-label="Assinar no gov.br"><button class="x" id="gp-x" title="Fechar">×</button><h3>Assinar no gov.br</h3>' +
+      g.innerHTML = '<div class="gp-caixa" role="dialog" aria-label="Assinar o contrato"><button class="x" id="gp-x" title="Fechar">×</button><h3>Assinar o contrato</h3>' +
         '<div id="gp-robo" class="gp-robo">Procurando o robô de assinatura neste computador…</div>' +
-        '<details id="gp-mao" open><summary>Fazer à mão</summary><ol><li><b>Salve o PDF.</b> Na janela que abrir, escolha <b>"Salvar como PDF"</b>. O nome já vem pronto: <i>' + esc(nomePdf) + '.pdf</i><br><button class="btn" id="gp-pdf">1. Salvar o PDF</button></li>' +
+        '<details id="gp-mao" open><summary>Fazer à mão, pelo gov.br</summary><ol><li><b>Salve o PDF.</b> Na janela que abrir, escolha <b>"Salvar como PDF"</b>. O nome já vem pronto: <i>' + esc(nomePdf) + '.pdf</i><br><button class="btn" id="gp-pdf">1. Salvar o PDF</button></li>' +
         '<li><b>Abra o assinador</b> e entre com a sua conta gov.br (prata ou ouro).<br><a class="btn" id="gp-abrir" href="https://assinador.iti.br/" target="_blank" rel="noopener">2. Abrir o assinador gov.br ↗</a></li>' +
         '<li>Envie o PDF que você salvou, <b>clique na linha da CONTRATADA</b> para pôr a assinatura e confirme o código que chega no celular.</li>' +
         '<li>Baixe o PDF assinado e mande para o cliente. Ele assina pelo gov.br dele, na linha da CONTRATANTE, e devolve.</li></ol></details>' +
-        '<p class="sub">O login e o código são só seus: o painel não guarda nem vê a sua senha do gov.br.</p></div>';
+        '<p class="sub">O painel não guarda nem vê a senha do seu certificado ou do gov.br.</p></div>';
       tela.appendChild(g);
       $("#gp-x", g).onclick = () => g.remove();
       g.onclick = ev => { if (ev.target === g) g.remove(); };
@@ -553,31 +553,37 @@
     function roboAssinatura(g) {
       const caixa = $("#gp-robo", g);
       const espera = (ms, pr) => Promise.race([pr, new Promise((_, n) => setTimeout(() => n(new Error("tempo")), ms))]);
-      espera(1500, fetch(ROBO + "/ping").then(r => r.json())).then(() => {
+      espera(1500, fetch(ROBO + "/ping").then(r => r.json())).then(pg => {
+        const cert = (pg.versao || 0) >= 2;
         $("#gp-mao", g).open = false;
         caixa.classList.add("ligado");
-        caixa.innerHTML = '<b>🤖 Robô de assinatura ligado</b><p>Ele monta o PDF, abre o gov.br, põe a sua assinatura na linha da CONTRATADA e guarda o contrato assinado na pasta do cliente. Você só entra no gov.br e digita o código.</p><button class="btn gov" id="gp-robo-ir">Assinar com o robô</button><p class="gp-msg" id="gp-robo-msg"></p>';
-        $("#gp-robo-ir", g).onclick = ev => {
+        caixa.innerHTML = '<b>🤖 Robô de assinatura ligado</b><p>' + (cert ? 'Ele monta o PDF, assina na linha da CONTRATADA com o certificado digital deste computador e guarda na pasta do cliente. Antes de assinar, abre uma janela do Windows para você confirmar.</p><button class="btn gov" data-robo="certificado">Assinar com meu certificado</button> <button class="btn claro" data-robo="gov">Usar o gov.br</button>' : 'Ele monta o PDF e abre o gov.br. Você entra, assina e digita o código.</p><button class="btn gov" data-robo="gov">Assinar com o robô</button>') + '<p class="gp-msg" id="gp-robo-msg"></p>';
+        $$("[data-robo]", g).forEach(bot => bot.onclick = ev => {
           guardar();
-          const bt = ev.currentTarget, msg = $("#gp-robo-msg", g);
-          bt.disabled = true; msg.textContent = "Mandando o contrato para o robô…";
+          const bt = ev.currentTarget, metodo = bt.dataset.robo, msg = $("#gp-robo-msg", g), trava = v => $$("[data-robo]", g).forEach(x => x.disabled = v);
+          trava(true); msg.textContent = "Mandando o contrato para o robô…";
           const html = "<!DOCTYPE html>" + doc.documentElement.outerHTML.replace(/ contenteditable="true"/g, "");
-          fetch(ROBO + "/assinar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nome: nomePdf, cliente: c.empresa || c.nome, html }) })
+          fetch(ROBO + "/assinar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nome: nomePdf, cliente: c.empresa || c.nome, html, metodo: metodo === "certificado" ? metodo : "" }) })
             .then(r => r.json()).then(j => {
               if (!j.id) throw new Error(j.erro || "o robô recusou");
               const ver = () => fetch(ROBO + "/status?id=" + j.id).then(r => r.json()).then(s => {
                 msg.textContent = s.msg || "";
                 if (!s.fim) return setTimeout(ver, 2000);
-                bt.disabled = false;
-                if (s.ok) {
+                trava(false);
+                if (s.ok && s.assinado) {
+                  p.contratoMetodo = "certificado"; P.salvar();
+                  msg.textContent = "✅ Assinado com o seu certificado e guardado na pasta do cliente. Abrindo o envio para o cliente…";
+                  setTimeout(() => { guardar(); tela.remove(); if (window.AGCtr && window.AGCtr.vigiar) window.AGCtr.vigiar(p); }, 1800);
+                } else if (s.ok) {
+                  p.contratoMetodo = "gov"; P.salvar();
                   msg.innerHTML = "✅ O assinador abriu no seu navegador e o PDF está selecionado na pasta" + (s.pagina ? " (a linha da CONTRATADA fica na página " + s.pagina + ")" : "") + ".<br>Entre no gov.br, arraste o PDF, assine e clique em <b>Baixar arquivo</b>. Quando o PDF assinado chegar, o painel marca sozinho e abre o envio para o cliente.";
                   bt.textContent = "Abrir de novo";
                   if (window.AGCtr && window.AGCtr.vigiar) window.AGCtr.vigiar(p);
                 }
               }).catch(() => setTimeout(ver, 3000));
               ver();
-            }).catch(e => { bt.disabled = false; msg.textContent = "Não deu: " + e.message + ". Faça à mão pelos passos abaixo."; $("#gp-mao", g).open = true; });
-        };
+            }).catch(e => { trava(false); msg.textContent = "Não deu: " + e.message + ". Faça à mão pelos passos abaixo."; $("#gp-mao", g).open = true; });
+        });
       }).catch(() => {
         caixa.innerHTML = "O robô de assinatura não está ligado neste aparelho (ele só roda no computador da agência). Siga os passos abaixo.";
       });
@@ -606,6 +612,15 @@
   $("#busca-ped").oninput = desenhar; $("#busca-fat").oninput = desenhar;
   $$("[data-emp]").forEach(inp => inp.onchange = () => { garantir().empresa[inp.dataset.emp] = inp.value.trim(); P.salvar(); toast("Dados da agência salvos."); });
   $$("[data-ir]").forEach(b => b.onclick = () => irPara(b.dataset.ir));
+
+  // A conta do banco fica no computador da agência (robo-assinatura/empresa.json), nunca neste código, que é público.
+  // O robô de assinatura passa para o painel; conta mudada lá entra sozinha aqui uma vez.
+  fetch("http://127.0.0.1:8830/empresa").then(r => r.json()).then(j => {
+    const d = garantir(), k = [j.banco, j.agencia, j.conta].join("|");
+    if (!j.ok || !j.conta || d.contaRobo === k) return;
+    d.contaRobo = k; Object.assign(d.empresa, { banco: j.banco || "", agencia: j.agencia || "", conta: j.conta, tipoConta: j.tipoConta || "" });
+    P.salvar();
+  }).catch(() => {});
 
   window.AGF = { desenhar, abrirFatura, editarPedido, escolherContrato, editorContrato, imprimirRelacao, totalPedido };
   desenhar();

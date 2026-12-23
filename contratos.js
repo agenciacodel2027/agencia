@@ -17,7 +17,7 @@
   const nome = p => { const c = P.cli(p.clienteId) || {}; return c.empresa || c.nome || "Cliente"; };
   const FASES = [
     ["gerar", "1 · Contratos a serem gerados", "Pedidos aprovados que ainda não têm contrato.", "Nenhum contrato para gerar."],
-    ["assinar", "2 · Falta eu assinar", "Contrato pronto: assine pelo gov.br.", "Nada para você assinar."],
+    ["assinar", "2 · Falta eu assinar", "Contrato pronto: assine com o seu certificado digital ou pelo gov.br.", "Nada para você assinar."],
     ["mandar", "3 · Mandar ao cliente assinar", "Já assinados por você: mande por WhatsApp, e-mail ou imprima para assinar à mão.", "Nada para mandar."],
     ["esperando", "4 · Esperando o cliente devolver", "Quando o cliente mandar o PDF assinado, baixe para o computador: o robô arquivista guarda na pasta dele e o painel marca sozinho.", "Ninguém devendo assinatura."],
     ["pronto", "5 · Assinados pelos dois (arquivados)", "Contrato completo, guardado na pasta do cliente (03 CONTRATO).", "Nenhum contrato completo ainda."]
@@ -58,7 +58,7 @@
       (p.contratoAssinado ? " · completo em " + dataBR(p.contratoAssinado) : "");
     const acoes = {
       gerar: B("gerar", "Gerar contrato", "") + B("pedido", "Ver pedido"),
-      assinar: B("gov", "Assinar no gov.br", "gov") + B("abrir", "Abrir") + B("rel", "Pagamentos"),
+      assinar: B("gov", "Assinar", "gov") + B("abrir", "Abrir") + B("rel", "Pagamentos"),
       mandar: B("enviar", "Mandar ao cliente", "gov") + B("pasta", "Abrir a pasta") + B("abrir", "Abrir"),
       esperando: B("conferir", "O cliente devolveu? Conferir", "gov") + B("enviar", "Mandar de novo") + B("pasta", "Abrir a pasta") + B("feito", "Marcar como assinado pelos dois"),
       pronto: B("pasta", "Abrir o contrato assinado", "") + B("rel", "Pagamentos")
@@ -125,7 +125,7 @@
     const prox = (p.parcelas || []).slice().sort((a, b) => (a.venc || "").localeCompare(b.venc || ""))[0];
     const texto = saudacao + ", " + primeiro + "! Tudo bem?\n\n" +
       "Aqui é o " + quem + ", da " + (e.fantasia || "Agência") + ". Conforme combinamos, segue em anexo o Contrato de Prestação de Serviços nº " + p.numero + ", referente aos serviços de " + objeto +(c.empresa ? " da " + c.empresa : "") + "." +
-      (assinadoPorMim ? " O documento já está assinado digitalmente por nós, pelo gov.br." : "") + "\n\n" +
+      (assinadoPorMim ? " O documento já está assinado digitalmente por nós" + (p.contratoMetodo === "certificado" ? ", com certificado digital ICP-Brasil" : ", pelo gov.br") + "." : "") + "\n\n" +
       "Para darmos andamento, precisamos que você assine o contrato e nos mande de volta. É simples e gratuito (leva cerca de 2 minutos):\n" +
       "1. Acesse assinador.iti.br e entre com a sua conta gov.br;\n" +
       "2. Envie o PDF do contrato e clique sobre a linha \"CONTRATANTE\" para posicionar a sua assinatura;\n" +
