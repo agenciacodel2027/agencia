@@ -23,7 +23,7 @@
     ];
     d.pedidos = d.pedidos || [];
     d.faturas = d.faturas || [];
-    d.empresa = Object.assign({ razao: "AGENCIA GESTAO E TECNOLOGIA LTDA", fantasia: "Agência Coro", cnpj: "70.626.799/0001-01", endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112", favRazao: "", favCnpj: "", whats: "(34) 92004-3717", site: "agenciacoro.com.br", pix: "70.626.799/0001-01", banco: "", agencia: "", conta: "", tipoConta: "", diaNf: "5", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
+    d.empresa = Object.assign({ razao: "AGENCIA GESTAO E TECNOLOGIA LTDA", fantasia: "AGENCIATECBR", cnpj: "70.626.799/0001-01", endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112", favRazao: "", favCnpj: "", whats: "(34) 92004-3717", site: "@agenciatecbr", pix: "70.626.799/0001-01", banco: "", agencia: "", conta: "", tipoConta: "", diaNf: "5", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     // 08/12/2026: a chave PIX da agência é o CNPJ (confirmado por ele)
     if (!d.pixCnpj) { d.pixCnpj = 1; if (!d.empresa.pix) d.empresa.pix = "70.626.799/0001-01"; }
     // 14/12/2026: a empresa passou a ser a AGENCIA GESTAO E TECNOLOGIA LTDA (CNPJ 70.626.799/0001-01) em contratos, faturas e documentos.
@@ -46,6 +46,7 @@
       setTimeout(() => P.salvar(), 0);
     }
     refazerNovaKasa2312(d);
+    trocarMarcaTecbr(d);
     return d;
   }
 
@@ -159,6 +160,27 @@
     if (p.contratoHtml) p.contratoHtmlAntigo = p.contratoHtml;
     ["contratoEnviado", "contratoAssinado", "contratoAssinadoEu", "contratoArquivo", "contratoGov"].forEach(k => delete p[k]);
     p.contratoHtml = montarContrato(p); p.contratoEm = "2026-12-23"; p.contratoEtapa = "gerado";
+    setTimeout(() => P.salvar(), 0);
+  }
+
+  // 23/12/2026 (pedido dele): o nome fantasia passou de Agência Coro para AGENCIATECBR. Troca nos dados da agência e nos
+  // contratos ainda não assinados. O da Nova Kasa (001-A, já assinado com o nome velho) vira 001-B para assinar de novo.
+  function trocarMarcaTecbr(d) {
+    if (d.marcaTecbr) return; d.marcaTecbr = 1;
+    const e = d.empresa, troca = h => h.replace(/Ag[êe]ncia Coro/gi, "AGENCIATECBR");
+    if (!e.fantasia || /^ag[êe]ncia\s*coro$/i.test(e.fantasia.trim())) e.fantasia = "AGENCIATECBR";
+    if (!e.site || /agenciacoro/i.test(e.site)) e.site = "@agenciatecbr";
+    d.pedidos.forEach(p => {
+      if (p.numero === "001-A/2026") {
+        const antes = "Os valores aqui descritos não se somam", novo = "Também ficam sem efeito as versões anteriores deste contrato, inclusive a de nº 001-A/2026. " + antes;
+        p.numero = "001-B/2026";
+        if (p.contratoInfo && p.contratoInfo.extra) p.contratoInfo.extra = p.contratoInfo.extra.replace(antes, novo);
+        if (p.contratoHtml) p.contratoHtml = p.contratoHtml.replace(antes, novo);
+        ["contratoEnviado", "contratoAssinado", "contratoAssinadoEu", "contratoArquivo", "contratoGov", "contratoMetodo"].forEach(k => delete p[k]);
+        p.contratoEtapa = "gerado"; p.contratoEm = "2026-12-23";
+      }
+      if (p.contratoHtml && (p.contratoEtapa || "gerado") === "gerado") p.contratoHtml = troca(p.contratoHtml);
+    });
     setTimeout(() => P.salvar(), 0);
   }
 
