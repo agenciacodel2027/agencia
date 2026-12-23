@@ -23,24 +23,29 @@
     ];
     d.pedidos = d.pedidos || [];
     d.faturas = d.faturas || [];
-    d.empresa = Object.assign({ razao: "AGENCIA GESTAO E TECNOLOGIA LTDA", fantasia: "Agência Coro", cnpj: "70.626.799/0001-01", endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112", favRazao: "Marcos Antonio Pereira de Oliveira Agência Publicitária", favCnpj: "34.636.073/0001-96", whats: "(34) 92004-3717", site: "agenciacoro.com.br", pix: "34.636.073/0001-96", banco: "461 · Asaas Gestão Financeira IP S.A.", agencia: "0001", conta: "8390070-4", tipoConta: "Conta de pagamento", diaNf: "5", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
+    d.empresa = Object.assign({ razao: "AGENCIA GESTAO E TECNOLOGIA LTDA", fantasia: "Agência Coro", cnpj: "70.626.799/0001-01", endereco: "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112", favRazao: "", favCnpj: "", whats: "(34) 92004-3717", site: "agenciacoro.com.br", pix: "70.626.799/0001-01", banco: "", agencia: "", conta: "", tipoConta: "", diaNf: "5", emissor: "", municipio: "Coromandel", uf: "MG", representante: "Marcos Antônio Pereira de Oliveira", cpfRep: "", foro: "Coromandel - MG" }, d.empresa || {});
     // 08/12/2026: a chave PIX da agência é o CNPJ (confirmado por ele)
-    if (!d.pixCnpj) { d.pixCnpj = 1; if (!d.empresa.pix) d.empresa.pix = "34.636.073/0001-96"; }
+    if (!d.pixCnpj) { d.pixCnpj = 1; if (!d.empresa.pix) d.empresa.pix = "70.626.799/0001-01"; }
     // 14/12/2026: a empresa passou a ser a AGENCIA GESTAO E TECNOLOGIA LTDA (CNPJ 70.626.799/0001-01) em contratos, faturas e documentos.
-    // O PIX e a conta Asaas continuam no CNPJ antigo até abrir a conta PJ nova: por isso o "Favorecido" do PIX
-    // usa favRazao/favCnpj. Quando o PIX for para o CNPJ novo, troque pix/banco/conta e apague favRazao e favCnpj.
     if (!d.cnpjNovo) { d.cnpjNovo = 1; const e = d.empresa;
       if (!e.cnpj || e.cnpj === "34.636.073/0001-96") e.cnpj = "70.626.799/0001-01";
       if (!e.razao || /Marcos Antonio Pereira de Oliveira/i.test(e.razao)) e.razao = "AGENCIA GESTAO E TECNOLOGIA LTDA";
       if (!e.endereco || /CEP 38550-000/.test(e.endereco)) e.endereco = "Rua Ilma Rita Rodrigues, 1526 · Jardim Vitória II · Coromandel - MG · CEP 38553-112";
-      if (e.pix === "34.636.073/0001-96") { e.favRazao = e.favRazao || "Marcos Antonio Pereira de Oliveira Agência Publicitária"; e.favCnpj = e.favCnpj || "34.636.073/0001-96"; }
     }
     semearNovaKasa(d);
     ajustarNovaKasa0912(d);
     ajustarNovaKasaUnico(d);
     ajustarNovaKasaHoje(d);
     ajustarNovaKasaZap(d);
-    if (!d.contaAsaas) { d.contaAsaas = 1; if (!d.empresa.conta) { d.empresa.banco = d.empresa.banco || "461 · Asaas Gestão Financeira IP S.A."; d.empresa.agencia = d.empresa.agencia || "0001"; d.empresa.conta = "8390070-4"; setTimeout(() => P.salvar(), 0); } } // conta Asaas da agência (08/12/2026)
+    // 23/12/2026: o PIX passou para o CNPJ novo (70.626.799/0001-01). A conta Asaas era do CNPJ antigo e saiu dos
+    // documentos: quando houver conta no CNPJ novo, é só preencher em Pedidos › Dados da agência.
+    if (!d.pixNovo) { d.pixNovo = 1; const e = d.empresa;
+      if (!e.pix || String(e.pix).replace(/\D/g, "") === "34636073000196") e.pix = "70.626.799/0001-01";
+      if (String(e.favCnpj || "").replace(/\D/g, "") === "34636073000196") { e.favRazao = ""; e.favCnpj = ""; }
+      if (e.conta === "8390070-4") { e.banco = ""; e.agencia = ""; e.conta = ""; e.tipoConta = ""; }
+      setTimeout(() => P.salvar(), 0);
+    }
+    refazerNovaKasa2312(d);
     return d;
   }
 
@@ -125,6 +130,35 @@
       resto.forEach(f => { f.parcela -= 1; if (soDeste) f.numero = String(parseInt(f.numero, 10) - 1).padStart(3, "0") + "/2026"; });
     }
     if (p.contratoHtml) { p.contratoHtmlAntigo = p.contratoHtml; p.contratoHtml = montarContrato(p); }
+    setTimeout(() => P.salvar(), 0);
+  }
+
+  // 23/12/2026 (pedido dele): contrato novo da Nova Kasa no CNPJ novo. Site + nova página institucional em
+  // 2 x R$ 750 (23/12 e 05/01) e 6 meses de acompanhamento a R$ 300, todo dia 5, de janeiro a junho de 2027.
+  function refazerNovaKasa2312(d) {
+    if (d.nk2312) return;
+    const p = d.pedidos.find(x => x.numero === "001/2026" && /nova\s*kasa|dayana/i.test((P.cli(x.clienteId).nome || "") + " " + (P.cli(x.clienteId).empresa || "")));
+    if (!p) return;
+    const fs = d.faturas.filter(f => f.pedidoId === p.id);
+    if (fs.some(f => f.paga) || p.parcelas.length !== 7) { setTimeout(() => toast("Nova Kasa: já há pagamento anotado ou parcelas mudadas; o contrato novo não foi montado sozinho."), 800); return; }
+    d.nk2312 = 1;
+    p.numero = "001-A/2026"; p.data = "2026-12-23"; p.entrega = ""; p.status = "aprovado";
+    p.itens = [{ servico: "Site com painel de controle", desc: "Desenvolvimento do site com painel de controle, integração com as redes sociais, robôs de automação e nova página institucional (Sobre nós)", qtd: 1, valor: 1500, codigo: "01.07" },
+      { servico: "Assessoria mensal", desc: "Assessoria, acompanhamento e suporte técnico durante 6 meses, de janeiro a junho de 2027", qtd: 6, valor: 300, codigo: "17.01" }];
+    p.parcelas = [{ desc: "Desenvolvimento do site e página institucional · 1 de 2", venc: "2026-12-23", valor: 750, codigo: "01.07" },
+      { desc: "Desenvolvimento do site e página institucional · 2 de 2", venc: "2027-01-05", valor: 750, codigo: "01.07" }];
+    for (let i = 0; i < 6; i++) p.parcelas.push({ desc: "Assessoria e suporte técnico · " + (i + 1) + " de 6", venc: somaMes("2027-01-05", i), valor: 300, codigo: "17.01" });
+    fs.forEach(f => { if (f.parcela > 0) f.parcela += 1; const x = p.parcelas[f.parcela]; if (x) Object.assign(f, { desc: x.desc, venc: x.venc, valor: x.valor, codigo: x.codigo }); if (f.parcela === 0) f.emissao = "2026-12-23"; });
+    gerarFaturas(p, true);
+    p.obs = "Contrato refeito em 23/12/2026 no CNPJ 70.626.799/0001-01. Substitui o contrato 001/2026, de 08/12/2026.";
+    p.contratoOpc = { dominio: true, semnet: true, redes: true, bonus: false, assessoria: true, lgpd: true, portfolio: true };
+    p.contratoInfo = { dominio: "novakasaimobiliaria.com.br", dpago: "agencia", bonusMeses: 6, bonusTxt: "", assinatura: "2026-12-23",
+      extra: "Este contrato reúne duas contratações, com valores próprios: (1) o desenvolvimento do site, com a nova página institucional, no total de R$ 1.500,00, em 2 parcelas de R$ 750,00; e (2) a assessoria mensal, no total de R$ 1.800,00, em 6 parcelas de R$ 300,00, a partir de 05/01/2027.\n" +
+        "O site e o painel de controle já estão publicados. A nova página institucional será feita com base no modelo de referência enviado pela CONTRATANTE, a partir do recebimento dos textos, fotos e demais materiais, previsto para a primeira semana de janeiro de 2027, e está incluída no valor do desenvolvimento.\n" +
+        "Este contrato substitui integralmente o contrato nº 001/2026, de 08/12/2026, emitido em nome de Marcos Antonio Pereira de Oliveira Agência Publicitária (CNPJ 34.636.073/0001-96), que fica sem efeito. Os valores aqui descritos não se somam aos daquele contrato." };
+    if (p.contratoHtml) p.contratoHtmlAntigo = p.contratoHtml;
+    ["contratoEnviado", "contratoAssinado", "contratoAssinadoEu", "contratoArquivo", "contratoGov"].forEach(k => delete p[k]);
+    p.contratoHtml = montarContrato(p); p.contratoEm = "2026-12-23"; p.contratoEtapa = "gerado";
     setTimeout(() => P.salvar(), 0);
   }
 
@@ -342,7 +376,7 @@
       "<table><tr><th>Nº</th><th>Parcela</th><th>Vencimento</th><th class=v>Valor</th><th>Situação</th></tr>" + linhas + '<tr class="tot"><td colspan=3 class=v>TOTAL</td><td class=v>' + brl(totalPedido(p)) + "</td><td></td></tr></table>" +
       "<h2>Como pagar</h2>" +
       '<div class="caixa"><b>1) PIX</b> (cai na hora)<br>Chave PIX (CNPJ): <b>' + (esc(e.pix) || branco) + "</b><br>Favorecido: " + esc(e.favRazao || e.razao) + "</div>" +
-      '<div class="caixa"><b>2) Depósito ou transferência (TED)</b><br>Banco: <b>' + (esc(e.banco) || branco) + "</b><br>Agência: <b>" + (esc(e.agencia) || branco) + "</b> · Conta: <b>" + (esc(e.conta) || branco) + "</b>" + (e.tipoConta ? " (" + esc(e.tipoConta) + ")" : "") + "<br>Favorecido: " + esc(e.favRazao || e.razao) + " · CNPJ " + esc(e.favCnpj || e.cnpj) + "</div>" +
+      (e.conta ? '<div class="caixa"><b>2) Depósito ou transferência (TED)</b><br>Banco: <b>' + (esc(e.banco) || branco) + "</b><br>Agência: <b>" + (esc(e.agencia) || branco) + "</b> · Conta: <b>" + (esc(e.conta) || branco) + "</b>" + (e.tipoConta ? " (" + esc(e.tipoConta) + ")" : "") + "<br>Favorecido: " + esc(e.favRazao || e.razao) + " · CNPJ " + esc(e.favCnpj || e.cnpj) + "</div>" : "") +
       '<p style="font-size:10pt">Depois de pagar, envie o comprovante pelo WhatsApp ' + esc(e.whats) + ". Para cada pagamento emitimos o recibo e a Nota Fiscal de Serviço eletrônica (NFS-e) pela Prefeitura de " + esc(e.municipio) + ". Confira sempre se o favorecido é <b>" + esc(e.razao) + "</b> antes de confirmar o pagamento.</p>");
   }
   function imprimirPedido(p) {
@@ -469,7 +503,7 @@
       '<div class="cp-total"><span>Valor total do contrato</span><b>' + brl(total) + "</b><small>(" + extenso(total) + ")</small></div>" +
       '<table class="cp-tab"><tr><th>Nº</th><th>Parcela</th><th>Vence em</th><th class="cp-v">Valor</th></tr>' + linhas + "</table>" +
       '<div class="cp-como"><div class="cp-forma"><span class="cp-rot">PIX · cai na hora</span><span class="cp-mini">Chave (CNPJ)</span><b class="cp-chave">' + (esc(e.pix) || falta) + "</b></div>" +
-      '<div class="cp-forma"><span class="cp-rot">Depósito ou TED</span><span class="cp-mini">Banco</span><b>' + (esc(e.banco) || falta) + '</b><span class="cp-mini">Agência · Conta</span><b>' + (esc(e.agencia) || "—") + " · " + (esc(e.conta) || falta) + "</b></div></div>" +
+      (e.conta ? '<div class="cp-forma"><span class="cp-rot">Depósito ou TED</span><span class="cp-mini">Banco</span><b>' + (esc(e.banco) || falta) + '</b><span class="cp-mini">Agência · Conta</span><b>' + (esc(e.agencia) || "—") + " · " + (esc(e.conta) || falta) + "</b></div>" : "") + "</div>" +
       '<div class="cp-fav">Favorecido: <b>' + esc(e.favRazao || e.razao) + "</b> · CNPJ <b>" + esc(e.favCnpj || e.cnpj) + "</b><br>Confira o favorecido antes de confirmar e envie o comprovante pelo WhatsApp " + esc(e.whats) + "." + "<br>Nota fiscal (NFS-e): emitida assim que o pagamento for confirmado e enviada pelo WhatsApp." + "</div>";
   }
   const CSS_PAG = ".ct-pag{border:2px solid #0B1E3F;border-radius:3mm;margin:3mm 0 4mm;font-family:Arial,Helvetica,sans-serif;break-inside:avoid;overflow:hidden}.cp-tit{background:#0B1E3F;color:#fff;font-weight:700;letter-spacing:.12em;font-size:9.5pt;padding:2mm 4mm}.cp-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:1mm 4mm;padding:3mm 4mm;background:#EAF1FF}.cp-total span{font-size:10pt;color:#333}.cp-total b{font-size:17pt;color:#0B1E3F}.cp-total small{flex-basis:100%;font-size:8.5pt;color:#555}.ct-pag table.cp-tab{margin:0;border:0;font-size:10pt}.cp-tab th{background:#fff;border:0;border-bottom:1.5px solid #0B1E3F;font-size:8.5pt;text-transform:uppercase;color:#555;padding:2mm 4mm}.cp-tab td{border:0;border-bottom:1px solid #DDE3EE;padding:2mm 4mm}.cp-n{width:8mm;color:#777}.cp-d{white-space:nowrap}.cp-v{text-align:right!important;white-space:nowrap}td.cp-v{font-weight:700;font-size:11pt}.cp-como{display:flex;gap:3mm;padding:3mm 4mm}.cp-forma{flex:1;border:1.5px solid #1D4ED8;border-radius:2mm;padding:2.5mm 3mm;display:flex;flex-direction:column;gap:.6mm;background:#F7FAFF}.cp-rot{font-weight:700;color:#1D4ED8;font-size:9.5pt;text-transform:uppercase;margin-bottom:1mm}.cp-mini{font-size:8pt;color:#666}.cp-forma b{font-size:11pt;color:#111}.cp-chave{font-size:14pt!important;letter-spacing:.02em}.cp-falta{font-weight:400;font-size:8.5pt;color:#C62828;border-bottom:1px solid #C62828}.cp-fav{padding:0 4mm 3mm;font-size:9pt;color:#333;line-height:1.5}";
