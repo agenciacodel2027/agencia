@@ -47,6 +47,7 @@
     }
     refazerNovaKasa2312(d);
     trocarMarcaTecbr(d);
+    sistemaPublicadoNK(d);
     return d;
   }
 
@@ -181,6 +182,33 @@
       }
       if (p.contratoHtml && (p.contratoEtapa || "gerado") === "gerado") p.contratoHtml = troca(p.contratoHtml);
     });
+    setTimeout(() => P.salvar(), 0);
+  }
+
+  // 23/12/2026 (pedido dele): o sistema da Nova Kasa já está pronto e publicado no domínio registrado; agora vêm as
+  // alterações que a cliente necessitar. Se o 001-B já tiver sido assinado, vira 001-C para assinar de novo.
+  function sistemaPublicadoNK(d) {
+    if (d.nkPublicado) return;
+    const p = d.pedidos.find(x => x.numero === "001-B/2026"); if (!p || !p.contratoInfo) return;
+    d.nkPublicado = 1;
+    const inf = p.contratoInfo, site = "www.novakasaimobiliaria.com.br";
+    if ((p.contratoEtapa || "gerado") !== "gerado") {
+      p.numero = "001-C/2026"; inf.extra = (inf.extra || "").replace("a de nº 001-A/2026", "as de nº 001-A/2026 e 001-B/2026");
+      ["contratoEnviado", "contratoAssinado", "contratoAssinadoEu", "contratoArquivo", "contratoGov", "contratoMetodo"].forEach(k => delete p[k]);
+    }
+    if (p.itens[0]) p.itens[0].desc = "Site com painel de controle, integração com as redes sociais e robôs de automação, já desenvolvido e publicado em " + site + ", e as alterações que a CONTRATANTE necessitar, incluída a nova página institucional (Sobre nós)";
+    inf.prazoTxt = "O site e o painel de controle já estão prontos e publicados no domínio registrado para a CONTRATANTE, " + site + ".\n" +
+      "A partir deste contrato, a CONTRATADA fará no site e no painel já publicados as alterações que a CONTRATANTE necessitar, pedidas por escrito, inclusive pelo WhatsApp. O prazo de cada alteração será combinado entre as partes no pedido, contado do recebimento das informações e materiais necessários.\n" +
+      "Essas alterações estão incluídas no valor deste contrato. Sistemas ou módulos novos, que não sejam alteração do que já está publicado, serão orçados à parte.\n" +
+      "Atrasos no envio de informações e materiais pela CONTRATANTE prorrogam o prazo pelo mesmo número de dias.";
+    inf.extra = (inf.extra || "").replace("O site e o painel de controle já estão publicados. A nova", "A nova");
+    // Módulos bônus: a lista e os 6 meses são os do primeiro contrato dela (07/12); a regra do fim do período é a de hoje.
+    p.contratoOpc = Object.assign({}, p.contratoOpc, { bonus: true });
+    inf.bonusMeses = 6; inf.bonusAte = "2027-06-30";
+    inf.bonusTxt = "gestão da imobiliária (clientes, funil de atendimento, agenda de visitas e compromissos), financeiro (aluguéis, vencimentos, cobranças, repasses, recibos e relatórios), controle de chaves, jurídico (prazos e modelos de documentos) e backup";
+    inf.bonusRegra = "Se, depois do período gratuito, a CONTRATANTE quiser continuar usando os módulos bônus, pagará a diferença correspondente, em valor a ser consultado com a CONTRATADA à época e aceito por escrito antes de qualquer cobrança. Se não quiser continuar, os módulos bônus são desativados, sem custo, e o site e o painel de controle contratados seguem funcionando.\nOs modelos de documentos do módulo jurídico são sugestões de apoio e não substituem a orientação de advogado.";
+    if (p.contratoHtml) p.contratoHtmlAntigo = p.contratoHtml;
+    p.contratoHtml = montarContrato(p); p.contratoEm = "2026-12-23"; p.contratoEtapa = "gerado";
     setTimeout(() => P.salvar(), 0);
   }
 
@@ -464,7 +492,7 @@
       (p.contratoHtml ? '<p class="sub">Este pedido já tem um contrato editado. "Montar de novo" troca o texto pelo modelo.</p>' : "") +
       '<div class="acoes"><button class="btn" id="ct-montar">' + (p.contratoHtml ? "Montar de novo" : "Montar o contrato") + "</button>" + (p.contratoHtml ? '<button class="btn claro" id="ct-abrir">Abrir o que já editei</button>' : "") + "</div>",
       g => {
-        const ler = () => { p.contratoOpc = {}; $$("[data-cl]", g).forEach(c => p.contratoOpc[c.dataset.cl] = c.checked); p.contratoInfo = { dominio: $("#ct-dom", g).value.trim(), dpago: $("#ct-dpago", g).value, bonusMeses: parseInt($("#ct-bm", g).value) || 6, bonusTxt: $("#ct-bt", g).value.trim(), extra: $("#ct-extra", g).value.trim(), assinatura: $("#ct-ass", g).value }; };
+        const ler = () => { p.contratoOpc = {}; $$("[data-cl]", g).forEach(c => p.contratoOpc[c.dataset.cl] = c.checked); p.contratoInfo = { prazoTxt: (p.contratoInfo || {}).prazoTxt || "", bonusAte: (p.contratoInfo || {}).bonusAte || "", bonusRegra: (p.contratoInfo || {}).bonusRegra || "", dominio: $("#ct-dom", g).value.trim(), dpago: $("#ct-dpago", g).value, bonusMeses: parseInt($("#ct-bm", g).value) || 6, bonusTxt: $("#ct-bt", g).value.trim(), extra: $("#ct-extra", g).value.trim(), assinatura: $("#ct-ass", g).value }; };
         $("#ct-montar", g).onclick = () => { ler(); p.contratoHtml = montarContrato(p); p.contratoEm = p.contratoEm || hoje(); p.contratoEtapa = p.contratoEtapa || "gerado"; P.salvar(); P.fechar(); editorContrato(p); };
         if ($("#ct-abrir", g)) $("#ct-abrir", g).onclick = () => { ler(); P.salvar(); P.fechar(); editorContrato(p); };
       });
@@ -484,7 +512,7 @@
       "<h2>Das partes</h2>" + P_("<b>CONTRATADA:</b> " + esc(e.razao.toUpperCase()) + " (nome fantasia: " + esc(e.fantasia) + "), inscrita no CNPJ sob o nº " + esc(e.cnpj) + ", com sede em " + esc(e.endereco.replace(/ · /g, ", ")) + ", neste ato representada por " + esc(e.representante) + (e.cpfRep ? ", CPF nº " + esc(e.cpfRep) : "") + ".") +
       P_(contratante) + P_("As partes têm, entre si, justo e contratado o presente Contrato de Prestação de Serviços, que se regerá pelas cláusulas seguintes, pelo Código Civil (Lei nº 10.406/2002)" + (o.lgpd ? ", pela Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)" : "") + " e pelo Marco Civil da Internet (Lei nº 12.965/2014).");
     h += cl("Do objeto", P_("O presente contrato tem por objeto a prestação, pela CONTRATADA à CONTRATANTE, dos seguintes serviços:") + ob + P_("Funções ou serviços não descritos neste contrato poderão ser orçados à parte."));
-    h += cl("Do prazo de entrega", P_(p.entrega ? "Os serviços serão entregues em <b>" + dataBR(p.entrega) + "</b>, com a apresentação e o treinamento necessários. A entrega se considera aceita na data da apresentação, ressalvados os ajustes apontados por escrito pela CONTRATANTE em até 5 (cinco) dias úteis." : "O prazo de entrega será combinado entre as partes por escrito, contado do pagamento da entrada e do envio, pela CONTRATANTE, das informações e materiais necessários.") + P_("Atrasos no envio de informações e materiais pela CONTRATANTE prorrogam o prazo pelo mesmo número de dias."));
+    h += cl(inf.prazoTxt ? "Da entrega e das alterações" : "Do prazo de entrega", inf.prazoTxt ? inf.prazoTxt.split("\n").map(t => P_(esc(t))).join("") : P_(p.entrega ? "Os serviços serão entregues em <b>" + dataBR(p.entrega) + "</b>, com a apresentação e o treinamento necessários. A entrega se considera aceita na data da apresentação, ressalvados os ajustes apontados por escrito pela CONTRATANTE em até 5 (cinco) dias úteis." : "O prazo de entrega será combinado entre as partes por escrito, contado do pagamento da entrada e do envio, pela CONTRATANTE, das informações e materiais necessários.") + P_("Atrasos no envio de informações e materiais pela CONTRATANTE prorrogam o prazo pelo mesmo número de dias."));
     h += cl("Do valor e da forma de pagamento", P_("Pelos serviços, a CONTRATANTE pagará à CONTRATADA o valor total de <b>" + valorTxt(total) + "</b>, da seguinte forma:") +
       '<div class="ct-pag" data-auto="pag" contenteditable="false">' + quadroPagamento(p) + "</div>" +
       P_("Os pagamentos serão feitos por PIX ou transferência para a conta da CONTRATADA" + (e.pix ? " (chave PIX " + esc(e.pix) + ")" : ", informada na fatura") + ". Para cada pagamento a CONTRATADA emite a fatura e a Nota Fiscal de Serviço eletrônica (NFS-e) pela Prefeitura de " + esc(e.municipio) + "."));
@@ -497,7 +525,7 @@
     }
     if (o.semnet) h += cl("Do sistema e dos robôs de automação", P_("O sistema funciona <b>também sem internet</b>: os dados de gestão ficam guardados no próprio aparelho da CONTRATANTE. Publicações on-line e envios às redes exigem conexão no momento do envio.") + P_("Os robôs de automação <b>foram criados pela CONTRATADA com auxílio de ferramentas de inteligência artificial, mas funcionam sem inteligência artificial</b>, sem assinatura de software e sem depender da CONTRATADA para rodar.") + P_("A CONTRATANTE é responsável por manter a cópia de segurança (backup) ativa, conforme orientação do treinamento. A perda de dados por defeito, furto, formatação ou troca do aparelho sem backup não é de responsabilidade da CONTRATADA."));
     if (o.redes) h += cl("Das redes sociais e da divulgação", P_("Os serviços se interligam às redes sociais da CONTRATANTE e incluem ferramentas de divulgação (artes, legendas, links de compartilhamento e mensagens prontas). A publicação automática depende de autorização de acesso gerada pela própria CONTRATANTE nas plataformas, guardada somente em seu aparelho; a CONTRATADA não publica em nome da CONTRATANTE sem a sua autorização.") + P_("O conteúdo publicado é de responsabilidade da CONTRATANTE. Impulsionamento pago não está incluído e, se houver, é pago pela CONTRATANTE diretamente à plataforma."));
-    if (o.bonus) h += cl("Dos módulos bônus", P_("A CONTRATADA cede à CONTRATANTE, <b>sem custo, por " + (inf.bonusMeses || 6) + " meses</b> contados da entrega: " + esc(inf.bonusTxt || "módulos extras") + ". Ao fim do período, a continuidade será combinada entre as partes. Os dados lançados pela CONTRATANTE são dela e podem ser exportados a qualquer momento."));
+    if (o.bonus) h += cl("Dos módulos bônus", P_("A CONTRATADA cede à CONTRATANTE, <b>sem custo, por " + (inf.bonusMeses || 6) + " meses</b>" + (inf.bonusAte ? ", até " + dataBR(inf.bonusAte) : " contados da entrega") + ", os seguintes módulos bônus: " + esc(inf.bonusTxt || "módulos extras") + ". " + (inf.bonusRegra ? "</p><p>" + esc(inf.bonusRegra).replace(/\n/g, "</p><p>") + "</p><p>" : "Ao fim do período, a continuidade será combinada entre as partes. ") + "Os dados lançados pela CONTRATANTE são dela e podem ser exportados a qualquer momento."));
     if (o.assessoria) h += cl("Da assessoria mensal", P_("Pelo período de " + (meses || "<span class=campo>&nbsp;</span>") + " meses, a CONTRATADA prestará assessoria que compreende: manter os serviços no ar, ajustes básicos, suporte à equipe da CONTRATANTE por WhatsApp em dias úteis e horário comercial e orientação de divulgação.") + P_("Não estão incluídos: produção de vídeos e fotografias, gestão diária das redes sociais, impulsionamento pago e sistemas novos não descritos neste contrato. Ao fim do período, a assessoria poderá ser renovada por acordo escrito."));
     if (o.lgpd) h += cl("Da proteção de dados pessoais (LGPD)", P_("Para os fins da LGPD, a CONTRATANTE é a <b>controladora</b> dos dados pessoais de seus clientes e visitantes, e a CONTRATADA atua como <b>operadora</b>, tratando dados somente quando necessário e conforme as instruções da CONTRATANTE (arts. 5º, VI e VII, e 39).") + P_("A CONTRATADA se obriga a: (a) não usar os dados para finalidade própria nem compartilhá-los, salvo por ordem da CONTRATANTE ou obrigação legal; (b) manter sigilo, mesmo após o fim do contrato; (c) adotar medidas de segurança aptas a proteger os dados (art. 46); (d) comunicar à CONTRATANTE, em até 48 (quarenta e oito) horas, qualquer incidente de segurança com dados pessoais (art. 48); (e) auxiliar no atendimento aos direitos dos titulares (art. 18); e (f) ao fim do contrato, devolver ou eliminar os dados a que tiver tido acesso, salvo os que a lei mandar guardar (art. 16).") + P_("A CONTRATANTE se obriga a tratar os dados com base legal adequada (art. 7º), manter política de privacidade atualizada e indicar o encarregado pelo tratamento de dados (art. 41)."));
     h += cl("Das obrigações gerais", P_("<b>Da CONTRATANTE:</b> fornecer as informações e materiais; responder pela veracidade e pela autorização de uso do que publica; guardar com segurança senhas e chaves de acesso; e pagar nas datas combinadas.") + P_("<b>Da CONTRATADA:</b> entregar os serviços no prazo; treinar a equipe da CONTRATANTE; e entregar os acessos aos serviços entregues."));
