@@ -1,53 +1,89 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minhas aulas · AGENCIATECBR</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="../agencia.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="../loja.css"></head><body>
-<header><div class="w larga"><a href="/cursos/" aria-label="Todos os cursos"><img src="../agencia.svg" alt=""></a><a class="t" href="/cursos/">Cursos AGENCIATECBR</a></div></header>
-<main class="w larga">
-<noscript>Ative o JavaScript do navegador para ver as aulas.</noscript>
-<p id="carregando">Abrindo as aulas…</p>
-<section id="entrar" hidden><h1>Minhas aulas</h1><p>Use o mesmo e-mail e CPF da compra feita neste site. Comprou na Kiwify? O acesso está no e-mail que a Kiwify mandou.</p>
-<form id="f" class="cx"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>CPF ou CNPJ<input name="documento" inputmode="numeric" autocomplete="off" required></label><p class="erro" id="erro" role="alert" hidden></p><button id="bentrar">Ver minhas aulas</button></form>
-<div id="lista"></div></section>
-<section id="aulas" hidden><h1 id="nome"></h1><p class="c">Este endereço é o seu acesso. Guarde e não compartilhe.</p>
-<a class="bt sec" id="zap" target="_blank" rel="noopener">Guardar o link no meu WhatsApp</a>
-<div id="mat"></div><p class="erro" id="aviso" role="alert" hidden></p>
-<div id="tela" class="cx" hidden><video id="v" controls playsinline></video><p id="tocando"></p></div>
-<div id="mods"></div></section>
-</main>
-<footer><div class="w larga">Pagamento recebido pela Agência Coro, CNPJ 34.636.073/0001-96, e processado pela Asaas.<br>Dúvidas: <a href="https://www.instagram.com/agenciatecbr/">@agenciatecbr</a> no Instagram. Cursos independentes, sem vínculo com a Anthropic, empresa que faz o Claude.</div></footer>
+<title>Área do aluno · AGENCIATECBR</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#14110F"><link rel="icon" href="../agencia.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Fredoka:wght@600;700&display=swap">
+<style>
+:root{--sala:#14110F;--mesa:#211C19;--risco:#3b332e;--giz:#F7F1E8;--apagado:#b9aea2;--luz:#FFC93C;--sobre:#14110F}
+[data-curso=claude-do-zero]{--luz:#7FE0D0}[data-curso=edicao-no-comando]{--luz:#FFC93C}[data-curso=equipe-ia-pronta]{--luz:#FF8A5C}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font:500 17px/1.5 Montserrat,Arial,sans-serif;color:var(--giz);background:var(--sala);min-height:100vh}
+a{color:inherit}:focus-visible{outline:3px solid var(--luz);outline-offset:3px}h1,h2{font-family:Fredoka,Arial,sans-serif;font-weight:700;line-height:1.08}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1280px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--risco)}header .w{display:flex;align-items:center;gap:12px;min-height:68px}header img{width:40px;height:40px;border-radius:50%}header b{font:600 20px Fredoka,Arial,sans-serif}header button{margin-left:auto;background:none;border:0;font-weight:700;text-decoration:underline;padding:10px 0}
+.bt{display:inline-block;border:0;border-radius:12px;background:var(--luz);color:var(--sobre);font-weight:800;padding:14px 22px;text-decoration:none;text-align:center}.bt:hover{filter:brightness(1.08)}.bt:disabled{opacity:.6;cursor:wait}.fio{background:none;color:var(--giz);border:1px solid var(--apagado)}.fio:hover{background:var(--mesa)}
+label{display:block;font-weight:700;margin-top:16px}input{display:block;width:100%;font:500 17px Montserrat,Arial,sans-serif;color:var(--giz);background:var(--sala);border:1px solid #85796e;border-radius:10px;padding:13px 14px;margin-top:6px}
+.erro{color:#ffb4a8;font-weight:700;margin-top:14px}.ap{color:var(--apagado)}
+#entrar{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 69px)}#entrar .lado{background:var(--luz);color:var(--sobre);display:flex;flex-direction:column;justify-content:space-between;padding:64px 56px 0}#entrar .lado h1{font-size:clamp(40px,5.4vw,72px);max-width:9ch}#entrar .lado img{width:min(300px,60%);align-self:flex-end}
+#entrar .form{padding:64px 56px;max-width:560px;width:100%}#entrar h2{font-size:32px;margin-bottom:8px}#entrar .bt{width:100%;margin-top:22px}.troca{background:none;border:0;text-decoration:underline;font-weight:700;padding:14px 0}#lista .bt{margin-top:12px}
+.ola{padding:34px 0 24px;display:flex;align-items:end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}.ola h1{font-size:clamp(32px,4.2vw,50px)}.ola p{margin-top:6px}.anda{min-width:260px;font-weight:700}.anda div{height:10px;border-radius:9px;background:var(--risco);margin-top:8px;overflow:hidden}.anda i{display:block;height:100%;width:0;background:var(--luz);transition:width .4s}
+#senha{background:var(--luz);color:var(--sobre);border-radius:18px;padding:24px 26px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;align-items:end}#senha h2{font-size:26px}#senha p{margin-top:6px;font-weight:600}#senha label{margin:0}#senha input{background:#fff;color:#14110F;border-color:#14110F}#senha .bt{background:#14110F;color:#fff;white-space:nowrap}#senha .li{display:flex;gap:12px;align-items:end}#senha .li label{flex:1}#senha .erro{color:#7a0c14;grid-column:1/-1;margin:0}#senha :focus-visible{outline-color:#14110F}
+.sala{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-bottom:64px}video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px}.agora{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:18px}.agora h2{font-size:26px}
+.guarda{margin-top:34px;padding-top:24px;border-top:1px solid var(--risco)}.guarda h2{font-size:22px}.guarda div{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.trilha{background:var(--mesa);border-radius:16px;overflow:auto;max-height:calc(100vh - 48px);position:sticky;top:24px}.trilha h2{font-size:18px;padding:20px 20px 8px;color:var(--luz)}.trilha ol{list-style:none;padding:0}.trilha button{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 20px;font-weight:600;font-size:16px;line-height:1.35}.trilha button:hover{background:#2c2521}.trilha button:focus-visible{outline-offset:-3px}
+.trilha button::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid #85796e}.trilha .vista::before{content:"✓";background:var(--luz);border-color:var(--luz);color:var(--sobre);font:800 14px/18px Montserrat,Arial;text-align:center}.trilha [aria-current=true]{background:var(--risco);font-weight:800}
+footer{border-top:1px solid var(--risco);padding:22px 0 36px;font-size:14px;color:var(--apagado)}
+@media(max-width:960px){.sala{grid-template-columns:1fr}.trilha{position:static;max-height:none;order:2}#palco{display:contents}.tela{order:1}.guarda{order:3;margin-top:0}#senha{grid-template-columns:1fr}}
+@media(max-width:760px){.w{padding:0 16px}#entrar{grid-template-columns:1fr}#entrar .lado{padding:28px 20px 0;flex-direction:row;align-items:end}#entrar .lado h1{font-size:38px;padding-bottom:24px}#entrar .lado img{width:110px}#entrar .form{padding:32px 20px}.ola{padding:24px 0 20px}.anda{width:100%}#senha{padding:20px}#senha .li{flex-direction:column;align-items:stretch}.tela{margin:0 -16px}.tela video{border-radius:0}.agora{padding:0 16px;align-items:start;flex-direction:column;gap:12px}.agora .bt,.guarda .bt{width:100%}}
+@media(prefers-reduced-motion:reduce){.anda i{transition:none}}
+</style></head><body>
+<header><div class="w"><img src="../agencia.svg" alt=""><b>Área do aluno</b><button id="sair" type="button" hidden>Sair</button></div></header>
+<noscript>Ative o JavaScript do navegador para ver as aulas.</noscript><p id="carregando" class="w" style="padding-top:40px">Abrindo a sua sala…</p>
+<main>
+<section id="entrar" hidden><div class="lado"><h1>Sua aula está esperando.</h1><img src="../take.png" alt=""></div><div class="form">
+<form id="fsenha"><h2>Entrar</h2><p class="ap">Use o e-mail da compra e a senha que você criou.</p><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" required></label><button class="bt">Entrar</button><button class="troca" type="button" id="irCpf">Esqueci a senha ou ainda não criei</button></form>
+<form id="fcpf" hidden><h2>Entrar com o CPF</h2><p class="ap">Use o e-mail e o CPF ou CNPJ da compra. Lá dentro você cria uma senha nova.</p><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>CPF ou CNPJ<input name="documento" inputmode="numeric" autocomplete="off" required></label><button class="bt">Entrar</button><button class="troca" type="button" id="irSenha">Voltar para a senha</button></form>
+<p class="erro" id="erro" role="alert" hidden></p><div id="lista"></div><p class="ap" style="margin-top:26px">Comprou pela Kiwify? O acesso está no e-mail que a Kiwify mandou.</p></div></section>
+<section id="aulas" class="w" hidden><div class="ola"><div><h1 id="oi"></h1><p class="ap" id="nome"></p></div><div class="anda"><span id="conta"></span><div><i id="barra"></i></div></div></div>
+<form id="senha" hidden><div><h2 id="stitulo">Crie a sua senha</h2><p>Seu login é <span id="login"></span>. Com ele e a senha, você volta quando quiser.</p></div><div class="li"><label>Senha, com 8 caracteres ou mais<input name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label><button class="bt">Salvar senha</button></div><p class="erro" id="serro" role="alert" hidden></p></form>
+<div class="sala"><div id="palco"><div class="tela"><video id="v" controls playsinline preload="metadata"></video><div class="agora"><h2 id="tocando"></h2><button class="bt" id="prox" type="button">Próxima aula</button></div><p class="erro" id="aviso" role="alert" hidden></p></div>
+<div class="guarda"><h2>Materiais e acesso</h2><div id="mat"></div><p class="ap" id="feito" role="status" style="margin-top:14px"></p></div></div>
+<nav class="trilha" id="mods" aria-label="Aulas do curso"></nav></div></section></main>
+<footer><div class="w">Acesso pessoal, só para quem comprou. Dúvidas: <a href="https://www.instagram.com/agenciatecbr/">@agenciatecbr</a> no Instagram.<br>Curso independente, sem vínculo com a Anthropic, empresa que faz o Claude.</div></footer>
 <script src="../loja.js"></script><script>
-var chave = chaveDoLink(), atual = "";
-function so(id) { ["carregando", "entrar", "aulas"].forEach(function (x) { $(x).hidden = x !== id; }); }
-function novo(tag, texto, pai) { var e = document.createElement(tag); e.textContent = texto; pai.append(e); return e; }
+var chave = chaveDoLink(), atual = -1, fila = [], vistas = {};
+function so(id) { ["carregando", "entrar", "aulas"].forEach(function (x) { $(x).hidden = x !== id; }); $("sair").hidden = id !== "aulas"; }
+function novo(tag, texto, pai, classe) { var e = document.createElement(tag); e.textContent = texto; if (classe) e.className = classe; if (tag === "button") e.type = "button"; pai.append(e); return e; }
 function falhou(e) { $("aviso").textContent = e.message; $("aviso").hidden = false; }
-function tocar(id, nome, botao) {
-  $("aviso").hidden = true; atual = id;
-  pedir("arquivo", { chave: chave, arquivo: id }).then(function (d) {
-    if (atual !== id) return;
-    document.querySelectorAll(".au button").forEach(function (b) { b.setAttribute("aria-current", b === botao); });
-    $("tocando").textContent = nome; $("tela").hidden = false; $("v").src = d.url; $("v").play().catch(function () {}); $("tela").scrollIntoView({ block: "start" });
-  }).catch(falhou);
+// As aulas vistas ficam marcadas neste aparelho.
+function guardar() { try { localStorage.setItem("vistas:" + chave, JSON.stringify(vistas)); } catch (e) { /* sem espaço ou navegação privada */ } }
+function andamento() { var n = fila.filter(function (a) { return vistas[a.id]; }).length; $("conta").textContent = n === fila.length ? "Curso completo" : n + " de " + fila.length + " aulas vistas"; $("barra").style.width = 100 * n / fila.length + "%"; fila.forEach(function (a) { a.b.classList.toggle("vista", !!vistas[a.id]); a.b.setAttribute("aria-label", a.nome + (vistas[a.id] ? ", vista" : "")); }); }
+function abrirAula(i, tocar) {
+  var a = fila[i]; atual = i; $("aviso").hidden = true; $("tocando").textContent = a.nome; $("prox").hidden = i === fila.length - 1;
+  fila.forEach(function (x) { x.b.setAttribute("aria-current", x === a); });
+  return pedir("arquivo", { chave: chave, arquivo: a.id }).then(function (d) { if (atual !== i) return; $("v").src = d.url; if (tocar) { $("v").play().catch(function () {}); $("v").scrollIntoView({ block: "nearest" }); } }).catch(falhou);
 }
-$("v").onerror = function () { falhou(new Error("A aula não abriu. Toque nela de novo.")); };
+$("v").onerror = function () { if ($("v").getAttribute("src")) falhou(new Error("A aula não abriu. Toque nela de novo.")); };
+$("v").onended = function () { vistas[fila[atual].id] = 1; guardar(); andamento(); };
+$("prox").onclick = function () { vistas[fila[atual].id] = 1; guardar(); andamento(); abrirAula(atual + 1, true); };
+function mostrarSenha(troca) { $("stitulo").textContent = troca ? "Troque a sua senha" : "Crie a sua senha"; $("senha").hidden = false; }
 function abrir() {
   pedir("pedido", { chave: chave }).then(function (d) {
     avisoTeste(d);
     if (d.status === "aguardando") return location.replace("../comprar/?curso=" + d.curso + "#" + chave);
     if (d.status !== "pago") throw new Error("Esta compra foi cancelada ou devolvida.");
-    $("nome").textContent = d.nome; document.title = d.nome + " · Minhas aulas"; $("mat").replaceChildren(); $("mods").replaceChildren();
-    $("zap").href = "https://wa.me/?text=" + encodeURIComponent("Meu acesso ao curso " + d.nome + ": " + linkDasAulas(chave));
-    d.materiais.forEach(function (m) { var b = novo("button", "Baixar: " + m[1], $("mat")); b.type = "button"; b.onclick = function () { pedir("arquivo", { chave: chave, arquivo: m[0] }).then(function (r) { location.href = r.url; }).catch(falhou); }; });
-    d.modulos.forEach(function (m, i) { novo("h2", (i + 1) + ". " + m.nome, $("mods")); var ul = novo("ul", "", $("mods")); ul.className = "au"; m.aulas.forEach(function (a) { var b = novo("button", a[0] + "  " + a[1], novo("li", "", ul)); b.type = "button"; b.onclick = function () { tocar(a[0], a[1], b); }; }); });
-    so("aulas");
+    document.body.dataset.curso = d.curso; document.title = d.nome + " · Área do aluno"; $("mat").replaceChildren(); $("mods").replaceChildren(); $("feito").textContent = ""; fila = [];
+    try { vistas = JSON.parse(localStorage.getItem("vistas:" + chave)) || {}; } catch (e) { vistas = {}; }
+    var voltou = d.temSenha || Object.keys(vistas).length; $("oi").textContent = (voltou ? "Que bom te ver, " : "Boas-vindas, ") + d.aluno; $("nome").textContent = voltou ? d.nome : "Pagamento confirmado. O curso " + d.nome + " é seu."; $("login").textContent = d.login;
+    d.modulos.forEach(function (m, i) { novo("h2", (i + 1) + ". " + m.nome, $("mods")); var ol = novo("ol", "", $("mods")); m.aulas.forEach(function (a) { var n = fila.length, b = novo("button", "", novo("li", "", ol)); novo("span", a[1], b); b.onclick = function () { abrirAula(n, true); }; fila.push({ id: a[0], nome: a[1], b: b }); }); });
+    d.materiais.forEach(function (m) { novo("button", "Baixar " + m[1], $("mat"), "bt").onclick = function () { pedir("arquivo", { chave: chave, arquivo: m[0] }).then(function (r) { location.href = r.url; }).catch(falhou); }; });
+    var z = novo("a", "Guardar o link no WhatsApp", $("mat"), "bt fio"); z.target = "_blank"; z.rel = "noopener"; z.href = "https://wa.me/?text=" + encodeURIComponent("Meu acesso ao curso " + d.nome + ": " + linkDasAulas(chave));
+    novo("button", "Trocar a senha", $("mat"), "bt fio").onclick = function () { mostrarSenha(true); $("senha").scrollIntoView({ block: "center" }); $("senha").senha.focus({ preventScroll: true }); };
+    $("mat").lastChild.hidden = !d.temSenha; $("senha").hidden = true; if (!d.temSenha) mostrarSenha(false);
+    andamento(); so("aulas"); var i = fila.findIndex(function (a) { return !vistas[a.id]; }); abrirAula(i < 0 ? 0 : i, false);
   }).catch(function (e) { so("entrar"); $("erro").textContent = e.message; $("erro").hidden = false; });
 }
-$("f").onsubmit = function (ev) {
-  ev.preventDefault(); var f = ev.target; $("erro").hidden = true; $("bentrar").disabled = true; $("lista").replaceChildren();
-  pedir("recuperar", { email: f.email.value, documento: f.documento.value }).then(function (d) {
-    if (d.compras.length === 1) { location.hash = d.compras[0].chave; return; }
-    novo("h2", "Seus cursos", $("lista")); d.compras.forEach(function (c) { var a = novo("a", "Abrir " + c.nome, $("lista")); a.className = "bt"; a.href = "#" + c.chave; });
-  }).catch(function (e) { $("erro").textContent = e.message; $("erro").hidden = false; }).then(function () { $("bentrar").disabled = false; });
+$("senha").onsubmit = function (ev) {
+  ev.preventDefault(); var f = ev.target, b = f.querySelector("button"); b.disabled = true; $("serro").hidden = true;
+  pedir("senha", { chave: chave, senha: f.elements.senha.value }).then(function () { f.reset(); f.hidden = true; $("mat").lastChild.hidden = false; $("feito").textContent = "Senha salva."; }).catch(function (e) { $("serro").textContent = e.message; $("serro").hidden = false; }).then(function () { b.disabled = false; });
 };
-addEventListener("hashchange", function () { chave = chaveDoLink(); $("v").pause(); $("tela").hidden = true; if (chave) abrir(); else so("entrar"); });
+function entrar(rota, campos) { return function (ev) {
+  ev.preventDefault(); var f = ev.target, b = f.querySelector(".bt"), dados = {}; campos.forEach(function (c) { dados[c] = f.elements[c].value; }); $("erro").hidden = true; b.disabled = true; $("lista").replaceChildren();
+  pedir(rota, dados).then(function (d) {
+    if (d.compras.length === 1) { f.reset(); location.hash = d.compras[0].chave; return; }
+    novo("h2", "Seus cursos", $("lista")).style.marginTop = "28px"; d.compras.forEach(function (c) { novo("a", c.nome, $("lista"), "bt").href = "#" + c.chave; });
+  }).catch(function (e) { $("erro").textContent = e.message; $("erro").hidden = false; }).then(function () { b.disabled = false; });
+}; }
+$("fsenha").onsubmit = entrar("entrar", ["email", "senha"]); $("fcpf").onsubmit = entrar("recuperar", ["email", "documento"]);
+function trocar(cpf) { $("fsenha").hidden = cpf; $("fcpf").hidden = !cpf; $("erro").hidden = true; $("lista").replaceChildren(); var de = $(cpf ? "fsenha" : "fcpf").elements.email, para = $(cpf ? "fcpf" : "fsenha").elements.email; if (de.value) para.value = de.value; }
+$("irCpf").onclick = function () { trocar(true); }; $("irSenha").onclick = function () { trocar(false); };
+$("sair").onclick = function () { $("v").pause(); $("v").removeAttribute("src"); history.replaceState(null, "", location.pathname); chave = ""; delete document.body.dataset.curso; document.title = "Área do aluno · AGENCIATECBR"; $("lista").replaceChildren(); $("erro").hidden = true; trocar(false); so("entrar"); };
+addEventListener("hashchange", function () { $("v").pause(); chave = chaveDoLink(); if (chave) abrir(); else so("entrar"); });
 if (chave) abrir(); else so("entrar");
 </script></body></html>
