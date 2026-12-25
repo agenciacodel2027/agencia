@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minhas aulas · AGENCIATECBR</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="../agencia.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="../loja.css"></head><body>
+<header><div class="w larga"><a href="/cursos/" aria-label="Todos os cursos"><img src="../agencia.svg" alt=""></a><a class="t" href="/cursos/">Cursos AGENCIATECBR</a></div></header>
+<main class="w larga">
+<noscript>Ative o JavaScript do navegador para ver as aulas.</noscript>
+<p id="carregando">Abrindo as aulas…</p>
+<section id="entrar" hidden><h1>Minhas aulas</h1><p>Use o mesmo e-mail e CPF da compra feita neste site. Comprou na Kiwify? O acesso está no e-mail que a Kiwify mandou.</p>
+<form id="f" class="cx"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>CPF ou CNPJ<input name="documento" inputmode="numeric" autocomplete="off" required></label><p class="erro" id="erro" role="alert" hidden></p><button id="bentrar">Ver minhas aulas</button></form>
+<div id="lista"></div></section>
+<section id="aulas" hidden><h1 id="nome"></h1><p class="c">Este endereço é o seu acesso. Guarde e não compartilhe.</p>
+<a class="bt sec" id="zap" target="_blank" rel="noopener">Guardar o link no meu WhatsApp</a>
+<div id="mat"></div><p class="erro" id="aviso" role="alert" hidden></p>
+<div id="tela" class="cx" hidden><video id="v" controls playsinline></video><p id="tocando"></p></div>
+<div id="mods"></div></section>
+</main>
+<footer><div class="w larga">Pagamento recebido pela Agência Coro, CNPJ 34.636.073/0001-96, e processado pela Asaas.<br>Dúvidas: <a href="https://www.instagram.com/agenciatecbr/">@agenciatecbr</a> no Instagram. Cursos independentes, sem vínculo com a Anthropic, empresa que faz o Claude.</div></footer>
+<script src="../loja.js"></script><script>
+var chave = chaveDoLink(), atual = "";
+function so(id) { ["carregando", "entrar", "aulas"].forEach(function (x) { $(x).hidden = x !== id; }); }
+function novo(tag, texto, pai) { var e = document.createElement(tag); e.textContent = texto; pai.append(e); return e; }
+function falhou(e) { $("aviso").textContent = e.message; $("aviso").hidden = false; }
+function tocar(id, nome, botao) {
+  $("aviso").hidden = true; atual = id;
+  pedir("arquivo", { chave: chave, arquivo: id }).then(function (d) {
+    if (atual !== id) return;
+    document.querySelectorAll(".au button").forEach(function (b) { b.setAttribute("aria-current", b === botao); });
+    $("tocando").textContent = nome; $("tela").hidden = false; $("v").src = d.url; $("v").play().catch(function () {}); $("tela").scrollIntoView({ block: "start" });
+  }).catch(falhou);
+}
+$("v").onerror = function () { falhou(new Error("A aula não abriu. Toque nela de novo.")); };
+function abrir() {
+  pedir("pedido", { chave: chave }).then(function (d) {
+    avisoTeste(d);
+    if (d.status === "aguardando") return location.replace("../comprar/?curso=" + d.curso + "#" + chave);
+    if (d.status !== "pago") throw new Error("Esta compra foi cancelada ou devolvida.");
+    $("nome").textContent = d.nome; document.title = d.nome + " · Minhas aulas"; $("mat").replaceChildren(); $("mods").replaceChildren();
+    $("zap").href = "https://wa.me/?text=" + encodeURIComponent("Meu acesso ao curso " + d.nome + ": " + linkDasAulas(chave));
+    d.materiais.forEach(function (m) { var b = novo("button", "Baixar: " + m[1], $("mat")); b.type = "button"; b.onclick = function () { pedir("arquivo", { chave: chave, arquivo: m[0] }).then(function (r) { location.href = r.url; }).catch(falhou); }; });
+    d.modulos.forEach(function (m, i) { novo("h2", (i + 1) + ". " + m.nome, $("mods")); var ul = novo("ul", "", $("mods")); ul.className = "au"; m.aulas.forEach(function (a) { var b = novo("button", a[0] + "  " + a[1], novo("li", "", ul)); b.type = "button"; b.onclick = function () { tocar(a[0], a[1], b); }; }); });
+    so("aulas");
+  }).catch(function (e) { so("entrar"); $("erro").textContent = e.message; $("erro").hidden = false; });
+}
+$("f").onsubmit = function (ev) {
+  ev.preventDefault(); var f = ev.target; $("erro").hidden = true; $("bentrar").disabled = true; $("lista").replaceChildren();
+  pedir("recuperar", { email: f.email.value, documento: f.documento.value }).then(function (d) {
+    if (d.compras.length === 1) { location.hash = d.compras[0].chave; return; }
+    novo("h2", "Seus cursos", $("lista")); d.compras.forEach(function (c) { var a = novo("a", "Abrir " + c.nome, $("lista")); a.className = "bt"; a.href = "#" + c.chave; });
+  }).catch(function (e) { $("erro").textContent = e.message; $("erro").hidden = false; }).then(function () { $("bentrar").disabled = false; });
+};
+addEventListener("hashchange", function () { chave = chaveDoLink(); $("v").pause(); $("tela").hidden = true; if (chave) abrir(); else so("entrar"); });
+if (chave) abrir(); else so("entrar");
+</script></body></html>

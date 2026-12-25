@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprar curso · AGENCIATECBR</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="../agencia.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="../loja.css"></head><body>
+<header><div class="w "><a href="/cursos/" aria-label="Todos os cursos"><img src="../agencia.svg" alt=""></a><a class="t" href="/cursos/">Cursos AGENCIATECBR</a></div></header>
+<main class="w">
+<noscript>Ative o JavaScript do navegador para comprar.</noscript>
+<p id="carregando">Abrindo a compra…</p>
+<section id="dados" hidden>
+<h1 id="nome"></h1><p class="preco"><span id="preco"></span> <small>pagamento único</small></p>
+<form id="f" class="cx">
+<label>Nome completo<input name="nome" autocomplete="name" required minlength="3"></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>WhatsApp com DDD<input name="telefone" type="tel" autocomplete="tel-national" required></label>
+<label>CPF ou CNPJ<input name="documento" inputmode="numeric" autocomplete="off" required></label>
+<fieldset><legend>Como quer pagar?</legend>
+<label class="op"><input type="radio" name="forma" value="pix" checked>Pix, com liberação assim que o pagamento for confirmado</label>
+<label class="op"><input type="radio" name="forma" value="cartao">Cartão de crédito, na página segura da Asaas</label></fieldset>
+<label class="op" style="margin-top:20px"><input type="checkbox" name="aceite" required><span>Tenho 18 anos ou mais e li as regras: o acesso é só para mim, e posso desistir em até 7 dias da compra e receber o dinheiro de volta.</span></label>
+<p class="erro" id="erro" role="alert" hidden></p>
+<button id="pagar">Ir para o pagamento</button></form>
+<p class="c" style="margin-top:16px">Usamos seus dados só para a cobrança e para liberar o acesso.</p>
+</section>
+<section id="fechada" hidden><h1>A compra por aqui ainda não abriu</h1><p>Você já pode comprar pela Kiwify.</p><a class="bt" id="kiwify">Comprar na Kiwify</a></section>
+<section id="pagamento" hidden>
+<h1>Falta só pagar</h1><p><b id="pnome"></b> · <span id="ptotal"></span></p>
+<div class="cx" id="pix" hidden><p>Abra o app do seu banco, escolha pagar com Pix e aponte para o código. No celular, use o copia e cola.</p><img class="qr" id="qr" alt="Código QR do Pix"><p class="cod" id="cod"></p><button id="copiar" type="button">Copiar código Pix</button></div>
+<div class="cx" id="cartao" hidden><p>O cartão é digitado na página da Asaas. Depois de pagar, volte para esta aba.</p><a class="bt" id="fatura" target="_blank" rel="noopener">Pagar com cartão</a></div>
+<p id="espera" role="status" style="margin-top:18px">Esperando o pagamento. Esta página muda sozinha.</p>
+<p class="c">Pode fechar se precisar: em <a href="../aulas/">Minhas aulas</a> você entra com o e-mail e o CPF desta compra.</p>
+</section>
+<section id="fim" hidden><h1 id="ftitulo"></h1><p id="ftexto"></p><a class="bt" href="/cursos/">Ver os cursos</a></section>
+</main>
+<footer><div class="w">Pagamento recebido pela Agência Coro, CNPJ 34.636.073/0001-96, e processado pela Asaas.<br>Dúvidas: <a href="https://www.instagram.com/agenciatecbr/">@agenciatecbr</a> no Instagram. Cursos independentes, sem vínculo com a Anthropic, empresa que faz o Claude.</div></footer>
+<script src="../loja.js"></script><script>
+var KIWIFY = { "claude-do-zero": "NStVHQn", "edicao-no-comando": "hQEDtNd", "equipe-ia-pronta": "tn3gkEN" };
+var curso = new URLSearchParams(location.search).get("curso") || "", chave = chaveDoLink(), relogio, temPix = false;
+function so(id) { ["carregando", "dados", "fechada", "pagamento", "fim"].forEach(function (x) { $(x).hidden = x !== id; }); }
+function fim(t, p) { $("ftitulo").textContent = t; $("ftexto").textContent = p; so("fim"); }
+function acompanhar() {
+  clearTimeout(relogio);
+  pedir("pedido", { chave: chave, qr: !temPix }).then(function (d) {
+    avisoTeste(d);
+    if (d.status === "pago") return location.replace(linkDasAulas(chave));
+    if (d.status !== "aguardando") return fim("Esta compra não vale mais", "O pagamento foi cancelado ou devolvido. Se quiser o curso, faça uma compra nova.");
+    $("pnome").textContent = d.nome; $("ptotal").textContent = reais(d.total);
+    if (d.pix) { temPix = true; $("cod").textContent = d.pix; $("qr").hidden = !d.qr; if (d.qr) $("qr").src = "data:image/png;base64," + d.qr; $("pix").hidden = false; }
+    if (d.forma === "cartao" && d.link) { $("fatura").href = d.link; $("cartao").hidden = false; }
+    $("espera").textContent = temPix || !$("cartao").hidden ? "Esperando o pagamento. Esta página muda sozinha." : "Gerando o pagamento. Pode levar até 2 minutos.";
+    so("pagamento"); relogio = setTimeout(acompanhar, 5000);
+  }).catch(function (e) {
+    if ($("pagamento").hidden) return fim("Não deu para abrir a compra", e.message);
+    $("espera").textContent = e.message; relogio = setTimeout(acompanhar, 8000);
+  });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden && !$("pagamento").hidden) acompanhar(); });
+$("copiar").onclick = function () { var b = this; navigator.clipboard.writeText($("cod").textContent).then(function () { b.textContent = "Código copiado"; setTimeout(function () { b.textContent = "Copiar código Pix"; }, 2500); }, function () { getSelection().selectAllChildren($("cod")); b.textContent = "Selecionei o código: copie por ele"; }); };
+$("f").onsubmit = function (ev) {
+  ev.preventDefault(); var f = ev.target; $("erro").hidden = true; $("pagar").disabled = true; $("pagar").textContent = "Gerando o pagamento…";
+  pedir("comprar", { curso: curso, nome: f.nome.value, email: f.email.value, telefone: f.telefone.value, documento: f.documento.value, forma: f.forma.value, aceite: f.aceite.checked })
+    .then(function (d) { chave = d.chave; history.replaceState(null, "", location.pathname + location.search + "#" + chave); acompanhar(); scrollTo(0, 0); })
+    .catch(function (e) { $("erro").textContent = e.message; $("erro").hidden = false; })
+    .then(function () { $("pagar").disabled = false; $("pagar").textContent = "Ir para o pagamento"; });
+};
+if (chave) acompanhar();
+else pedir("curso", { curso: curso }).then(function (d) {
+  avisoTeste(d); $("nome").textContent = d.nome; $("preco").textContent = reais(d.preco); document.title = "Comprar " + d.nome + " · AGENCIATECBR";
+  $("kiwify").href = "https://pay.kiwify.com.br/" + KIWIFY[d.id]; so(d.aberta ? "dados" : "fechada");
+}).catch(function (e) {
+  if (!Object.hasOwn(KIWIFY, curso)) return fim("Escolha um curso", e.message);
+  $("kiwify").href = "https://pay.kiwify.com.br/" + KIWIFY[curso]; so("fechada"); // sem a Pingou, a venda continua na Kiwify
+});
+</script></body></html>
