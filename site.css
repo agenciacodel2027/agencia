@@ -298,8 +298,8 @@ footer .tecnologias + .wrap{border-top:0;padding-top:14px}
 header.rolou{box-shadow:0 10px 30px -22px rgba(11,30,63,.55)}
 nav a.ativo{color:var(--tinta)}
 nav a,.btn{white-space:nowrap}
-@media (max-width:1180px){nav{gap:20px;font-size:14px}}
-@media (max-width:1080px){
+.topo{max-width:1400px}@media (max-width:1460px){nav{gap:16px;font-size:14px}}
+@media (max-width:1270px){
   .menu-cel{display:flex}
   .topo-btn{display:none}
   nav{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--papel);border-bottom:1px solid var(--linha);padding:6px 24px 18px;box-shadow:0 24px 40px -28px rgba(11,30,63,.5);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
@@ -336,3 +336,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nossos a{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--cartao);color:var(--cinza);text-decoration:none;line-height:1.4}
 .nossos a:hover{border-color:var(--brasa)}.nossos img{border-radius:16px;flex:none}.nossos b{display:block;color:var(--tinta);font:700 19px "Sora"}
 @media(max-width:700px){.nossos-grade{grid-template-columns:1fr}}
+
+/* cursos: botão no topo e vitrine */
+.topo-cursos{background:var(--brasa);margin-left:auto}.topo-cursos:hover{background:var(--brasa-esc)}
+.cursos .cab{margin-bottom:32px}.cursos .cab h2{max-width:none}
+.cursos-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cursos-lista img{display:block;width:100%;height:auto;border-radius:18px}
+.cursos-lista .btn{width:100%;margin-top:14px;background:var(--brasa);padding:14px 12px}.cursos-lista .btn:hover{background:var(--brasa-esc)}
+.cursos-mais{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;font-weight:600}
+@media (max-width:1000px){.cursos-lista .btn{white-space:normal;text-align:center}}
+@media (max-width:760px){.cursos-lista{grid-template-columns:repeat(3,min(78vw,330px));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 14px;scroll-padding:24px}.cursos-lista li{scroll-snap-align:start}.topo{gap:10px}.topo-cursos{padding:11px 15px;font-size:14px}}
+@media (max-width:400px){.marca.grande{gap:7px}.marca.grande span{font-size:19px}.marca.grande img{width:36px;height:36px}}
+@media (max-width:350px){.hero{grid-template-columns:minmax(0,1fr);overflow-x:clip}.topo{gap:7px}.marca.grande span{font-size:17px}.marca.grande img{width:30px;height:30px}.topo-cursos{padding:10px 12px}}
