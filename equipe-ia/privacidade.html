@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso de privacidade · Equipe IA Pronta</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#fff;color:#0F172A;font:18px/1.65 Inter,Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:40px 20px 64px}h1{font-size:34px;line-height:1.15}h2{font-size:22px;margin:32px 0 8px}a{color:#1D4ED8}
+button{min-height:44px;padding:10px 20px;border:2px solid #0F172A;border-radius:10px;background:#fff;color:#0F172A;font:700 16px Inter,Arial,sans-serif;cursor:pointer}
+#ok{font-weight:700}
+</style>
+</head>
+<body><main>
+<p><a href="/equipe-ia/">Voltar para a Equipe IA Pronta</a></p>
+<h1>Aviso de privacidade</h1>
+<p>Este aviso vale para a página da Equipe IA Pronta, da Agência Gestão e Tecnologia, de Coromandel/MG. Atualizado em 26 de dezembro de 2026.</p>
+<h2>Medição de anúncios</h2>
+<p>Usamos o Pixel da Meta, a empresa do Facebook e do Instagram, para saber se os nossos anúncios funcionam. Ele só é ligado se você tocar em "Aceitar".</p>
+<p>Quando ligado, a Meta recebe a informação de que você visitou a página ou tocou no botão de compra, junto com dados técnicos, como endereço IP, tipo de navegador e identificadores em cookies. A Meta pode relacionar isso à sua conta e usar conforme a <a href="https://www.facebook.com/privacy/policy/">política de privacidade dela</a>. Esses dados podem ser tratados fora do Brasil.</p>
+<p>Se você recusar, a página e a compra funcionam do mesmo jeito.</p>
+<h2>Compra</h2>
+<p>O pagamento é feito no site da Kiwify, que recebe os seus dados e tem a própria política de privacidade. Esta página não pede nome, CPF nem cartão.</p>
+<h2>Outros serviços</h2>
+<p>As letras da página vêm do Google Fonts e o site fica hospedado no GitHub Pages. Os dois recebem o seu endereço IP para entregar a página.</p>
+<h2>Sua escolha e seus direitos</h2>
+<p>A sua resposta fica guardada só neste navegador. Você pode mudar quando quiser:</p>
+<p><button type="button" id="limpar">Mudar minha escolha</button> <span id="ok" role="status"></span></p>
+<p>Para perguntar sobre os seus dados ou pedir acesso, correção ou exclusão, escreva para <a href="mailto:agenciacoro2027@gmail.com">agenciacoro2027@gmail.com</a>.</p>
+</main>
+<script>
+document.getElementById("limpar").addEventListener("click", () => {
+  try { localStorage.removeItem("medicao-anuncios"); } catch (e) {}
+  ["_fbp", "_fbc"].forEach(n => ["", "; domain=.agenciacoro.com.br"].forEach(d => document.cookie = n + "=; max-age=0; path=/" + d));
+  document.getElementById("ok").textContent = "Pronto. A pergunta volta na próxima visita.";
+});
+</script>
+</body></html>
