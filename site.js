@@ -9,7 +9,7 @@
   const zapLink = txt => AG.whatsapp ? "https://wa.me/" + AG.whatsapp + "?text=" + encodeURIComponent(txt) : "";
   $("#dados-contato").innerHTML =
     "<strong>" + esc(AG.nome) + "</strong><br>" + esc(AG.endereco) + "<br>CNPJ " + esc(AG.cnpj) +
-    (AG.whatsapp ? '<br><a href="https://wa.me/' + esc(AG.whatsapp) + '" target="_blank" rel="noopener">WhatsApp (' + AG.whatsapp.slice(2, 4) + ") " + AG.whatsapp.slice(4, 9) + "-" + AG.whatsapp.slice(9) + "</a>" : "") +
+    (AG.whatsapp ? '<br><a href="' + esc(zapLink("[Site AgênciaTecBR · Contato]\nOlá! Vim pelo site da agência e quero falar com a equipe.")) + '" target="_blank" rel="noopener">WhatsApp (' + AG.whatsapp.slice(2, 4) + ") " + AG.whatsapp.slice(4, 9) + "-" + AG.whatsapp.slice(9) + "</a>" : "") +
     (AG.email ? '<br><a href="mailto:' + esc(AG.email) + '">' + esc(AG.email) + "</a>" : "") +
     (AG.instagram ? '<br><a href="https://instagram.com/' + esc(AG.instagram.replace("@", "")) + '" target="_blank" rel="noopener">' + esc(AG.instagram) + "</a>" : "");
   $("#rodape").textContent = (AG.razao || "") + " · CNPJ " + (AG.cnpj || "");
@@ -35,7 +35,7 @@
   $("#form-contato").addEventListener("submit", e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
-    const txt = "Olá! Vim pelo site.\nNome: " + f.nome + (f.empresa ? "\nEmpresa: " + f.empresa : "") + "\nPreciso de: " + f.servico + (f.msg ? "\n" + f.msg : "");
+    const txt = "[Site AgênciaTecBR · Orçamento]\nOlá! Vim pelo formulário do site.\nNome: " + f.nome + (f.empresa ? "\nEmpresa: " + f.empresa : "") + "\nPreciso de: " + f.servico + (f.msg ? "\n" + f.msg : "");
     const url = zapLink(txt);
     if (url) window.open(url, "_blank", "noopener");
     else $("#form-aviso").textContent = "O WhatsApp da agência ainda vai ser ligado aqui. Volte em breve.";
@@ -65,7 +65,7 @@
     msgs.innerHTML = "";
     diga("Oi! Sou o assistente da " + (AG.nome || "agência") + ". Em 3 perguntas eu te deixo pronto para falar com a equipe.");
     diga("O que você está procurando?");
-    if (AG.whatsapp) { const z = document.createElement("a"); z.className = "ia-direto"; z.href = zapLink("Olá! Vim pelo site da agência."); z.target = "_blank"; z.rel = "noopener"; z.textContent = "Prefiro falar direto com uma pessoa →"; msgs.appendChild(z); }
+    if (AG.whatsapp) { const z = document.createElement("a"); z.className = "ia-direto"; z.href = zapLink("[Site AgênciaTecBR · Falar com pessoa]\nOlá! Vim pelo site da agência e prefiro falar direto com uma pessoa."); z.target = "_blank"; z.rel = "noopener"; z.textContent = "Prefiro falar direto com uma pessoa →"; msgs.appendChild(z); }
     botoes(Object.keys(respostas), s => {
       ficha.servico = s; diga(respostas[s]);
       setTimeout(() => { diga("Qual é o seu negócio? (ex.: loja de roupas, clínica, imobiliária)"); pergunta(n => {
@@ -73,7 +73,7 @@
           ficha.nome = nome;
           diga("Prazer, " + nome.split(" ")[0] + "! Já deixei tudo anotado. É só tocar abaixo para mandar para a equipe no WhatsApp.");
           opc.innerHTML = "";
-          const txt = "Olá! Vim pelo assistente do site.\nNome: " + ficha.nome + "\nNegócio: " + ficha.negocio + "\nInteresse: " + ficha.servico;
+          const txt = "[Site AgênciaTecBR · Assistente]\nOlá! Já conversei com o assistente do site.\nNome: " + ficha.nome + "\nNegócio: " + ficha.negocio + "\nInteresse: " + ficha.servico;
           const url = zapLink(txt);
           const b = document.createElement(url ? "a" : "button"); b.className = "btn"; b.textContent = "Mandar no WhatsApp";
           if (url) { b.href = url; b.target = "_blank"; b.rel = "noopener"; } else b.onclick = () => diga("O WhatsApp da agência ainda vai ser ligado aqui. Enquanto isso, use o formulário de contato.");
