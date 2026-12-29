@@ -348,3 +348,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media (max-width:760px){.cursos-lista{grid-template-columns:repeat(3,min(78vw,330px));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 14px;scroll-padding:24px}.cursos-lista li{scroll-snap-align:start}.topo{gap:10px}.topo-cursos{padding:11px 15px;font-size:14px}}
 @media (max-width:400px){.marca.grande{gap:7px}.marca.grande span{font-size:19px}.marca.grande img{width:36px;height:36px}}
 @media (max-width:350px){.hero{grid-template-columns:minmax(0,1fr);overflow-x:clip}.topo{gap:7px}.marca.grande span{font-size:17px}.marca.grande img{width:30px;height:30px}.topo-cursos{padding:10px 12px}}
+
+/* páginas de serviço (Google) */
+.ps-link{font-weight:600;font-size:15px;color:var(--brasa-esc);text-underline-offset:4px}
+.sol.grande:first-child .ps-link,.sol.escura .ps-link{color:#fff}
+.ps-abre{padding-top:56px;padding-bottom:56px}
+.ps-trilha{font-size:14px;color:var(--cinza);margin-bottom:24px}
+.ps-abre h1{font-size:clamp(36px,5.4vw,66px);font-weight:700;max-width:18ch;text-wrap:balance}
+.ps-abre h1 + p{font-size:19px;color:var(--cinza);max-width:60ch;margin:24px 0 32px}
+.ps-blocos{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:88px}
+.pag-servico .ps-blocos .sol,.pag-servico .ps-blocos .sol:hover{transform:none;box-shadow:none}
+.pag-servico .sol h2{font-size:27px}
+.pag-servico .sol ul{font-size:16px;margin-top:8px}
+.pag-servico .suave h2,.ps-outros h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:28px}
+.ps-setores{margin-top:32px;font-size:18px;color:var(--cinza);max-width:75ch}
+.ps-setores .ps-link{display:inline-block;margin:8px 20px 0 0}
+.ps-prova{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--linha);padding:26px 0 40px;font-size:15px;color:var(--cinza)}
+.ps-prova b{display:block;font:700 17px/1.3 "Sora";color:var(--tinta);margin-bottom:4px}
+.ps-trab{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.ps-trab b{font:700 20px "Sora"}
+.ps-trab p{color:var(--cinza);margin:6px 0}
+.ps-trab a{font-weight:600;color:var(--brasa-esc);text-underline-offset:4px}
+.ps-outros{padding-top:72px;padding-bottom:56px}
+.ps-outros ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px}
+.ps-outros a{display:inline-block;padding:6px 0;font-weight:600;color:var(--brasa-esc);text-underline-offset:4px}
+@media (max-width:960px){.ps-prova{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.ps-blocos,.ps-trab{grid-template-columns:1fr}.ps-abre{padding-top:32px}.pag-servico .topo .btn{padding:11px 14px;font-size:14px}.pag-servico summary{gap:16px;font-size:18px}}
