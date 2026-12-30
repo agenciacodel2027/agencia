@@ -387,3 +387,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media (max-width:960px){.selo-logo{width:84px;height:84px;left:-6px;top:-66px;border-radius:16px}.marca.grande img.marca-nome{height:29px}}
 @media (max-width:400px){.marca.grande img.marca-nome{height:23px}}
 @media (max-width:350px){.marca.grande img.marca-nome{height:19px}}
+/* 18 marcas: as duas últimas fecham a linha */
+@media (min-width:961px){.marcas-grade .marca-tile:nth-last-child(-n+2){grid-column:span 2}.marcas-grade .marca-tile:nth-last-child(3),.marcas-grade .marca-tile:nth-last-child(4){border-bottom:1px solid var(--linha)}.marcas-grade .marca-tile:last-child{border-right:0}}
